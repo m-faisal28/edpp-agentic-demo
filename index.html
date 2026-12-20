@@ -509,12 +509,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.p4 ol.x5{grid-template-columns:minmax(0,1fr)}.lcd-io,.lcd-a .io{grid-template-columns:minmax(0,1fr)}.gt-r{grid-template-columns:36px minmax(0,1fr) 48px 56px;padding-inline:12px}}
 @media(max-width:600px){.tours{grid-template-columns:minmax(0,1fr)}}
 .p4 .orc{color:#B3BDC7}.p4 .orc b{color:#fff}
+/* ---------- two build pathways ---------- */
+.pwbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+.pwbar .note{font-size:12.5px;color:var(--mute)}
+.pwt{display:inline-block;font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:1px;border:1px solid #0A1636;color:#0A1636;background:#fff}
+.pwt.sap{background:#0A1636;color:#fff}
+.pwt.pr{border-style:dashed;border-color:#FF6436;color:#0A1636}
+.lc-ag li.prop{border:1px dashed #FF6436;background:#fff}
+.lc-out.pw-sap>div{border-left-color:#0A1636}
+.lc-out.pw-np>div{border-left-color:#7D8EA2}
+.pwb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 4px}
+.pwb>div{padding:12px 16px;border:1px solid var(--line);border-radius:4px;font-size:13.5px;line-height:1.45;background:#fff}
+.pwb>div span{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.pwb.f-sap .np,.pwb.f-np .sap{opacity:.55}
+.pwb.f-sap .sap{border-color:#0A1636;box-shadow:inset 3px 0 0 #0A1636}
+.pwb.f-np .np{border-color:#7D8EA2;box-shadow:inset 3px 0 0 #7D8EA2}
+.lcd-a.prop{padding:10px;border:1px dashed #FF6436;border-radius:4px}
+.lcd-a.prop .n{border-style:dashed}
+.pwn{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:12.5px;line-height:1.4}
+.pwn i{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:2px;margin-right:8px;border:1px solid #7D8EA2;color:#5B6472}
+.pwn i.sap{background:#0A1636;border-color:#0A1636;color:#fff}
+.pw-d{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr)) 28px minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1.15fr);gap:8px;align-items:stretch;margin-top:8px}
+.pw-l{background:#0A1636;color:#fff;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.pw-l.np{background:#5B6472}
+.pw-l b{font:400 22px/1.1 Spectral,serif}.pw-l small{font-size:11.5px;color:#D5DCE6;margin-top:6px;line-height:1.35}
+.pw-c{background:#fff;border:1px solid var(--line);border-top:3px solid #0A1636;border-radius:4px;padding:12px;font-size:12.5px;line-height:1.4}
+.pw-c.np{border-top-color:#7D8EA2}
+.pw-c b{display:block;font-weight:500;font-size:13.5px;margin-bottom:2px}.pw-c span{color:var(--mute)}
+.pw-ar{display:grid;place-items:center;color:#FF6436;font-size:18px;grid-row:span 2}
+.pw-x{grid-row:span 2;border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.4}
+.pw-x b{font:400 20px/1.15 Spectral,serif}
+.pw-x ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.pw-x li::before{content:"› ";color:#FF6436}
+.pw-uc{background:#fff;border:1px solid #0A1636}
+.pw-mk{background:#0A1636;color:#fff}.pw-mk li{color:#D5DCE6}
+.pw-ag{background:#fff;border:1px solid #FF6436}
+.pw-x .eye{margin:0}
+.pw-mk .eye{color:#B3BDC7}
+.pw-h{margin-top:16px;padding:12px 16px;border-left:3px solid #FF6436;background:#fff;font-size:13.5px;line-height:1.5}
+.pw-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.pw-g>div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px}
+.pw-g h3{font:400 22px/1.25 Spectral,serif;margin:0 0 12px}
+.pw-g ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45}
+.pw-g .pa{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:13px;line-height:1.45}
+.pw-g .pa:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.pw-g .pa b{display:block;font-weight:500}
+.pw-g .pa small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.pw-btn{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.pw-btn .note{font-size:12.5px;color:var(--mute);max-width:620px}
+@media(max-width:1100px){.pw-d{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-l{grid-column:1/-1}.pw-ar{display:none}.pw-x{grid-row:auto}.pw-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pw-d{grid-template-columns:minmax(0,1fr)}.pwb{grid-template-columns:minmax(0,1fr)}}
+.cases:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.cases:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cases:has(>:nth-child(4)){grid-template-columns:minmax(0,1fr)}}
+#paths+#demos>section:first-child{border-top:1px solid var(--line)}
+.lc-ag li.pw-on{background:#E8EEF3;box-shadow:inset 2px 0 0 #0A1636;border-radius:2px}
+.lc-ag li.pw-on.np{box-shadow:inset 2px 0 0 #7D8EA2}
+.pwbar .key{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.pwbar .key i{width:14px;height:14px;background:#E8EEF3;box-shadow:inset 2px 0 0 #0A1636;border-radius:2px}
+.pwbar .key i.pr{background:#fff;border:1px dashed #FF6436;box-shadow:none}
+.lc-ag li .pwt{grid-column:2;margin:0;justify-self:start}.lc-ag li.prop{padding:3px;border-radius:2px}
+@media(max-width:1100px){.pw-x{order:2}}.pw-l b{font-size:20px}
 </style>
 </head>
 <body>
 <header>
   <div class="lg"><svg viewBox="0 0 400 49" aria-label="Artefact" role="img" fill="#fff"><path d="M105.773 47.6104H95.2861L83.1107 30.6202H69.7504V47.6104H61.2301V0.59752H87.522C90.547 0.59752 93.2947 1.35376 95.8407 2.71499C103.832 7.202 105.697 17.5625 99.8235 24.5703C97.9582 26.7886 95.7146 28.4271 92.7905 29.5363L105.773 47.6104ZM93.5215 18.596C94.9584 15.6719 94.177 12.4957 91.7066 10.5547C90.1689 9.21864 88.2279 8.61365 86.1356 8.4624H69.8009V23.0578H85.7827C89.0093 23.0578 91.9334 21.5201 93.5215 18.596Z"/><path d="M196.975 27.444L170.734 27.4692L170.708 39.6699H200.681V47.6104H162.138V0.59752H200.429V8.51282H170.734L170.708 19.6547H197L196.975 27.444Z"/><path d="M318.326 36.1407C324.88 40.9051 334.611 41.3336 341.795 37.3003L346.962 33.8972L351.097 40.9051C341.543 48.3918 328.939 50.5093 317.923 45.8458C308.344 41.7873 302.672 32.4856 303.554 22.1503C304.437 11.6638 312.453 3.6981 322.511 1.02605C332.594 -1.59558 343.307 0.874811 351.424 7.65575L346.206 14.6888C344.341 13.1259 342.375 11.8403 340.181 10.6555C336.904 8.96657 333.35 8.26074 329.594 8.33636C324.628 8.43719 319.914 10.3782 316.486 13.9073C310.411 20.2093 311.091 30.8723 318.351 36.166L318.326 36.1407Z"/><path d="M248.374 20.9151L248.399 28.8304H222.46V47.6104H213.688V0.59752H251.298L251.323 8.63886H222.46V20.9151H248.374Z"/><path d="M276.153 9.84884L258.659 47.5852L249.735 47.6104L271.818 0.59752H280.918L302.924 47.5852L293.673 47.6104L276.153 9.84884Z"/><path d="M26.4432 9.82364L8.89841 47.6104L0 47.5852L22.0822 0.59752H31.1822L53.1888 47.5852H43.9123L26.4432 9.82364Z"/><path d="M134.913 47.5852L126.191 47.6104V8.63886H108.999V0.59752H152.508L152.533 8.63886H134.913V47.5852Z"/><path d="M382.38 47.5852L373.683 47.6104V8.63886H356.491V0.59752H399.975L400 8.63886H382.38V47.5852Z"/></svg><span>for ADNOC · EDPP agentic operating model</span></div>
-  <nav><a href="#tours">Voice tours</a><a href="#model">Lifecycle</a><a href="#dis">Discover</a><a href="#dsn">Build</a><a href="#cer">Release</a><a href="#run">Run</a><a href="#pmo">Programme cockpit</a><a href="#hood">Under the hood</a><a href="#accelerators">Accelerators</a></nav>
+  <nav><a href="#tours">Voice tours</a><a href="#model">Lifecycle</a><a href="#paths">SAP pathway</a><a href="#dis">Discover</a><a href="#dsn">Build</a><a href="#cer">Release</a><a href="#run">Run</a><a href="#pmo">Programme cockpit</a><a href="#hood">Under the hood</a><a href="#accelerators">Accelerators</a></nav>
 </header>
 
 <section class="band dark hb">
@@ -548,7 +609,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="band alt" id="model">
   <div class="wrap">
-    <div class="head"><div><div class="eye">The data product lifecycle</div><h2>Four phases, nine steps, four human gates</h2><p class="lead">The lifecycle follows the RFP. An orchestrator runs each phase: it plans the work, delegates to its agents, calls tools and stops when a person has to decide. The output of one agent is the input of the next. Pick a step to see its agents, what they take in and hand on, and who decides.</p></div></div>
+    <div class="head"><div><div class="eye">The data product lifecycle</div><h2>Four phases, nine steps, four human gates</h2><p class="lead">The lifecycle follows the RFP. An orchestrator runs each phase: it plans the work, delegates to its agents, calls tools and stops when a person has to decide. The output of one agent is the input of the next. Pick a step to see its agents, what they take in and hand on, and who decides. Switch the pathway to see how SAP and non-SAP products differ.</p></div></div>
+    <div class="pwbar"><div class="seg" id="pwsel" role="group" aria-label="Pathway"><button data-pw="all" aria-pressed="true">Common lifecycle</button><button data-pw="sap" aria-pressed="false">SAP pathway</button><button data-pw="np" aria-pressed="false">Non-SAP pathway</button></div><span class="note">Same steps, agents and gates on both pathways. Switch to see what changes.</span><span class="key" id="pwkey" hidden><i></i>Works differently on this pathway</span><span class="key" id="pwkey2" hidden><i class="pr"></i>Proposed SAP agent</span></div>
     <div class="lc-wrap"><div id="lc" role="group" aria-label="Lifecycle steps"></div></div>
     <div class="lcd" id="lcd" aria-live="polite"></div>
     <div class="hands">
@@ -564,6 +626,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<section class="band" id="paths">
+  <div class="wrap">
+    <div class="head"><div><div class="eye">Two build pathways, one lifecycle</div><h2>SAP and non-SAP products meet in one governed ecosystem</h2><p class="lead">SAP products stay in SAP, where SAP ships them. Non-SAP products are built in Azure Databricks. Both register once in Unity Catalog, reach people and agents only through the EDPP marketplace, and run through the same nine steps, the same agents and the same four gates. A pathway tag, proposed at Prioritise and confirmed at G1 and G2, tells the Build orchestrator how to build.</p></div></div>
+    <div class="pw-d" role="img" aria-label="SAP pathway: SAP systems, BDC Connect, SAP Business Data Cloud and Datasphere. Non-SAP pathway: non-SAP sources, Azure Data Factory, Databricks pipelines and knowledge graph. Both converge in Unity Catalog, then the EDPP marketplace, run by the lifecycle agents.">
+      <div class="pw-l"><b>SAP</b><small>Built where SAP ships it</small></div>
+      <div class="pw-c"><b>SAP systems</b><span>S/4HANA and other SAP applications, the source of record</span></div>
+      <div class="pw-c"><b>SAP BDC Connect</b><span>SAP-maintained integration, zero-copy sharing, no custom extractors</span></div>
+      <div class="pw-c"><b>SAP Business Data Cloud</b><span>SAP-managed data products, processed and stored in SAP</span></div>
+      <div class="pw-c"><b>SAP Datasphere</b><span>Business semantics and SAP-certified definitions</span></div>
+      <div class="pw-ar" aria-hidden="true">→</div>
+      <div class="pw-x pw-uc"><div class="eye">Converge</div><b>Unity Catalog</b><ul><li>Register: SAP through BDC Connect, non-SAP natively</li><li>Govern: grants, filters, masks, lineage, quality</li><li>Discover: one catalogue for both</li></ul></div>
+      <div class="pw-x pw-mk"><div class="eye">One front door</div><b>EDPP marketplace</b><ul><li>Find products and their quality</li><li>Request access, approve, revoke</li><li>Consume: SQL, Power BI, APIs, Delta Sharing, MCP</li></ul></div>
+      <div class="pw-x pw-ag"><div class="eye">Run by</div><b>Lifecycle agents</b><ul><li>Same 9 steps, 25 agents, 4 gates</li><li>The pathway tag routes the build</li><li>2 SAP agents proposed</li></ul></div>
+      <div class="pw-l np"><b>Non-SAP</b><small>Built in Azure Databricks</small></div>
+      <div class="pw-c np"><b>Non-SAP sources</b><span>Historian, LIMS, SaaS, OT and market data</span></div>
+      <div class="pw-c np"><b>Azure Data Factory</b><span>Managed ingestion into bronze</span></div>
+      <div class="pw-c np"><b>Databricks pipelines</b><span>Bronze, silver, gold; Delta tables on ADLS Gen2</span></div>
+      <div class="pw-c np"><b>Databricks knowledge graph</b><span>Ontology, metric views, industrial context</span></div>
+    </div>
+    <div class="pw-h"><b>Hybrid products</b>, which join an SAP share with non-SAP data, are built on the non-SAP pathway in Databricks, reading the SAP share from Unity Catalog. Their lineage and reconciliation cover both sources.</div>
+    <div class="pw-g">
+      <div><h3>What stays common</h3><ul><li>The four phases, nine steps and their deliverables</li><li>Gates G1 to G4 and the people who decide</li><li>The data contract template and the certification pack</li><li>Unity Catalog as the one control plane</li><li>The EDPP listing and the request-access flow</li><li>The SLA, usage, feedback and improvement loop</li><li>The five cross-cutting programme agents</li></ul></div>
+      <div><h3>What changes on the SAP pathway</h3><ul><li><b>Propose:</b> the reuse check also covers products SAP ships</li><li><b>Design contract:</b> schema and KPIs come from SAP's definitions</li><li><b>Build:</b> turn on and share through BDC Connect; no custom extractors</li><li><b>Validate:</b> reconciliation with SAP is mandatory</li><li><b>Publish:</b> access starts from SAP access rights</li><li><b>Recertify:</b> SAP releases can trigger a review</li><li><b>Retire:</b> delist and revoke the share; the product stays in SAP</li></ul></div>
+      <div><h3>Two SAP agents, proposed</h3><div class="pa"><b>S.1 SAP authorisation mapper · step 06</b>Translates SAP access rights into Unity Catalog grants, row filters and masks, and flags drift when SAP access rights change.<small>Reviewed by the SAP security team before G3 (proposed)</small></div><div class="pa"><b>S.2 SAP release watcher · steps 07 and 08</b>Tracks SAP's releases of the products in use, assesses the impact on contracts and consumers, and triggers a fix or a recertification.<small>Not part of the twenty-five agents: proposed, to validate</small></div></div>
+    </div>
+    <div class="pw-btn"><button class="acc" data-go="dsn" data-case="sap">Run the SAP scenario</button><button class="ghost" data-pwgo="sap">Show the SAP view of the lifecycle</button><span class="note">Git and Databricks Asset Bundles deploy the non-SAP pathway; SAP-side changes follow SAP's own transport process. What SAP ships for ADNOC's modules is to be confirmed with the SAP team.</span></div>
+  </div>
+</section>
 <div id="demos"></div>
 
 <section class="band alt" id="pmo">
@@ -696,25 +786,72 @@ const GATES={
 const stepName=n=>{const s=STEPS.find(x=>x.n===n);return s?(s.gate?'Gate':s.n)+' '+s.t:'All steps'};
 const agNo=id=>{const a=AGI[id];return a?PROC[a.p].n+'.'+a.i:''};
 
+/* ---------- two build pathways: SAP and non-SAP ---------- */
+/* what changes per step on each pathway; anything not listed is common */
+const PW={
+ '01':{sap:['Reuse check covers SAP-shipped products','The reuse check also searches the data products SAP ships but ADNOC has not turned on yet. If SAP ships it, the answer is to turn it on, not to build it.'],np:['Request with a value case','Same as the common lifecycle: the reuse check searches the marketplace.']},
+ '02':{sap:['Ranked item tagged SAP pathway','The ranker proposes the pathway tag (SAP, non-SAP or hybrid) and the DMO confirms it at G1. Turning on an SAP product is sized in days, a custom build in weeks.'],np:['Ranked item tagged non-SAP','Sized as a custom build in Azure Databricks. A hybrid item, which joins an SAP share with non-SAP data, is built on this pathway.']},
+ '03':{sap:["Contract based on SAP's definition","Schema, grain and refresh are read from SAP, not designed. KPIs and business terms come from SAP-certified definitions in Datasphere. The SAP source owner co-signs at G2 (proposed)."],np:['Signed data contract','Schema, grain, refresh and quality rules are designed in the contract; KPIs come from the single source of truth.']},
+ '04':{sap:['SAP product turned on and shared into Unity Catalog','The biggest difference. No pipelines are written: the SAP product is turned on in SAP Business Data Cloud, shared into Unity Catalog through BDC Connect without copying, and modelled in Datasphere. No custom extractors.'],np:['Pipelines in Azure Databricks, bronze to gold','Data lands through Azure Data Factory, is processed by Databricks pipelines from bronze to gold with quality expectations, and is stored as Delta tables. Deployed with Git and Databricks Asset Bundles.']},
+ '05':{sap:['Exact reconciliation with SAP','Reconciliation against the SAP source is mandatory, not optional. Quality rules run on the share in Unity Catalog.'],np:['Quality and reconciliation results','Quality rules run in the pipelines; totals are reconciled against the systems of record.']},
+ 'OC':{sap:['Pack with the SAP access-rights mapping','The pack also shows how SAP access rights translate into Unity Catalog grants, row filters and masks, reviewed by the SAP security team (proposed) before the owner certifies.'],np:['Certification pack','Same as the common lifecycle.']},
+ '06':{sap:['One listing; access derived from SAP rights','Same EDPP listing and request-access flow. Access rules start from the SAP access rights and are kept in step when they change.'],np:['Marketplace listing and access rules','Same as the common lifecycle: Unity Catalog grants, filters and masks set at publication.']},
+ '07':{sap:['SLA includes the health of the share','Freshness also covers the BDC Connect share. Improvements to the product itself go to SAP as change requests, not to the build team.'],np:['Monitored service with SLAs','Pipeline runs, freshness and failures are monitored in Databricks; fixes go back to Build.']},
+ '08':{sap:['Review also triggered by SAP releases','A new SAP release of the product can change its schema. It triggers a review outside the yearly cycle.'],np:['Renewed certification','Same as the common lifecycle: a periodic review.']},
+ '09':{sap:['Delisted and share revoked; stays in SAP','EDPP cannot delete an SAP product. Retiring means delisting it, revoking the share and moving consumers; the product stays in SAP.'],np:['Consumers moved, product archived','Same as the common lifecycle: tables and pipelines are archived.']}};
+/* how each agent's work differs; agents not listed work the same way on both pathways */
+const PWA={
+ a1:{sap:'Also searches SAP-shipped products not yet turned on'},
+ a3:{sap:'Proposes the pathway tag; sizes an SAP product in days',np:'Sizes a custom build in Databricks'},
+ b1:{sap:"Pre-fills the contract from SAP's own definition"},
+ b2:{sap:'Takes KPI definitions from SAP-certified definitions in Datasphere'},
+ b3:{sap:'Turns on the SAP product and sets up the BDC Connect share; no custom extractors',np:'Azure Data Factory ingestion and Databricks pipelines, bronze to gold'},
+ b4:{sap:'Models in Datasphere; nothing is rewritten in the lakehouse',np:'Transformation code in Databricks pipelines, with expectations'},
+ b5:{sap:'Lineage starts at the SAP source object'},
+ b6:{sap:'Packages the share, not copied tables',np:'Delta tables on ADLS Gen2, deployed with Databricks Asset Bundles'},
+ b7:{sap:'Runs the quality rules on the share in Unity Catalog',np:'Quality rules as pipeline expectations'},
+ b8:{sap:'Reconciles against the SAP source every time'},
+ c1:{sap:'Adds the SAP access-rights mapping to the pack'},
+ c3:{sap:'Starts from the SAP access-rights mapping'},
+ r1:{sap:'Also watches the health of the BDC Connect share',np:'Watches Databricks pipeline runs'},
+ r4:{sap:'Sends product changes to SAP as change requests'},
+ r5:{sap:'Also triggered by SAP releases'},
+ r6:{sap:'Delists and revokes the share; the product stays in SAP',np:'Archives tables and pipelines'}};
+/* two SAP-specific agents: proposed, to validate, not part of the twenty-five */
+const PROP=[
+ {id:'p1',no:'S.1',s:'SAP authorisation mapper',st:'06',l:'Translates SAP access rights into Unity Catalog grants, row filters and masks, and flags drift when SAP access rights change',in:'SAP roles and access rights for the product',out:'Proposed grants, filters and masks, reviewed before G3'},
+ {id:'p2',no:'S.2',s:'SAP release watcher',st:'08',l:"Tracks SAP's releases of the products ADNOC uses, assesses the impact on contracts and consumers, and triggers a fix or a recertification",in:'SAP release notes and the products in use',out:'Impact assessment; a fix or a recertification triggered'}];
+let PWSEL='all';
+
 /* lifecycle view, laid out like the RFP: phases, steps, gates, deliverables, agents */
 (function(){const lc=$('#lc');
  const span={dis:2,dsn:3,cer:2,run:3};
+ const outOf=s=>PWSEL==='all'?s.out:PW[s.n][PWSEL][0];
+ const hit=id=>PWSEL!=='all'&&PWA[id]&&PWA[id][PWSEL];
+ const props=s=>PWSEL==='sap'?PROP.filter(p=>p.st===s.n):[];
+ function draw(){
  lc.innerHTML=`<div class="lc-ph">${PH.map(k=>`<div style="grid-column:span ${span[k]}"><span>Phase ${PROC[k].n}</span>${PROC[k].t}</div>`).join('')}</div>
- <div class="lc-st">${STEPS.map((s,i)=>`<button class="lc-c${s.gate?' gt':''}" data-step="${i}" aria-pressed="false"><span class="no">${s.gate?'GATE':s.n}</span><b>${s.t}</b><span class="na">${s.ag.length} agent${s.ag.length>1?'s':''}</span>${s.g?`<span class="gb" title="${GATES[s.g].d}">${s.g}</span>`:''}</button>`).join('')}</div>
- <div class="lc-out">${STEPS.map(s=>`<div>${s.out}</div>`).join('')}</div>
- <div class="lc-ag">${STEPS.map(s=>`<ul>${s.ag.map(id=>`<li><i>${agNo(id)}</i>${AGI[id].s}</li>`).join('')}</ul>`).join('')}</div>`;
- const det=$('#lcd');
- function show(i){const s=STEPS[i],P=PROC[s.ph],prev=STEPS[i-1],next=STEPS[i+1];
+ <div class="lc-st">${STEPS.map((s,i)=>`<button class="lc-c${s.gate?' gt':''}" data-step="${i}" aria-pressed="false"><span class="no">${s.gate?'GATE':s.n}</span><b>${s.t}</b><span class="na">${s.ag.length} agent${s.ag.length>1?'s':''}${props(s).length?' + 1 proposed':''}</span>${s.g?`<span class="gb" title="${GATES[s.g].d}">${s.g}</span>`:''}</button>`).join('')}</div>
+ <div class="lc-out${PWSEL!=='all'?' pw-'+PWSEL:''}">${STEPS.map(s=>`<div>${outOf(s)}</div>`).join('')}</div>
+ <div class="lc-ag">${STEPS.map(s=>`<ul>${s.ag.map(id=>`<li${hit(id)?` class="pw-on ${PWSEL}" title="${hit(id)}"`:''}><i>${agNo(id)}</i>${AGI[id].s}</li>`).join('')}${props(s).map(p=>`<li class="prop"><i>${p.no}</i>${p.s}<em class="pwt pr">Proposed</em></li>`).join('')}</ul>`).join('')}</div>`;
+ show(cur)}
+ const det=$('#lcd');let cur=0;
+ function show(i){cur=i;const s=STEPS[i],P=PROC[s.ph],prev=STEPS[i-1],next=STEPS[i+1],w=PW[s.n];
   $$('.lc-c',lc).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   const g=s.g&&GATES[s.g];
-  det.innerHTML=`<div class="lcd-h"><div><div class="eye">Phase ${P.n} · ${P.t} · ${s.gate?'Human gate':'Step '+s.n}</div><h3>${s.t}</h3><p>Deliverable: <b>${s.out}</b></p></div>
-   <div class="lcd-io"><div><span>Takes in</span>${prev?prev.out+(prev.ph!==s.ph?' from '+PROC[prev.ph].t:''):'A business request in plain words'}</div><div><span>Hands on</span>${next?s.out+' to '+(next.gate?'the owner at G3':next.n+' '+next.t):'Nothing: the product is archived and delisted'}</div></div></div>
-   <div class="lcd-b"><div class="lcd-ag">${s.ag.map(id=>{const a=AGI[id];return `<div class="lcd-a"><span class="n">${agNo(id)}</span><div><b>${a.s}</b><p>${a.l}.</p><div class="io"><span><i>In</i>${a.in}</span><span><i>Out</i>${a.out}</span></div></div></div>`}).join('')}</div>
-   <div class="lcd-side">${g?`<div class="lcd-g"><span class="gb">${s.g}</span><div><b>${g.d}</b><small>Decided by: ${g.who} <em>proposed, to validate</em></small></div></div>`:`<div class="lcd-g na"><div><b>No gate at this step</b><small>Agents work; people answer the questions they ask.</small></div></div>`}
+  const agc=(a,no,pr)=>{const n=PWA[a.id]||{};return `<div class="lcd-a${pr?' prop':''}"><span class="n">${no}</span><div><b>${a.s}${pr?' <em class="pwt pr">Proposed, SAP pathway</em>':''}</b><p>${a.l}.</p><div class="io"><span><i>In</i>${a.in}</span><span><i>Out</i>${a.out}</span></div>${!pr&&(n.sap||n.np)?`<div class="pwn">${n.sap&&PWSEL!=='np'?`<span><i class="sap">SAP</i>${n.sap}</span>`:''}${n.np&&PWSEL!=='sap'?`<span><i class="np">Non-SAP</i>${n.np}</span>`:''}</div>`:''}</div></div>`};
+  det.innerHTML=`<div class="lcd-h"><div><div class="eye">Phase ${P.n} · ${P.t} · ${s.gate?'Human gate':'Step '+s.n}${PWSEL!=='all'?' · '+(PWSEL==='sap'?'SAP pathway':'Non-SAP pathway'):''}</div><h3>${s.t}</h3><p>Deliverable: <b>${outOf(s)}</b></p></div>
+   <div class="lcd-io"><div><span>Takes in</span>${prev?outOf(prev)+(prev.ph!==s.ph?' from '+PROC[prev.ph].t:''):'A business request in plain words'}</div><div><span>Hands on</span>${next?outOf(s)+' to '+(next.gate?'the owner at G3':next.n+' '+next.t):'Nothing: the product is '+(PWSEL==='sap'?'delisted; it stays in SAP':'archived and delisted')}</div></div></div>
+   <div class="pwb${PWSEL!=='all'?' f-'+PWSEL:''}"><div class="sap"><span>On the SAP pathway</span>${w.sap[1]}</div><div class="np"><span>On the non-SAP pathway</span>${w.np[1]}</div></div>
+   <div class="lcd-b"><div class="lcd-ag">${s.ag.map(id=>agc(AGI[id],agNo(id))).join('')}${props(s).map(p=>agc(p,p.no,1)).join('')}</div>
+   <div class="lcd-side">${g?`<div class="lcd-g"><span class="gb">${s.g}</span><div><b>${g.d}</b><small>Decided by: ${g.who}${PWSEL==='sap'&&s.g==='G2'?', with the SAP source owner':''} <em>proposed, to validate</em></small></div></div>`:`<div class="lcd-g na"><div><b>No gate at this step</b><small>Agents work; people answer the questions they ask.</small></div></div>`}
    <div class="lcd-p"><div class="eye">People decide in phase ${P.n}</div><ul>${P.ppl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-   <button data-go="${s.go[0]}" data-case="${s.go[1]}">See it in demo ${PROC[s.go[0]].n}</button></div></div>`}
+   <button data-go="${PWSEL==='sap'&&s.ph==='dsn'?'dsn':s.go[0]}" data-case="${PWSEL==='sap'&&s.ph==='dsn'?'sap':s.go[1]}">See it in demo ${PROC[s.go[0]].n}${PWSEL==='sap'&&s.ph==='dsn'?' · SAP':''}</button></div></div>`}
  lc.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)show(+b.dataset.step)});
- show(0);
+ window.setPath=p=>{PWSEL=p;$('#pwkey').hidden=p==='all';$('#pwkey2').hidden=p!=='sap';$$('#pwsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pw===p));draw()};
+ $$('#pwsel button').forEach(b=>b.onclick=()=>setPath(b.dataset.pw));
+ draw();
+ $$('[data-pwgo]').forEach(b=>b.onclick=()=>{setPath(b.dataset.pwgo);$('#model').scrollIntoView()});
  $('#xclane').innerHTML=`<div class="lh"><div class="eye">Cross-cutting · all nine steps</div><h3>${PROC.xc.t}</h3><div class="orc"><span class="ob"></span><span><b>${PROC.xc.o}</b> listens to every phase</span></div><p>Every agent reports its events. These five agents turn them into the marketplace experience, metrics, the gate log and reports.</p></div>
  <ol class="x5">${PROC.xc.ag.map(a=>`<li><span class="n">${agNo(a.id)}</span><b>${a.s}</b><span>${a.l}.</span></li>`).join('')}</ol>`;
  $('#gates').innerHTML=`<table><thead><tr><th>Gate</th><th>Position</th><th>Decision</th><th>Decision owner <em>proposed, to validate</em></th></tr></thead><tbody>${Object.entries(GATES).map(([g,x])=>`<tr><td><span class="gb">${g}</span></td><td>${x.pos}</td><td>${x.d}</td><td>${x.who}</td></tr>`).join('')}</tbody></table>`})();
@@ -737,7 +874,7 @@ const CAT={
 const XN=(id,l,l2)=>({id,t:'x',l,l2});
 const WEB={
  dis:[{id:'u',t:'h',l:'Business user'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'iam',t:'s',l:'Access',l2:'policy'},XN('x-apm','Access policy','manager · 3.3'),{id:'own',t:'h',l:'Data owner'},XN('pmo','Programme','cross-cutting'),XN('x-dsn','Design and Build','phase 2'),{id:'dmo',t:'h',l:'DMO lead'},{id:'bl',t:'s',l:'Ranked',l2:'backlog'},{id:'val',t:'s',l:'Value',l2:'benchmarks'}],
- dsn:[{id:'dmo',t:'h',l:'DMO lead'},{id:'his',t:'s',l:'Process',l2:'historian'},{id:'sap',t:'s',l:'SAP',l2:'S/4HANA'},{id:'lims',t:'s',l:'LIMS'},{id:'own',t:'h',l:'Data owner'},XN('x-apm','Access policy','manager · 3.3'),XN('pmo','Programme','cross-cutting'),XN('x-cer','Certify and','Release · phase 3'),{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'kpi',t:'s',l:'KPI SST'},{id:'stw',t:'h',l:'Data steward'},{id:'pat',t:'s',l:'Pattern',l2:'library'},{id:'lh',t:'s',l:'Lakehouse',l2:'repo and CI'}],
+ dsn:[{id:'dmo',t:'h',l:'DMO lead'},{id:'his',t:'s',l:'Process',l2:'historian'},{id:'sap',t:'s',l:'SAP',l2:'S/4HANA'},{id:'bdc',t:'s',l:'SAP Business',l2:'Data Cloud'},{id:'lims',t:'s',l:'LIMS'},{id:'own',t:'h',l:'Data owner'},XN('x-apm','Access policy','manager · 3.3'),XN('pmo','Programme','cross-cutting'),XN('x-cer','Certify and','Release · phase 3'),{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'kpi',t:'s',l:'KPI SST'},{id:'stw',t:'h',l:'Data steward'},{id:'pat',t:'s',l:'Pattern',l2:'library'},{id:'lh',t:'s',l:'Lakehouse',l2:'repo and CI'},{id:'uc',t:'s',l:'Unity',l2:'Catalog'}],
  cer:[{id:'own',t:'h',l:'Data owner'},{id:'lh',t:'s',l:'Lakehouse',l2:'evidence'},{id:'reg',t:'s',l:'Certification',l2:'register'},XN('x-dsn','Design and Build','phase 2'),XN('pmo','Programme','cross-cutting'),XN('x-run','Run and Sustain','phase 4'),{id:'u',t:'h',l:'Requester'},{id:'iam',t:'s',l:'Access',l2:'policy'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'}],
  run:[{id:'po',t:'h',l:'Product owner'},{id:'obs',t:'s',l:'Pipeline',l2:'monitoring'},{id:'tel',t:'s',l:'Usage and',l2:'value telemetry'},{id:'srv',t:'s',l:'Survey',l2:'channel'},XN('x-dis','Discover and','Prioritise · phase 1'),{id:'own',t:'h',l:'Data owner'},XN('x-dsn','Design and Build','phase 2'),XN('pmo','Programme','cross-cutting'),XN('x-mux','Marketplace UX','X.1'),{id:'dmo',t:'h',l:'DMO lead'},{id:'u',t:'h',l:'Consumers'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'}]};
 const NODE_NAME={orch:'Orchestrator',u:'Business user',dmo:'DMO lead',own:'Data owner',stw:'Data steward',po:'Product owner','x-apm':'Access policy manager (3.3)','x-dis':'Discover and Prioritise (phase 1)','x-dsn':'Design and Build (phase 2)','x-cer':'Certify and Release (phase 3)','x-run':'Run and Sustain (phase 4)','x-mux':'Marketplace user experience (X.1)',pmo:'Programme cockpit (cross-cutting)'};
@@ -750,7 +887,8 @@ const IC={
  rt:'<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
  rc:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>',
  ar:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>',
- sp:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>'};
+ sp:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+ sh:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>'};
 const DEMOS={
  dis:{n:1,t:'Discover and Prioritise',st:'Steps 01 Propose · 02 Prioritise · gate G1',front:'Request assistant',fsub:'Business users raise needs; the DMO approves at G1',un:'u',
   lead:'A business user describes a need in plain words. The User Query Analyzer looks for an existing product first. If there is none, the Value case writer turns the need into a proposal with a value case, and the Backlog ranker and sizer scores, sizes and ranks it and prepares the G1 decision for the DMO.',
@@ -761,7 +899,8 @@ const DEMOS={
   lead:'The data contract comes first: schema, sources, grain, refresh, quality rules, SLAs, owner and classification, with KPI definitions from the single source of truth. The data owner signs it and the DMO authorises the build at G2. Then the build agents work from standard patterns, and the quality agents validate and reconcile against the systems of record.',
   cs:[{k:'new',ic:'nw',t:'Full build, signed at G2',m:'Build DP-062',d:'BL-118 Flare gas recovery: contract, KPI conflict, G2, standard-pattern pipelines, code, metadata, packaging, quality and reconciliation.'},
    {k:'extend',ic:'ok',t:'Overlap: extend, do not duplicate',m:'Extend DP-014',d:'BL-112 overlaps DP-014 by 82%: the contract is amended to v2.1 and the existing product is extended.'},
-   {k:'blocked',ic:'lk',t:'Source access blocked',m:'LIMS access denied',d:'BL-121 Produced water: the pipeline account is refused by LIMS, so the Access policy manager steps in while the build goes on.'}]},
+   {k:'blocked',ic:'lk',t:'Source access blocked',m:'LIMS access denied',d:'BL-121 Produced water: the pipeline account is refused by LIMS, so the Access policy manager steps in while the build goes on.'},
+   {k:'sap',ic:'sh',px:1,t:'SAP pathway: turn on and share',m:'SAP maintenance cost',d:'BL-125 Maintenance cost per equipment: SAP already ships the data, so it is turned on in SAP and shared into Unity Catalog, not rebuilt.'}]},
  cer:{n:3,t:'Certify and Release',st:'Gate G3 Owner certifies · 06 Publish',front:'Release console',fsub:'Nothing is published until its data owner certifies it at G3',un:'own',
   lead:'The Certification pack assembler gathers the contract, quality and reconciliation results, lineage and access rules in one pack, and routes it to the data owner at G3. Only a certified product can be published. The Access policy manager sets the access rules at publication, and handles access requests afterwards.',
   cs:[{k:'certify',ic:'ok',t:'Certified at G3, then published',m:'Release DP-062',d:'DP-062 has full evidence: the owner certifies it, access rules are set and the listing goes live.'},
@@ -780,7 +919,7 @@ Object.entries(DEMOS).forEach(([k,M],i)=>{
  const sec=document.createElement('section');sec.className='band demo'+(i%2?' alt':'');sec.id=k;
  sec.innerHTML=`<div class="wrap">
   <div class="head"><div><div class="eye">Demo ${M.n} · Phase ${M.n} · ${M.st}</div><h2>${M.t}</h2><p class="lead">${M.lead}</p></div><button class="ghost" data-tour="${k}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Voice tour of this phase</button></div>
-  <div class="cases" role="group" aria-label="Scenarios">${M.cs.map((c,j)=>`<button data-case="${c.k}" aria-pressed="false"><span class="ct"><span class="ci">${IC[c.ic]}</span>${j?'Edge case':'Main flow'}</span><b>${c.t}</b><span>${c.d}</span></button>`).join('')}</div>
+  <div class="cases" role="group" aria-label="Scenarios">${M.cs.map((c,j)=>`<button data-case="${c.k}" aria-pressed="false"><span class="ct"><span class="ci">${IC[c.ic]}</span>${c.px?'SAP pathway':j?'Edge case':'Main flow'}</span><b>${c.t}</b><span>${c.d}</span></button>`).join('')}</div>
   <div class="con">
    <div class="pane"><div class="ph"><div><b>${M.front}</b><small>${M.fsub}</small></div><div class="ctl"><div class="seg" role="group" aria-label="Mode"><button data-mode="rep" aria-pressed="true">Replay</button><button data-mode="live" aria-pressed="false" disabled title="Live agents run when this page is opened in Claude">Live agents</button></div><div class="seg" role="group" aria-label="Pace"><button data-pace="1" aria-pressed="true">Presenter pace</button><button data-pace="0.3" aria-pressed="false">Fast</button></div><button class="ghost icb" data-reset>Restart</button></div></div>
     <div class="feed" aria-live="polite"><div class="empty"><span>Pick a scenario above${k==='dis'?', or type your own request below':''}. You make the decisions when the agents ask.</span></div></div>
@@ -808,7 +947,7 @@ Object.entries(DEMOS).forEach(([k,M],i)=>{
 
 /* hero matrix: four phases, three scenarios each */
 const mx=$('#matrix');
-mx.innerHTML='<div class="hd"></div><div class="hd">Main flow</div><div class="hd">Edge case</div><div class="hd">Edge case</div>'+Object.entries(DEMOS).map(([k,M])=>`<div class="rl">Phase ${M.n}<small>${M.t}</small></div>`+M.cs.map(c=>`<button data-go="${k}" data-case="${c.k}"><span>${c.m}</span><i>${c.t}</i></button>`).join('')).join('');
+mx.innerHTML='<div class="hd"></div><div class="hd">Main flow</div><div class="hd">Edge case</div><div class="hd">Edge case</div>'+Object.entries(DEMOS).map(([k,M])=>`<div class="rl">Phase ${M.n}<small>${M.t}</small></div>`+M.cs.filter(c=>!c.px).map(c=>`<button data-go="${k}" data-case="${c.k}"><span>${c.m}</span><i>${c.t}</i></button>`).join('')).join('');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#'+g.dataset.go).scrollIntoView();start(g.dataset.go,g.dataset.case);return}
  const s=e.target.closest('[data-scroll]');if(s)$('#'+s.dataset.scroll).scrollIntoView()});
 
@@ -1416,6 +1555,77 @@ SC.run.retire=d=>{const rest=[
    END('Renewed for six months',['The owner kept it running; the agent will ask again in six months.'])])]),
 ]};
 
+/* SAP pathway: SAP already ships the data, so it is turned on and shared, not rebuilt */
+SC.dsn.sap=d=>{
+ const build=[
+  X('G2','G2 · data owner and SAP source owner signed, DMO authorised DP-070 contract v1.0'),
+  DEL('b3','Turn on the SAP products and share them into Unity Catalog'),
+  TL('b3','list_patterns',{pathway:'SAP'},'pat','SAP pathway pattern: PAT-20 SAP product share through BDC Connect, zero-copy'),
+  TH('b3','The maintenance team asked for a custom extractor from the S/4HANA order tables. On the SAP pathway, SAP already ships this data as a product.'),
+  TL('b3','generate_pipeline',{pattern:'custom extractor',source:'S/4HANA order tables'},'sap','Refused: no custom extractors on the SAP pathway',{block:1}),
+  G('b3','pat','On the SAP pathway, products stay where SAP ships them. No custom extractors from SAP tables.'),
+  TL('b3','activate_sap_product',{products:['Maintenance orders','Maintenance costs']},'bdc','2 SAP-managed data products turned on in SAP Business Data Cloud'),
+  TL('b3','share_to_unity_catalog',{via:'BDC Connect',mode:'zero-copy'},'uc','Shared into Unity Catalog as sap_share.maintenance · 2 tables · no data copied'),
+  CARD(code(`<span class="c"># dp_070_share.yml · Data Pipeline builder · pattern PAT-20</span>
+<span class="k">pattern</span>: PAT-20 sap-product-share@1.0
+<span class="k">source</span>: SAP Business Data Cloud, <span class="a">2 SAP-managed data products</span>
+<span class="k">share</span>: BDC Connect → Unity Catalog, <span class="k">mode</span>: zero-copy
+<span class="k">target</span>: sap_share.maintenance           <span class="c"># read-only in Unity Catalog</span>
+<span class="k">contract</span>: DP-070@1.0                  <span class="c"># SLA: shared by 07:00 daily</span>
+<span class="k">extractors</span>: none                       <span class="c"># SAP ships the data</span>`)),
+  RET('b3','SAP products turned on and shared into Unity Catalog, nothing copied'),
+  DEL('b4','Build the semantic model on the SAP side'),
+  TH('b4','Cost per equipment is already an SAP-certified definition. The model stays in Datasphere, so nothing is rewritten in the lakehouse.'),
+  TL('b4','build_semantic_model',{where:'Datasphere',model:'Maintenance cost per equipment'},'bdc','1 analytic model · equipment × month · KPI-205 · exposed through the share'),
+  DEL('b5','Enrich the metadata and record lineage from the SAP source'),
+  TL('b5','record_lineage',{product:'DP-070'},'uc','S/4HANA maintenance orders → SAP data products → Datasphere model → Unity Catalog share → DP-070'),
+  DEL('b6','Package the product around the share'),
+  TL('b6','package_product',{product:'DP-070',version:'1.0.0-rc1'},'lh','Contract · Unity Catalog share · 1 KPI card · metadata · notebook · no copied tables'),
+  X('04','DP-070 turned on and shared on the SAP pathway'),
+  DEL('b7',"Run the contract's quality rules on the share"),
+  TL('b7','run_quality_rules',{on:'sap_share.maintenance',rules:5},'uc','5 of 5 rules pass · 0.6% of orders have no equipment, within the rule'),
+  DEL('b8','Reconcile against the SAP source, which is mandatory on this pathway'),
+  TL('b8','reconcile',{measure:'maintenance cost, Q3',against:'SAP S/4HANA'},'sap','Product AED 48.2 m · S/4HANA AED 48.2 m · exact match'),
+  TL('b8','reconcile',{measure:'order count, Q3',against:'SAP S/4HANA'},'sap','12,406 orders on both sides'),
+  CARD(tcard('Reconciliation against SAP','Data Quality Reconciler · agent 2.8',pv([['Measure','System of record','Difference','Result'],['Maintenance cost, Q3','SAP S/4HANA','0.0%','Match'],['Order count, Q3','SAP S/4HANA','0.0%','Match']]))),
+  RET('b8','Reconciled exactly with SAP'),
+  TH('orch','Cost data is restricted in SAP to three roles. Their access rights travel with the product, so the owner can check the mapping into Unity Catalog before certifying it at G3.'),
+  X('05','DP-070 validated: quality rules pass, exact match with SAP'),
+  HAND('x-cer','DP-070 1.0.0-rc1 handed to Certify and Release, with its SAP access rights to map before G3'),
+  END('Turned on and shared, not rebuilt: the SAP pathway',['Same steps, same agents and the same G2 gate as any other product.','SAP shipped the data, so there was no custom extractor and no copy: it reached Unity Catalog through BDC Connect.','Reconciliation against SAP was mandatory and matched exactly. The SAP access rights go to Certify and Release for mapping.'],{next:['cer','certify','See how a product is certified']})];
+ return [
+ U('Start design of BL-125 Maintenance cost per equipment, approved at G1 on the SAP pathway.','DMO lead'),
+ A('Starting BL-125 from its G1 pack. It is tagged SAP pathway: every source is in SAP S/4HANA.'),
+ TL('orch','check_overlap',{item:'BL-125'},'cat','No product with this scope in the marketplace'),
+ TL('orch','list_sap_products',{q:'maintenance orders and costs'},'bdc','2 SAP-managed data products cover it: maintenance orders, and maintenance costs. Not yet turned on for ADNOC.'),
+ TH('orch','SAP already ships this data. Building our own pipelines would duplicate SAP and could break at its next release. The build goes to the SAP pathway: turn on and share.'),
+ DEL('b1','Draft the data contract from the SAP definition'),
+ TL('b1','read_sap_definition',{products:2},'bdc','31 fields · grain order × day · daily refresh, as SAP defines it'),
+ TH('b1','Schema and grain are SAP’s, not ours to design. The contract adds what SAP does not give us: the owner, the SLA, quality rules, the classification, and who may see cost data.'),
+ TL('b1','draft_contract',{product:'DP-070',version:'0.9',pathway:'SAP'},'lh','Contract v0.9: pathway SAP, 2 SAP products, 5 quality rules, SLA 07:00 daily, owner Maintenance Excellence, Confidential: cost'),
+ DEL('b2','Source the KPI definitions for the contract'),
+ TL('b2','search_kpi_sst',{q:'maintenance cost per equipment'},'kpi','KPI-205 Maintenance cost per equipment (AED, monthly)'),
+ TL('b2','compare_definition',{kpi:'KPI-205',with:'Datasphere'},'bdc','Same formula and currency rule as the SAP-certified definition: no conflict'),
+ RET('b2','KPI-205 is in the contract, matching SAP'),
+ CARD(code(`<span class="c"># DP-070 data contract · v1.0 for signature at G2 · Data contract drafter</span>
+<span class="k">product</span>: Maintenance cost per equipment
+<span class="k">pathway</span>: <span class="a">SAP</span>                  <span class="c"># turn on and share, do not rebuild</span>
+<span class="k">owner</span>: Maintenance Excellence   <span class="k">classification</span>: Confidential: cost
+<span class="k">sources</span>: [SAP data product: maintenance orders, SAP data product: maintenance costs]
+<span class="k">schema</span>: as SAP defines it      <span class="k">sla</span>: shared by 07:00 daily
+<span class="k">kpis</span>: [KPI-205 maintenance cost per equipment]
+<span class="k">reconcile</span>: cost and order count vs SAP S/4HANA, tolerance 0%`)),
+ TL('b1','route_for_signature',{contract:'DP-070 v1.0',to:['data owner','SAP source owner','DMO']},'own','Sent to the data owner and the SAP source owner, then the DMO'),
+ SYS('G2 · contract signature'),
+ ASK('own','G2 · sign the DP-070 data contract?','Maintenance Excellence data owner, with the SAP source owner (proposed for SAP products). 2 SAP products, 5 quality rules, SLA 07:00, Confidential: cost.',[
+  O('Sign the contract','As drafted',[],{rec:1}),
+  O('Sign, with the SLA at 08:00','Leaves time for the SAP overnight jobs',[],{set:{sla:'08:00'}})]),
+ ASK('dmo','G2 · authorise the SAP build of DP-070?','Contract signed. Size S on the SAP pathway, about 4 days, against about 5 weeks for a custom build.',[
+  O('Authorise the build','Turn on and share now',build,{rec:1}),
+  O('Hold until next sprint','Keep the signed contract',[
+   X('G2-','G2 · DP-070 build held by the DMO'),
+   END('Contract signed, build held by the DMO',['The contract is signed and stored with the product.','The DMO chose when the build starts.'])])])]};
+
 /* ---------- under the hood and accelerator catalogue ---------- */
 $('#orchips').innerHTML=Object.values(PROC).map(P=>`<span><i>${P.n}</i>${P.o}</span>`).join('');
 $('#agchips').innerHTML=Object.values(AGI).map(a=>`<span><i>${agNo(a.id)}</i>${a.s}</span>`).join('');
@@ -1473,7 +1683,7 @@ $('#acf').onclick=e=>{const b=e.target.closest('button');if(b)drawAcc(b.dataset.
  step();setInterval(step,1100)})();
 
 /* ---------- live agents: Claude runs the orchestrator and its specialists ---------- */
-const SYSMAP=[[/catalog|product|listing|overlap|marketplace|lineage|metadata|consumer|archive|migration|workspace|schedule_review/,'cat'],[/access|grant|identity|policy|scope|queue/,'iam'],[/value_case|backlog|score|size|g1|design|use_case/,'bl'],[/value|benefit/,'val'],[/pattern/,'pat'],[/historian|totaliser/,'his'],[/lims/,'lims'],[/sap|erp/,'sap'],[/kpi/,'kpi'],[/certif|register|recert/,'reg'],[/sla|incident|logs|checks|freshness/,'obs'],[/telemetry|usage|track/,'tel'],[/survey|responses|feedback|followup/,'srv'],[/contract|pipeline|sql|code|quality|cleansing|package|test|profile|build|reconcil|evidence|results/,'lh'],[/notify/,'u']];
+const SYSMAP=[[/sap_product|sap_definition|semantic_model|datasphere|bdc/,'bdc'],[/unity|share_to/,'uc'],[/catalog|product|listing|overlap|marketplace|lineage|metadata|consumer|archive|migration|workspace|schedule_review/,'cat'],[/access|grant|identity|policy|scope|queue/,'iam'],[/value_case|backlog|score|size|g1|design|use_case/,'bl'],[/value|benefit/,'val'],[/pattern/,'pat'],[/historian|totaliser/,'his'],[/lims/,'lims'],[/sap|erp/,'sap'],[/kpi/,'kpi'],[/certif|register|recert/,'reg'],[/sla|incident|logs|checks|freshness/,'obs'],[/telemetry|usage|track/,'tel'],[/survey|responses|feedback|followup/,'srv'],[/contract|pipeline|sql|code|quality|cleansing|package|test|profile|build|reconcil|evidence|results/,'lh'],[/notify/,'u']];
 function sysFor(d,name,args,sc){const s=sc.sys[name];const j=(name+' '+JSON.stringify(args||{})).toLowerCase();
  for(const [re,n] of SYSMAP)if(re.test(j)&&d.pos[n])return n;return s&&d.pos[s]?s:Object.keys(d.pos).find(n=>WEB[d.k].some(o=>o.id===n&&o.t==='s'))}
 /* read a scenario script into what the live agents need: request, decision points, tool results */
@@ -1487,7 +1697,7 @@ function scen(k,c,V){const sc={req:'',who:'',asks:[],res:{},sys:{},tools:{},bloc
  try{walk(SC[k][c](d0))}catch(e){console.error(e)}return sc}
 const GATE={start_design:'dmo',start_build:'dmo',publish_listing:'own',record_certification:'own',archive_product:'dmo',grant_access:'own'};
 const NOGO=/reject|defer|hold|pause|keep it|not now|^no\b|decline|staging|return/i;
-const RULES={dis:'- Look for an existing product first. Only the DMO approves an item for design, at G1; never start design yourself.',dsn:'- The data contract comes first. No build before the data owner signs it and the DMO authorises the build at G2. Pipelines use approved standard patterns only. Validate with quality rules and reconcile against the systems of record.',cer:'- Compile the certification pack first. Nothing is published before the data owner certifies it at G3. Set access rules at publication.',run:'- Fixes go to x-dsn, new scope to x-dis. Renew, fix or retire is decided by the data owner and the DMO at G4. Archive only after every consumer has moved.'};
+const RULES={dis:'- Look for an existing product first. Only the DMO approves an item for design, at G1; never start design yourself.',dsn:'- The data contract comes first. No build before the data owner signs it and the DMO authorises the build at G2. Pipelines use approved standard patterns only. Validate with quality rules and reconcile against the systems of record. If the item is on the SAP pathway, turn on and share what SAP ships through BDC Connect into Unity Catalog, model in Datasphere, never write custom extractors, and always reconcile against SAP.',cer:'- Compile the certification pack first. Nothing is published before the data owner certifies it at G3. Set access rules at publication.',run:'- Fixes go to x-dsn, new scope to x-dis. Renew, fix or retire is decided by the data owner and the DMO at G4. Archive only after every consumer has moved.'};
 function simulate(d,ag,name,args){const L=d.L,sc=L.sc;
  let g=GATE[name];if(typeof g==='function')g=g(args);if(g&&!d.pos[g])g=null;
  if(name==='start_design'&&d.k==='dis'&&!L.ok.dmo)g='dmo';
@@ -1523,7 +1733,7 @@ Do the task with your tools, calling each with explicit arguments. Use only the 
  chk(d,id);const m=text.match(/RESULT:\s*([\s\S]*)$/);const sum=(m?m[1]:text.replace(/^Thought:.*$/gm,'')).trim().slice(0,500)||'(no result)';
  await step(d,RET(ag,sum),id);L.log.push(`${nm(ag)} → ${sum}`);return sum}
 async function liveRun(d,c,V,id){const k=d.k,P=PROC[k],sc=scen(k,c,V||{});const ac=new AbortController();d.ac=ac;
- const L=d.L={sc,ac,case:c,ok:{},used:{},log:[],blocks:0,free:!!(V&&V.free),brief:`${DEMOS[k].cases[c]}${V&&V.free?' (the request is free text from a business user)':''}`};
+ const L=d.L={sc,ac,case:c,ok:{},used:{},log:[],blocks:0,free:!!(V&&V.free),brief:`${csOf(k,c)?csOf(k,c).t+': '+csOf(k,c).d:c}${V&&V.free?' (the request is free text from a business user)':''}`};
  const people=WEB[k].filter(o=>o.t==='h'),others=WEB[k].filter(o=>o.t==='x');
  await step(d,U(sc.req,sc.who),id);
  add(d,'sys','Live agents · Claude is running the orchestrator and its agents');
@@ -1609,6 +1819,7 @@ const TOURS={
   L('Handoffs between phases','.hands',null,[[0,'Each phase hands its output to the next.'],[0,'An item approved at G1 goes to Design and Build.','.hands>div:nth-child(1)'],[0,'A validated product goes to Certify and Release.','.hands>div:nth-child(2)'],[0,'A certified, published product goes to Run and Sustain.','.hands>div:nth-child(3)'],[0,'From there, fixes go back to Build, and new scope goes back to Propose.','.hands>div:nth-child(4)']]),
   L('Cross-cutting agents','#xclane',null,[[0,'Five more agents work across all nine steps.'],[0,'Marketplace user experience, lifecycle metrics, the gate tracker, the portfolio dashboard, and the report producer.','#xclane ol']]),
   L('Gate owners to validate','#gates',null,[[0,'This table shows each gate, its decision and who decides.'],[0,'The decision owners are proposals. They are assumptions for ADNOC to validate, not fixed governance rules.','.rule']]),
+  L('Two pathways','#paths',null,[[0,'SAP and non-SAP products follow the same lifecycle, with the same agents and the same gates.'],[0,'Only the build differs. SAP products are turned on in SAP and shared into Unity Catalog without copying; non-SAP products are built in Azure Databricks.','#paths .pw-d'],[0,'Both meet in Unity Catalog, and reach people and agents only through the marketplace.','#paths .pw-uc'],[0,'Two SAP-specific agents are proposed, to map SAP access rights and to watch SAP releases.','#paths .pw-g']]),
   L('Behind the scenes','#dis .bs',null,[[0,'Each phase demo has a behind the scenes panel.'],[0,'The spider web puts the phase orchestrator in the centre and its agents around it.','#dis .bs svg.web'],[0,'On the outer ring are the people, the systems, and the phases it hands work to.','#dis .bs svg.web'],[0,'Lines light up as work flows, and every step is logged with its timing.','#dis .bs .met']]),
   L('Programme cockpit','#pmo .ck',null,[[0,'The programme cockpit listens to every phase.'],[0,'Lifecycle metrics count the products that pass each step.','#funnel'],[0,'The gate tracker records every decision at G1 to G4.','#gtrk'],[0,'And the report producer drafts the programme report.','#mkrep']]),
   L('Under the hood','#hood .stack',null,[[0,'Under the hood, every agent runs the same loop: perceive, plan, delegate, act, observe, and hand decisions to a named person.','.loopx'],[0,'The runtime, not the prompt, enforces the guardrails at every gate.','#hood .gr']]),
@@ -1625,7 +1836,7 @@ const TOURS={
   L('Edge case: it already exists','#dis .con',PH_('dis','reuse'),[['u','Now a request that a product already answers: compressor trips at Bab.'],['tl:a1.get_product','The User Query Analyzer finds the compressor trip product.'],['ret:a1','It checks the access policy, and confirms the user can already read it.'],['tl:a1.link_to_workspace','The product is linked to their workspace.'],['end','Nothing new is proposed, and the reuse is counted.']]),
   L('Edge case: access blocked','#dis .con',PH_('dis','blocked'),[['tl:a1.get_product','Last, a product that exists but is confidential.'],['g','Access is blocked, so no data is shown.'],['hand:x-apm','The request goes to the Access policy manager from phase three.'],['tl:x-apm.propose_scope','It narrows the scope to monthly aggregates.'],['ask:own','The data owner decides.'],['end','Access is granted, with an expiry date.']]),
   L('Your turn','#dis .cases',null,[[0,'Your turn. Pick any scenario, or type your own request in the box.'],[0,'Then take the phase two tour, to see how the approved item is designed and built.']])]},
- dsn:{t:'Design and Build',short:'Phase 2 tour',mins:'About 5 min',who:'The DMO, data owners, engineers and stewards',see:['A data contract signed at G2 before any build','Standard-pattern pipelines, code, metadata and packaging','Quality validation and reconciliation'],out:'A validated product, ready for certification',steps:[
+ dsn:{t:'Design and Build',short:'Phase 2 tour',mins:'About 6 min',who:'The DMO, data owners, engineers and stewards',see:['A data contract signed at G2 before any build','Standard-pattern pipelines, code, metadata and packaging','Quality validation and reconciliation','The SAP pathway: turn on and share, not rebuild'],out:'A validated product, ready for certification',steps:[
   L('Who this is for','#dsn .head',null,[[0,'This tour is for the DMO, data owners, engineers and data stewards.'],[0,'In Design and Build, the data contract comes first. Nothing is built until it is signed at gate G2.'],[0,'Then six agents build and validate the product.','#dsn .cases']]),
   L('The data contract','#dsn .con',PH_('dsn','new'),[['u','The DMO starts the design of the flare gas item approved at G1.'],['del:b1','The Data contract drafter takes the G1 pack as its input.'],['tl:b1.profile_source#2','It profiles the sources: the process historian and SAP.'],['tl:b1.draft_contract','And it drafts the contract: grain, sources, quality rules, the SLA, the owner and the classification.']]),
   L('Governed KPIs','#dsn .con',PH_('dsn','new'),[['del:b2','The KPI definer brings in the KPIs from the single source of truth.'],['th:b2','It finds two definitions with the same name and different denominators.'],['ask:stw','It will not choose silently: the data steward decides.'],['pick#1','The steward keeps both, with explicit names.']]),
@@ -1635,6 +1846,7 @@ const TOURS={
   L('Handed to release','#dsn .con',PH_('dsn','new'),[['x:05','Lifecycle metrics counts a validated product.'],['hand:x-cer','It goes to Certify and Release, with its contract and all its results.'],['end','Agents did the work; people decided at every gate.']]),
   L('Edge case: overlap','#dsn .con',PH_('dsn','extend'),[['tl:orch.check_overlap','Now a request that overlaps an existing product by eighty-two percent.'],['ask:dmo','The orchestrator recommends extending that product instead of duplicating it.'],['tl:b1.amend_contract','The contract is amended. It is an additive change, so nothing breaks for current users.'],['ask:own','The data owner signs the amendment at G2.'],['tl:b4.generate_sql','One pipeline is added from a standard pattern, and the transformation coder adds six new columns.'],['end','The product becomes version two point one, and its forty-one users keep working.']]),
   L('Edge case: source blocked','#dsn .con',PH_('dsn','blocked'),[['g',"Last, the lab system refuses the pipeline's service account."],['hand:x-apm','The agent does not work around it. The Access policy manager takes over.'],['tl:b4.generate_sql','Meanwhile the build continues with the other sources.'],['tl:x-apm.grant_access','A day later, the owner of the lab data grants the service account read-only access.'],['tl:b8.reconcile','The reconciler then finds a difference of 3.2 percent with SAP, and flags it.'],['end','Phase three shows what the owner does with it.']]),
+  L('The SAP pathway','#dsn .con',PH_('dsn','sap'),[['tl:orch.list_sap_products','Last, an item on the SAP pathway: maintenance cost per equipment. Before anything is built, the orchestrator finds that SAP already ships this data, as two data products.'],['tl:b1.read_sap_definition','So the Data contract drafter reads the schema and the grain from SAP, instead of designing them. It adds what SAP does not give: the owner, the SLA, quality rules and the classification.'],['ask:own','At gate G2, the data owner signs together with the SAP source owner. Then the DMO authorises a build that is sized in days, not weeks.'],['g','Notice the guardrail. A custom extractor from the SAP tables is refused, because on the SAP pathway, SAP ships the product.'],['tl:b3.share_to_unity_catalog','Instead, the Data Pipeline builder turns the SAP products on, and shares them into Unity Catalog through BDC Connect, without copying any data.'],['tl:b8.reconcile','On this pathway, reconciliation against SAP is mandatory. Here it matches exactly.'],['end','Same steps, same agents and the same gates. Only the way the product is built has changed.']]),
   L('Your turn','#dsn .cases',null,[[0,'Your turn. Run any case and make the decisions yourself, including the ones the agent does not recommend.']])]},
  cer:{t:'Certify and Release',short:'Phase 3 tour',mins:'About 3 min',who:'Data owners, the DMO and the marketplace team',see:['The certification pack','The owner certifying at G3 before publication','A product returned, and an access request'],out:'A certified product, published with access rules',steps:[
   L('Who this is for','#cer .head',null,[[0,'This tour is for data owners, the DMO and the marketplace team.'],[0,'It covers gate G3, where the owner certifies, and step six, Publish.']]),
