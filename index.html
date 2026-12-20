@@ -664,7 +664,7 @@ body.rec #tour .tb{display:none!important}
     </div>
     <div class="p4" id="xclane"></div>
     <div class="gates" id="gates"></div>
-    <div class="rule"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1636" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p><b>No automatic journey from a request to a published product.</b> Agents prepare, recommend and execute; people decide at four gates. The decision owners shown at each gate are proposed assumptions for ADNOC to validate, not fixed governance rules.</p></div>
+    <div class="rule"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1636" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p><b>No automatic journey from a request to a published product.</b> Agents prepare, recommend and execute; people decide at four gates. Each gate is signed off by the people the EDPP governance model names, against the evidence it asks for.</p></div>
     <div class="legend"><span><i class="lg-a"></i>AI agent</span><span><i class="lg-h"></i>Person who decides</span><span><i class="lg-s"></i>System or tool</span><span><i class="lg-x"></i>Agent or phase elsewhere in the lifecycle</span><span><i class="gb">G1</i>Human gate</span></div>
   </div>
 </section>
@@ -713,12 +713,12 @@ body.rec #tour .tb{display:none!important}
       <div class="ly"><div><b>Guardrails and audit</b><small>Enforced by the runtime, not the prompt</small></div><div class="chips2"><span>Human gates G1 to G4, plus access grants</span><span>Data classification</span><span>Least-privilege scopes</span><span>No personal credentials</span><span>Immutable audit trail</span></div></div>
     </div>
     <div class="gr">
-      <div><b>The DMO approves at G1</b>No item moves to design without approval. An agent that tries is refused.<span>Seen in demo 1 · new request</span></div>
-      <div><b>No build before the contract is signed</b>At G2 the data owner signs the contract and the DMO authorises the build.<span>Seen in demo 2 · full build</span></div>
+      <div><b>The DMO and the business owner sign off G1</b>No item moves to design until value and timing are agreed. An agent that tries is refused.<span>Seen in demo 1 · new request</span></div>
+      <div><b>No build before design and security are approved</b>At G2 the business owner signs the contract, and the design board approves the design and security.<span>Seen in demo 2 · full build</span></div>
       <div><b>Standard patterns only</b>A pipeline outside the approved pattern library is refused.<span>Seen in demo 2 · full build</span></div>
-      <div><b>The owner certifies before anything is published</b>At G3 the publisher is blocked until the data owner certifies. A product that misses its contract cannot be certified.<span>Seen in demo 3 · certified and returned</span></div>
+      <div><b>Certified before anything is published</b>At G3 the publisher is blocked until Cybersecurity clears the product and the business owner certifies it. A product that misses its contract cannot be certified.<span>Seen in demo 3 · certified and returned</span></div>
       <div><b>No workarounds on access</b>A refused product or source goes to the Access policy manager, never through personal credentials.<span>Seen in demos 1, 2 and 3 · access</span></div>
-      <div><b>Retire only after consumers move</b>At G4 the data owner and the DMO decide; the Retirement agent archives only when no consumer is left.<span>Seen in demo 4 · retired</span></div>
+      <div><b>Retire only after consumers move</b>At G4 the business owner and the DMO decide; the Retirement agent archives only when no consumer is left.<span>Seen in demo 4 · retired</span></div>
     </div>
   </div>
 </section>
@@ -731,7 +731,7 @@ body.rec #tour .tb{display:none!important}
   </div>
 </section>
 
-<footer><div class="wrap"><span>Demo for ADNOC by Artefact. Synthetic data, synthetic names and values. No ADNOC data is used.</span><span>Agents run on scripted scenarios with live decisions; the request assistant can read free text. Gate decision owners are proposed, to be validated.</span></div></footer>
+<footer><div class="wrap"><span>Demo for ADNOC by Artefact. Synthetic data, synthetic names and values. No ADNOC data is used.</span><span>Agents run on scripted scenarios with live decisions; the request assistant can read free text. Gate sign-offs follow the EDPP governance model.</span></div></footer>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -748,7 +748,7 @@ const PROC={
   {id:'a1',s:'User Query Analyzer',st:'01',l:'Checks the marketplace for an existing product before anything new is proposed, and links the user to it if one exists',in:'Business request in plain words',out:'A link to an existing product, or a confirmed gap'},
   {id:'a2',s:'Value case writer',st:'01',l:"Turns the user's need into a proposal with a value case: problem, users, value estimate, urgency",in:'Confirmed gap from the User Query Analyzer',out:'Request with a value case'},
   {id:'a3',s:'Backlog ranker and sizer',st:'02',l:'Scores value, feasibility and alignment, adds a size estimate, ranks the backlog, prepares the G1 decision for the DMO',in:'Request with a value case',out:'Ranked backlog item with size, and the G1 decision pack'}],
-  ppl:['Business users describe the need and its purpose','The DMO approves items for design at G1']},
+  ppl:['Business users describe the need and its purpose','The DMO and the business owner agree value and timing at G1']},
  dsn:{n:2,t:'Design and Build',o:'Build orchestrator',sub:'Contract, pipelines, transformation, packaging and validation',ag:[
   {id:'b1',s:'Data contract drafter',st:'03',l:'Drafts the data contract (schema, sources, grain, refresh, quality rules, SLAs, owner, classification) and routes it for signature at G2',in:'G1-approved backlog item',out:'Draft data contract for signature at G2'},
   {id:'b2',s:'KPI definer',st:'03',l:'Sources KPI definitions from the single source of truth into the contract and flags conflicting definitions',in:'KPIs named in the value case',out:'Governed KPI definitions in the contract'},
@@ -758,12 +758,12 @@ const PROC={
   {id:'b6',s:'Data Product packager',st:'04',l:'Packages tables, files, metadata and KPI cards into one versioned product',in:'Tables, files, metadata and KPI cards',out:'One versioned product package'},
   {id:'b7',s:'Data Quality validator',st:'05',l:"Runs the contract's quality rules, reports results and recommends cleansing",in:"Packaged product and the contract's quality rules",out:'Quality results and cleansing recommendations'},
   {id:'b8',s:'Data Quality Reconciler',st:'05',l:'Reconciles product totals against the systems of record (for example SAP or the historian) and reports any differences',in:'Product totals and the systems of record',out:'Reconciliation results, differences explained'}],
-  ppl:['Data owner and DMO sign the contract at G2','Data stewards settle KPI conflicts and approve cleansing','Source owners grant access to sources']},
+  ppl:['The business owner signs the contract; the design board approves design and security at G2','Data stewards settle KPI conflicts and approve cleansing','Source owners grant access to sources']},
  cer:{n:3,t:'Certify and Release',o:'Release orchestrator',sub:'Certification pack, owner sign-off, publication and access rules',ag:[
-  {id:'c1',s:'Certification pack assembler',st:'OC',l:'Compiles the contract, quality and reconciliation results, lineage and access rules into the certification pack, and routes it to the data owner at G3',in:'Contract, quality and reconciliation results, lineage, access rules',out:'Certification pack for the data owner'},
+  {id:'c1',s:'Certification pack assembler',st:'OC',l:'Compiles the contract, quality and reconciliation results, lineage and access rules into the certification pack, and routes it to the business owner at G3',in:'Contract, quality and reconciliation results, lineage, access rules',out:'Certification pack for the business owner'},
   {id:'c2',s:'Marketplace publisher',st:'06',l:'Publishes the listing, but only after the owner has certified the product',in:'Owner-certified product (G3)',out:'Marketplace listing'},
   {id:'c3',s:'Access policy manager',st:'06',l:'Sets the access rules at publication, then handles access requests during Operate',in:'Classification and owner rules; later, access requests',out:'Access rules; requests granted, narrowed or refused'}],
-  ppl:['The data owner certifies the product at G3','Data owners approve or narrow access requests']},
+  ppl:['The business owner and Cybersecurity certify the product at G3','Business owners approve or narrow access requests']},
  run:{n:4,t:'Run and Sustain',o:'Run orchestrator',sub:'SLAs, usage and value, feedback, improvement, recertification, retirement',ag:[
   {id:'r1',s:'SLA monitor',st:'07',l:'Watches freshness, volumes and failures against the SLAs, raises incidents and reports SLA performance',in:'SLAs from the contract, and run telemetry',out:'SLA report and incidents'},
   {id:'r2',s:'Usage and value tracker',st:'07',l:'Tracks usage and the value delivered against the original value case',in:'Usage telemetry and the original value case',out:'Usage and value delivered against the case'},
@@ -771,7 +771,7 @@ const PROC={
   {id:'r4',s:'Improvement advisor',st:'07',l:'Turns usage, SLA and feedback signals into changes, and sends them back to Build or Propose',in:'SLA, usage and feedback signals',out:'Changes routed to Build, or new demand to Propose'},
   {id:'r5',s:'Recertification agent',st:'08',l:'Schedules periodic reviews, re-runs the checks, compares the contract with reality and prepares the recertification pack. Recommends renew, fix or retire at G4',in:'Certification due date, contract and current behaviour',out:'Recertification pack and a renew, fix or retire recommendation'},
   {id:'r6',s:'Retirement agent',st:'09',l:'Analyses which consumers depend on the product, plans their move to a replacement, notifies them, then archives the product and delists it',in:'G4 decision to retire',out:'Consumers moved, product archived and delisted'}],
-  ppl:['Product owners agree improvements and releases','Data owner and DMO decide renew, fix or retire at G4']},
+  ppl:['Product owners agree improvements and releases','The DMO and the business owner reconfirm value and quality at G4']},
  xc:{n:'X',t:'Platform and Programme',o:'Programme orchestrator',sub:'Cross-cutting: runs across all nine steps',ag:[
   {id:'x1',s:'Marketplace user experience',st:'ALL',l:'Improves the marketplace pages used across Propose, Publish and Operate',in:'Usage and feedback on marketplace pages',out:'Page improvements across Propose, Publish and Operate'},
   {id:'x2',s:'Lifecycle metrics',st:'ALL',l:'Counts products at each step and through each gate, and measures cycle times',in:'Events from every step',out:'Counts per step and gate, cycle times'},
@@ -794,10 +794,10 @@ const STEPS=[
  {n:'09',t:'Retire',ph:'run',out:'Consumers moved, product archived',go:['run','retire']}];
 STEPS.forEach(s=>s.ag=Object.values(AGI).filter(a=>a.st===s.n).map(a=>a.id));
 const GATES={
- G1:{pos:'After 02 Prioritise',after:'02',d:'Approve the item for design',who:'DMO',node:['dmo']},
- G2:{pos:'After 03 Design contract',after:'03',d:'Sign the data contract and authorise the build',who:'Data owner and DMO',node:['own','dmo']},
- G3:{pos:'After 05 Validate, before 06 Publish',after:'OC',d:'Certify the product for release',who:'Data owner',node:['own']},
- G4:{pos:'After 08 Recertify',after:'08',d:'Renew, fix or retire the product',who:'Data owner and DMO',node:['own','dmo']}};
+ G1:{n:'Prioritisation gate',pos:'After 02 Prioritise',after:'02',d:'Value and timing agreed',who:'DMO and business owner',ev:['Value case','Size estimate','Sources identified'],node:['dmo','own']},
+ G2:{n:'Design gate',pos:'After the data contract (03 Design)',after:'03',d:'Design and security approved',who:'Business owner, Design Authority, Enterprise Architecture, Cybersecurity and IT PMO',ev:['Signed data contract','Solution design','Security assessment','Resources and cost'],node:['own','arb']},
+ G3:{n:'Certification gate',pos:'Before 06 Publish',after:'OC',d:'Certified for use',who:'Business owner and Cybersecurity',ev:['Build validated by the DMO','Quality and reconciliation results','Lineage and access rules','Security clearance'],node:['own','cyb']},
+ G4:{n:'Recertification gate',pos:'Every 12 months, or on change (08 Recertify)',after:'08',d:'Value and quality reconfirmed',who:'DMO and business owner',ev:['Usage and consumers','Quality trend','Running cost'],node:['own','dmo']}};
 const stepName=n=>{const s=STEPS.find(x=>x.n===n);return s?(s.gate?'Gate':s.n)+' '+s.t:'All steps'};
 const agNo=id=>{const a=AGI[id];return a?PROC[a.p].n+'.'+a.i:''};
 
@@ -806,10 +806,10 @@ const agNo=id=>{const a=AGI[id];return a?PROC[a.p].n+'.'+a.i:''};
 const PW={
  '01':{sap:['Reuse check covers SAP-shipped products','The reuse check also searches the data products SAP ships but ADNOC has not turned on yet. If SAP ships it, the answer is to turn it on, not to build it.'],np:['Request with a value case','Same as the common lifecycle: the reuse check searches the marketplace.']},
  '02':{sap:['Ranked item tagged SAP pathway','The ranker proposes the pathway tag (SAP, non-SAP or hybrid) and the DMO confirms it at G1. Turning on an SAP product is sized in days, a custom build in weeks.'],np:['Ranked item tagged non-SAP','Sized as a custom build in Azure Databricks. A hybrid item, which joins an SAP share with non-SAP data, is built on this pathway.']},
- '03':{sap:["Contract based on SAP's definition","Schema, grain and refresh are read from SAP, not designed. KPIs and business terms come from SAP-certified definitions in Datasphere. The SAP source owner co-signs at G2 (proposed)."],np:['Signed data contract','Schema, grain, refresh and quality rules are designed in the contract; KPIs come from the single source of truth.']},
+ '03':{sap:["Contract based on SAP's definition","Schema, grain and refresh are read from SAP, not designed. KPIs and business terms come from SAP-certified definitions in Datasphere."],np:['Signed data contract','Schema, grain, refresh and quality rules are designed in the contract; KPIs come from the single source of truth.']},
  '04':{sap:['SAP product turned on and shared into Unity Catalog','The biggest difference. No pipelines are written: the SAP product is turned on in SAP Business Data Cloud, shared into Unity Catalog through BDC Connect without copying, and modelled in Datasphere. No custom extractors.'],np:['Pipelines in Azure Databricks, bronze to gold','Data lands through Azure Data Factory, is processed by Databricks pipelines from bronze to gold with quality expectations, and is stored as Delta tables. Deployed with Git and Databricks Asset Bundles.']},
  '05':{sap:['Exact reconciliation with SAP','Reconciliation against the SAP source is mandatory, not optional. Quality rules run on the share in Unity Catalog.'],np:['Quality and reconciliation results','Quality rules run in the pipelines; totals are reconciled against the systems of record.']},
- 'OC':{sap:['Pack with the SAP access-rights mapping','The pack also shows how SAP access rights translate into Unity Catalog grants, row filters and masks, reviewed by the SAP security team (proposed) before the owner certifies.'],np:['Certification pack','Same as the common lifecycle.']},
+ 'OC':{sap:['Pack with the SAP access-rights mapping','The pack also shows how SAP access rights translate into Unity Catalog grants, row filters and masks, checked by Cybersecurity before the business owner certifies at G3.'],np:['Certification pack','Same as the common lifecycle.']},
  '06':{sap:['One listing; access derived from SAP rights','Same EDPP listing and request-access flow. Access rules start from the SAP access rights and are kept in step when they change.'],np:['Marketplace listing and access rules','Same as the common lifecycle: Unity Catalog grants, filters and masks set at publication.']},
  '07':{sap:['SLA includes the health of the share','Freshness also covers the BDC Connect share. Improvements to the product itself go to SAP as change requests, not to the build team.'],np:['Monitored service with SLAs','Pipeline runs, freshness and failures are monitored in Databricks; fixes go back to Build.']},
  '08':{sap:['Review also triggered by SAP releases','A new SAP release of the product can change its schema. It triggers a review outside the yearly cycle.'],np:['Renewed certification','Same as the common lifecycle: a periodic review.']},
@@ -859,7 +859,7 @@ let PWSEL='all';
    <div class="lcd-io"><div><span>Takes in</span>${prev?outOf(prev)+(prev.ph!==s.ph?' from '+PROC[prev.ph].t:''):'A business request in plain words'}</div><div><span>Hands on</span>${next?outOf(s)+' to '+(next.gate?'the owner at G3':next.n+' '+next.t):'Nothing: the product is '+(PWSEL==='sap'?'delisted; it stays in SAP':'archived and delisted')}</div></div></div>
    <div class="pwb${PWSEL!=='all'?' f-'+PWSEL:''}"><div class="sap"><span>On the SAP pathway</span>${w.sap[1]}</div><div class="np"><span>On the non-SAP pathway</span>${w.np[1]}</div></div>
    <div class="lcd-b"><div class="lcd-ag">${s.ag.map(id=>agc(AGI[id],agNo(id))).join('')}${props(s).map(p=>agc(p,p.no,1)).join('')}</div>
-   <div class="lcd-side">${g?`<div class="lcd-g"><span class="gb">${s.g}</span><div><b>${g.d}</b><small>Decided by: ${g.who}${PWSEL==='sap'&&s.g==='G2'?', with the SAP source owner':''} <em>proposed, to validate</em></small></div></div>`:`<div class="lcd-g na"><div><b>No gate at this step</b><small>Agents work; people answer the questions they ask.</small></div></div>`}
+   <div class="lcd-side">${g?`<div class="lcd-g"><span class="gb">${s.g}</span><div><b>${g.n}: ${g.d}</b><small>Signed off by: ${g.who}</small><small>Evidence: ${g.ev.join(' · ')}</small></div></div>`:`<div class="lcd-g na"><div><b>No gate at this step</b><small>Agents work; people answer the questions they ask.</small></div></div>`}
    <div class="lcd-p"><div class="eye">People decide in phase ${P.n}</div><ul>${P.ppl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <button data-go="${PWSEL==='sap'&&s.ph==='dsn'?'dsn':s.go[0]}" data-case="${PWSEL==='sap'&&s.ph==='dsn'?'sap':s.go[1]}">See it in demo ${PROC[s.go[0]].n}${PWSEL==='sap'&&s.ph==='dsn'?' · SAP':''}</button></div></div>`}
  lc.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)show(+b.dataset.step)});
@@ -869,7 +869,7 @@ let PWSEL='all';
  $$('[data-pwgo]').forEach(b=>b.onclick=()=>{setPath(b.dataset.pwgo);$('#model').scrollIntoView()});
  $('#xclane').innerHTML=`<div class="lh"><div class="eye">Cross-cutting · all nine steps</div><h3>${PROC.xc.t}</h3><div class="orc"><span class="ob"></span><span><b>${PROC.xc.o}</b> listens to every phase</span></div><p>Every agent reports its events. These five agents turn them into the marketplace experience, metrics, the gate log and reports.</p></div>
  <ol class="x5">${PROC.xc.ag.map(a=>`<li><span class="n">${agNo(a.id)}</span><b>${a.s}</b><span>${a.l}.</span></li>`).join('')}</ol>`;
- $('#gates').innerHTML=`<table><thead><tr><th>Gate</th><th>Position</th><th>Decision</th><th>Decision owner <em>proposed, to validate</em></th></tr></thead><tbody>${Object.entries(GATES).map(([g,x])=>`<tr><td><span class="gb">${g}</span></td><td>${x.pos}</td><td>${x.d}</td><td>${x.who}</td></tr>`).join('')}</tbody></table>`})();
+ $('#gates').innerHTML=`<table><thead><tr><th>Gate</th><th>When</th><th>Outcome</th><th>Signed off by</th><th>Evidence</th></tr></thead><tbody>${Object.entries(GATES).map(([g,x])=>`<tr><td><span class="gb">${g}</span> ${x.n}</td><td>${x.pos}</td><td>${x.d}</td><td>${x.who}</td><td>${x.ev.join('<br>')}</td></tr>`).join('')}</tbody></table>`})();
 
 /* ---------- synthetic estate ---------- */
 const NEVER=/(?!)/;
@@ -888,11 +888,11 @@ const CAT={
 /* ---------- spider web layouts: the outer ring of each phase ---------- */
 const XN=(id,l,l2)=>({id,t:'x',l,l2});
 const WEB={
- dis:[{id:'u',t:'h',l:'Business user'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'iam',t:'s',l:'Access',l2:'policy'},XN('x-apm','Access policy','manager · 3.3'),{id:'own',t:'h',l:'Data owner'},XN('pmo','Programme','cross-cutting'),XN('x-dsn','Design and Build','phase 2'),{id:'dmo',t:'h',l:'DMO lead'},{id:'bl',t:'s',l:'Ranked',l2:'backlog'},{id:'val',t:'s',l:'Value',l2:'benchmarks'}],
- dsn:[{id:'dmo',t:'h',l:'DMO lead'},{id:'his',t:'s',l:'Process',l2:'historian'},{id:'sap',t:'s',l:'SAP',l2:'S/4HANA'},{id:'bdc',t:'s',l:'SAP Business',l2:'Data Cloud'},{id:'lims',t:'s',l:'LIMS'},{id:'own',t:'h',l:'Data owner'},XN('x-apm','Access policy','manager · 3.3'),XN('pmo','Programme','cross-cutting'),XN('x-cer','Certify and','Release · phase 3'),{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'kpi',t:'s',l:'KPI SST'},{id:'stw',t:'h',l:'Data steward'},{id:'pat',t:'s',l:'Pattern',l2:'library'},{id:'lh',t:'s',l:'Lakehouse',l2:'repo and CI'},{id:'uc',t:'s',l:'Unity',l2:'Catalog'}],
- cer:[{id:'own',t:'h',l:'Data owner'},{id:'lh',t:'s',l:'Lakehouse',l2:'evidence'},{id:'reg',t:'s',l:'Certification',l2:'register'},XN('x-dsn','Design and Build','phase 2'),XN('pmo','Programme','cross-cutting'),XN('x-run','Run and Sustain','phase 4'),{id:'u',t:'h',l:'Requester'},{id:'iam',t:'s',l:'Access',l2:'policy'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'}],
- run:[{id:'po',t:'h',l:'Product owner'},{id:'obs',t:'s',l:'Pipeline',l2:'monitoring'},{id:'tel',t:'s',l:'Usage and',l2:'value telemetry'},{id:'srv',t:'s',l:'Survey',l2:'channel'},XN('x-dis','Discover and','Prioritise · phase 1'),{id:'own',t:'h',l:'Data owner'},XN('x-dsn','Design and Build','phase 2'),XN('pmo','Programme','cross-cutting'),XN('x-mux','Marketplace UX','X.1'),{id:'dmo',t:'h',l:'DMO lead'},{id:'u',t:'h',l:'Consumers'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'}]};
-const NODE_NAME={orch:'Orchestrator',u:'Business user',dmo:'DMO lead',own:'Data owner',stw:'Data steward',po:'Product owner','x-apm':'Access policy manager (3.3)','x-dis':'Discover and Prioritise (phase 1)','x-dsn':'Design and Build (phase 2)','x-cer':'Certify and Release (phase 3)','x-run':'Run and Sustain (phase 4)','x-mux':'Marketplace user experience (X.1)',pmo:'Programme cockpit (cross-cutting)'};
+ dis:[{id:'u',t:'h',l:'Business user'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'iam',t:'s',l:'Access',l2:'policy'},XN('x-apm','Access policy','manager · 3.3'),{id:'own',t:'h',l:'Business owner'},XN('pmo','Programme','cross-cutting'),XN('x-dsn','Design and Build','phase 2'),{id:'dmo',t:'h',l:'DMO lead'},{id:'bl',t:'s',l:'Ranked',l2:'backlog'},{id:'val',t:'s',l:'Value',l2:'benchmarks'}],
+ dsn:[{id:'dmo',t:'h',l:'DMO lead'},{id:'his',t:'s',l:'Process',l2:'historian'},{id:'sap',t:'s',l:'SAP',l2:'S/4HANA'},{id:'bdc',t:'s',l:'SAP Business',l2:'Data Cloud'},{id:'lims',t:'s',l:'LIMS'},{id:'own',t:'h',l:'Business owner'},XN('x-apm','Access policy','manager · 3.3'),XN('pmo','Programme','cross-cutting'),XN('x-cer','Certify and','Release · phase 3'),{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'kpi',t:'s',l:'KPI SST'},{id:'stw',t:'h',l:'Data steward'},{id:'arb',t:'h',l:'Design board'},{id:'pat',t:'s',l:'Pattern',l2:'library'},{id:'lh',t:'s',l:'Lakehouse',l2:'repo and CI'},{id:'uc',t:'s',l:'Unity',l2:'Catalog'}],
+ cer:[{id:'own',t:'h',l:'Business owner'},{id:'cyb',t:'h',l:'Cybersecurity'},{id:'lh',t:'s',l:'Lakehouse',l2:'evidence'},{id:'reg',t:'s',l:'Certification',l2:'register'},XN('x-dsn','Design and Build','phase 2'),XN('pmo','Programme','cross-cutting'),XN('x-run','Run and Sustain','phase 4'),{id:'u',t:'h',l:'Requester'},{id:'iam',t:'s',l:'Access',l2:'policy'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'}],
+ run:[{id:'po',t:'h',l:'Product owner'},{id:'obs',t:'s',l:'Pipeline',l2:'monitoring'},{id:'tel',t:'s',l:'Usage and',l2:'value telemetry'},{id:'srv',t:'s',l:'Survey',l2:'channel'},XN('x-dis','Discover and','Prioritise · phase 1'),{id:'own',t:'h',l:'Business owner'},XN('x-dsn','Design and Build','phase 2'),XN('pmo','Programme','cross-cutting'),XN('x-mux','Marketplace UX','X.1'),{id:'dmo',t:'h',l:'DMO lead'},{id:'u',t:'h',l:'Consumers'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'}]};
+const NODE_NAME={orch:'Orchestrator',u:'Business user',dmo:'DMO lead',own:'Business owner',stw:'Data steward',arb:'Design board (Design Authority, Enterprise Architecture, Cybersecurity, IT PMO)',cyb:'Cybersecurity',po:'Product owner','x-apm':'Access policy manager (3.3)','x-dis':'Discover and Prioritise (phase 1)','x-dsn':'Design and Build (phase 2)','x-cer':'Certify and Release (phase 3)','x-run':'Run and Sustain (phase 4)','x-mux':'Marketplace user experience (X.1)',pmo:'Programme cockpit (cross-cutting)'};
 
 /* ---------- demo shells: one per phase ---------- */
 const IC={
@@ -905,22 +905,22 @@ const IC={
  sp:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
  sh:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>'};
 const DEMOS={
- dis:{n:1,t:'Discover and Prioritise',st:'Steps 01 Propose · 02 Prioritise · gate G1',front:'Request assistant',fsub:'Business users raise needs; the DMO approves at G1',un:'u',
+ dis:{n:1,t:'Discover and Prioritise',st:'Steps 01 Propose · 02 Prioritise · gate G1',front:'Request assistant',fsub:'Business users raise needs; the DMO and the business owner sign off at G1',un:'u',
   lead:'A business user describes a need in plain words. The User Query Analyzer looks for an existing product first. If there is none, the Value case writer turns the need into a proposal with a value case, and the Backlog ranker and sizer scores, sizes and ranks it and prepares the G1 decision for the DMO.',
-  cs:[{k:'new',ic:'nw',t:'New request, approved at G1',m:'Flare gas recovery',d:'No product yet: the need becomes a request with a value case, is ranked and sized, and the DMO approves it at G1.'},
+  cs:[{k:'new',ic:'nw',t:'New request, approved at G1',m:'Flare gas recovery',d:'No product yet: the need becomes a request with a value case, is ranked and sized, and the DMO and the business owner sign it off at G1.'},
    {k:'reuse',ic:'ok',t:'Product exists, reused',m:'Compressor trips',d:'A published product already answers the question: the user is linked to it in a minute, nothing new is proposed.'},
-   {k:'blocked',ic:'lk',t:'Product exists, access blocked',m:'Reservoir data',d:'The product exists but is confidential: the Access policy manager narrows the scope and the data owner decides.'}]},
- dsn:{n:2,t:'Design and Build',st:'Steps 03 Design contract · gate G2 · 04 Build · 05 Validate',front:'Build console',fsub:'Contract first, signed at G2, then build and validate',un:'dmo',
-  lead:'The data contract comes first: schema, sources, grain, refresh, quality rules, SLAs, owner and classification, with KPI definitions from the single source of truth. The data owner signs it and the DMO authorises the build at G2. Then the build agents work from standard patterns, and the quality agents validate and reconcile against the systems of record.',
+   {k:'blocked',ic:'lk',t:'Product exists, access blocked',m:'Reservoir data',d:'The product exists but is confidential: the Access policy manager narrows the scope and the business owner decides.'}]},
+ dsn:{n:2,t:'Design and Build',st:'Steps 03 Design contract · gate G2 · 04 Build · 05 Validate',front:'Build console',fsub:'Contract first, design and security approved at G2, then build and validate',un:'dmo',
+  lead:'The data contract comes first: schema, sources, grain, refresh, quality rules, SLAs, owner and classification, with KPI definitions from the single source of truth. The business owner signs it, and at G2 the Design Authority, Enterprise Architecture, Cybersecurity and IT PMO approve the design and security. Then the build agents work from standard patterns, and the quality agents validate and reconcile against the systems of record.',
   cs:[{k:'new',ic:'nw',t:'Full build, signed at G2',m:'Build DP-062',d:'BL-118 Flare gas recovery: contract, KPI conflict, G2, standard-pattern pipelines, code, metadata, packaging, quality and reconciliation.'},
    {k:'extend',ic:'ok',t:'Overlap: extend, do not duplicate',m:'Extend DP-014',d:'BL-112 overlaps DP-014 by 82%: the contract is amended to v2.1 and the existing product is extended.'},
    {k:'blocked',ic:'lk',t:'Source access blocked',m:'LIMS access denied',d:'BL-121 Produced water: the pipeline account is refused by LIMS, so the Access policy manager steps in while the build goes on.'},
    {k:'sap',ic:'sh',px:1,t:'SAP pathway: turn on and share',m:'SAP maintenance cost',d:'BL-125 Maintenance cost per equipment: SAP already ships the data, so it is turned on in SAP and shared into Unity Catalog, not rebuilt.'}]},
- cer:{n:3,t:'Certify and Release',st:'Gate G3 Owner certifies · 06 Publish',front:'Release console',fsub:'Nothing is published until its data owner certifies it at G3',un:'own',
-  lead:'The Certification pack assembler gathers the contract, quality and reconciliation results, lineage and access rules in one pack, and routes it to the data owner at G3. Only a certified product can be published. The Access policy manager sets the access rules at publication, and handles access requests afterwards.',
+ cer:{n:3,t:'Certify and Release',st:'Gate G3 Owner certifies · 06 Publish',front:'Release console',fsub:'Nothing is published until Cybersecurity clears it and its business owner certifies it at G3',un:'own',
+  lead:'The Certification pack assembler gathers the contract, quality and reconciliation results, lineage and access rules in one pack, and routes it to the business owner at G3. Only a certified product can be published. The Access policy manager sets the access rules at publication, and handles access requests afterwards.',
   cs:[{k:'certify',ic:'ok',t:'Certified at G3, then published',m:'Release DP-062',d:'DP-062 has full evidence: the owner certifies it, access rules are set and the listing goes live.'},
    {k:'reject',ic:'rt',t:'Returned at G3',m:'Reconciliation gap',d:'DP-063 misses its reconciliation tolerance: the pack shows it and the owner returns it to Design and Build.'},
-   {k:'access',ic:'lk',t:'Access request on a live product',m:'Crude pricing access',d:'A refinery planner asks for confidential crude pricing: least-privilege scope, and the data owner decides.'}]},
+   {k:'access',ic:'lk',t:'Access request on a live product',m:'Crude pricing access',d:'A refinery planner asks for confidential crude pricing: least-privilege scope, and the business owner decides.'}]},
  run:{n:4,t:'Run and Sustain',st:'Steps 07 Operate · 08 Recertify · gate G4 · 09 Retire',front:'Run console',fsub:'SLAs, value, feedback, recertification and retirement',un:'po',
   lead:'Once a product is live, the run agents watch its SLAs, track its usage and value against the original value case, collect feedback and route changes back to Build or Propose. Every year the Recertification agent prepares the G4 decision: renew, fix or retire. The Retirement agent moves consumers before anything is archived.',
   cs:[{k:'operate',ic:'sp',t:'Operate: SLA, value and feedback',m:'Freshness incident',d:'DP-062 misses its SLA once: incident, value against the case, feedback, and changes routed to Build and Propose.'},
@@ -1119,12 +1119,12 @@ async function start(k,c,V){const d=D[k];reset(d);d.done=0;const id=d.run;d.case
 const FUN=[['01','01 Propose','Requests with a value case',126],['02','02 Prioritise','Ranked and sized',58],['03','03 Design contract','Contracts signed at G2',19],['04','04 Build','Products built',16],['05','05 Validate','Validated and reconciled',15],['OC','Owner certifies','Certified at G3',14],['06','06 Publish','Published',14],['07','07 Operate','Products in service',61],['08','08 Recertify','Renewed at G4',9],['09','09 Retire','Retired',3]];
 const FX=[['served','Served by an existing product',41],['access','Access requests',57],['granted','Access granted',49],['incident','SLA incidents',6],['improved','Changes routed from Operate',12]];
 const C={};[...FUN,...FX].forEach(([k,,,b])=>C[k]={b:b??0,d:0});FX.forEach(([k,,b])=>C[k]={b,d:0});
-const GT={G1:{p:11,r:4,d:'Approve for design',who:'DMO'},G2:{p:19,r:2,d:'Sign the contract, authorise the build',who:'Data owner and DMO'},G3:{p:14,r:1,d:'Certify for release',who:'Data owner'},G4:{p:9,r:3,d:'Renew, fix or retire',who:'Data owner and DMO'}};
+const GT={G1:{p:11,r:4,d:'Value and timing agreed',who:'DMO and business owner'},G2:{p:19,r:2,d:'Design and security approved',who:'Business owner and design board'},G3:{p:14,r:1,d:'Certified for use',who:'Business owner and Cybersecurity'},G4:{p:9,r:3,d:'Value and quality reconfirmed',who:'DMO and business owner'}};
 Object.values(GT).forEach(g=>{g.pd=0;g.rd=0});
 function frow(k,l,s,max,flash){const v=C[k].b+C[k].d;return `<div class="fr${flash===k?' flash':''}" data-k="${k}"><span>${l}${s?`<small>${s}</small>`:''}</span><span class="bar"><i style="width:${Math.min(100,v/max*100).toFixed(1)}%"></i></span><span class="v">${v}<small class="${C[k].d?'up':''}">${C[k].d?'+'+C[k].d+' this session':'baseline'}</small></span></div>`}
 function drawFunnel(flash){const max=C['01'].b+C['01'].d;
  $('#funnel').innerHTML=FUN.map(([k,l,s])=>frow(k,l,s,max,flash)).join('')+`<div class="frh">Run and access metrics</div>`+FX.map(([k,l])=>frow(k,l,'',max,flash)).join('')}
-function drawGates(flash){$('#gtrk').innerHTML=`<div class="gt-r gt-h"><span></span><span>Decision · owner (proposed)</span><span>Passed</span><span>Returned, held or retired</span></div>`+Object.entries(GT).map(([g,x])=>`<div class="gt-r${flash===g?' flash':''}"><span class="gb">${g}</span><span>${x.d}<small>${x.who}</small></span><span class="v">${x.p+x.pd}${x.pd?`<small class="up">+${x.pd}</small>`:''}</span><span class="v">${x.r+x.rd}${x.rd?`<small class="up">+${x.rd}</small>`:''}</span></div>`).join('')}
+function drawGates(flash){$('#gtrk').innerHTML=`<div class="gt-r gt-h"><span></span><span>Outcome · signed off by</span><span>Passed</span><span>Returned, held or retired</span></div>`+Object.entries(GT).map(([g,x])=>`<div class="gt-r${flash===g?' flash':''}"><span class="gb">${g}</span><span>${x.d}<small>${x.who}</small></span><span class="v">${x.p+x.pd}${x.pd?`<small class="up">+${x.pd}</small>`:''}</span><span class="v">${x.r+x.rd}${x.rd?`<small class="up">+${x.rd}</small>`:''}</span></div>`).join('')}
 drawFunnel();drawGates();
 $('#p4ag').innerHTML=PROC.xc.ag.map(a=>`<span data-a="${a.id}">X.${a.i} ${a.s}</span>`).join('');
 const blink=(id,ms=1600)=>{const e=$(`#p4ag [data-a=${id}]`);if(!e)return;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)};
@@ -1145,7 +1145,7 @@ $('#mkrep').onclick=async()=>{const r=$('#rep');['x2','x3','x4'].forEach(a=>blin
  <div class="facts" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><span>Requests proposed</span>${v('01')}</div><div><span>Reuse</span>${Math.round(v('served')/v('01')*100)}% served by an existing product</div><div><span>Published</span>${v('06')} products · ${v('07')} in service</div><div><span>Gates</span>G1 ${g('G1')} · G2 ${g('G2')} · G3 ${g('G3')} · G4 ${g('G4')} passed; ${rt('G1')+rt('G2')+rt('G3')+rt('G4')} returned or held</div></div>
  <div><b style="font-weight:500">This week</b><ul style="margin:6px 0 0;padding-left:18px">${ev.length?ev.map(l=>`<li>${esc(l.p)}: ${esc(l.t)}</li>`).join(''):'<li>No demo events yet this session: run a phase demo to add live events.</li>'}</ul></div>
  <div><b style="font-weight:500">Watch points</b><ul style="margin:6px 0 0;padding-left:18px"><li>${pend?'Source access is pending for a build: track the access SLA.':'Access lead time: 1.8 days on average, inside the 3-day target.'}</li><li>Cycle time from G1 to G3: 9.5 weeks on average, against a 10-week target.</li><li>${v('incident')} SLA incidents this quarter; 3 recertifications are due next month.</li></ul></div>
- <p class="note">Sending is a human step: the programme lead reviews and shares this report. Gate decision owners are proposed and still to be validated.</p></div></div>`};
+ <p class="note">Sending is a human step: the programme lead reviews and shares this report. Gate sign-offs follow the EDPP governance model.</p></div></div>`};
 
 /* ---------- scenario scripts ---------- */
 const pv=rows=>`<table><thead><tr>${rows[0].map((h,i)=>`<th class="${i&&typeof rows[1][i]==='number'?'r':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr class="${r.hl?'hl':''}">${r.map(c=>`<td class="${typeof c==='number'?'r':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -1187,16 +1187,19 @@ SC.dis.new=d=>{const V=d.V;Object.assign(V,{name:V.name||'Flare gas recovery opp
  TL('a3','prepare_g1_pack',{item:'BL-118'},'bl','G1 pack ready: value case, score, size, dependencies, free design slots'),
  X('02',()=>`BL-118 ranked ${top()?'3rd':'14th'} of 28 and sized M`),
  TL('a3','start_design',{item:'BL-118'},'x-dsn','Refused: an item moves to design only after G1',{block:1}),
- G('a3','x-dsn','No item moves to design without the DMO approving it at G1.'),
+ G('a3','x-dsn','No item moves to design until the DMO and the business owner sign it off at G1.'),
  A(()=>`Your request is BL-118, ranked ${top()?'3rd':'14th'} of 28. Whether it goes to design is decided by the Data Management Office at gate G1, not automatically. The next G1 review is on Thursday.`),
  SYS('Thursday · G1 backlog review'),
- ASK('dmo',()=>`G1 · approve BL-118 ${V.name} for design?`,()=>top()?'Agent recommendation: approve. Most sources are integrated, the size is medium and two design slots are free.':'Agent recommendation: defer. The score is below this quarter\'s cut-off.',[
+ ASK('own',()=>`G1 · agree the value and timing of BL-118 ${V.name}?`,'Gas Operations business owner. The G1 pack holds the value case, the size estimate and the sources identified.',[
+  O('Agree value and timing','Needed this quarter, as the value case says',[],{rec:1}),
+  O('Agree, with a later start','Value agreed; design can wait for a free slot',[])]),
+ ASK('dmo',()=>`G1 · approve BL-118 ${V.name} for design?`,()=>top()?'Business owner agreed value and timing. Agent recommendation: approve. Most sources are integrated, the size is medium and two design slots are free.':'Agent recommendation: defer. The score is below this quarter\'s cut-off.',[
   O('Approve for design','Use one of the two free design slots',[
-   X('G1',()=>`G1 · DMO approved BL-118 ${V.name} for design`),
+   X('G1',()=>`G1 · DMO and business owner signed off BL-118 ${V.name}`),
    TL('a3','update_backlog',{item:'BL-118',status:'approved at G1'},'bl','Status: approved for design · design slot 3 of 4'),
    HAND('x-dsn','BL-118 handed to Design and Build with its value case, score, size and the G1 decision. The Data contract drafter starts next.'),
-   A('Update for you: the DMO approved BL-118 at G1. It now goes to Design and Build, starting with the data contract.'),
-   END('Proposed, prioritised and approved at G1',['The User Query Analyzer looked for an existing product first.','The Value case writer and the Backlog ranker and sizer turned a question into a ranked, sized item.','The DMO, not the user or an agent, approved it at G1. It continues in demo 2.'],{next:['dsn','new','Continue in phase 2: design and build it']})],{rec:top()}),
+   A('Update for you: the DMO and the business owner signed off BL-118 at G1. It now goes to Design and Build, starting with the data contract.'),
+   END('Proposed, prioritised and approved at G1',['The User Query Analyzer looked for an existing product first.','The Value case writer and the Backlog ranker and sizer turned a question into a ranked, sized item.','The DMO and the business owner, not the user or an agent, signed it off at G1. It continues in demo 2.'],{next:['dsn','new','Continue in phase 2: design and build it']})],{rec:top()}),
   O('Defer to next quarter','Keep it ranked in the backlog',[
    X('G1-','G1 · BL-118 deferred by the DMO'),
    TL('a3','update_backlog',{item:'BL-118',status:'deferred'},'bl','Deferred to Q2 · review date set'),
@@ -1248,9 +1251,9 @@ SC.dis.blocked=d=>{const V=d.V;V.p=V.p||'DP-022';const p=CAT[V.p];V.who=V.who||'
   O(V.v2||'A one-off study','Shorter access',[],{set:{dur:'3 months'}})]),
  TH('x-apm',()=>V.p==='DP-022'?`Least privilege: forecasting needs monthly well-level aggregates, not raw gauge logs. Propose a masked view for Bu Hasa wells only, ${V.dur}.`:`Least privilege: the narrowest view that serves the purpose, for ${V.dur}.`),
  TL('x-apm','propose_scope',()=>({product:V.p,duration:V.dur}),'iam',()=>V.p==='DP-022'?`View ${V.p}.agg_monthly: Bu Hasa wells, monthly averages, no raw gauge data, ${V.dur}`:`Masked view of ${V.p}, ${V.dur}`),
- TL('x-apm','route_request',{owner:p.own},'own','Request AR-5531 sent to the data owner · SLA 3 working days'),
+ TL('x-apm','route_request',{owner:p.own},'own','Request AR-5531 sent to the business owner · SLA 3 working days'),
  X('access',`AR-5531 access request for ${V.p} routed to its owner`),
- ASK('own',()=>`${p.own} data owner: approve AR-5531?`,()=>`Requester: ${V.who}. Scope: ${V.p==='DP-022'?'monthly aggregates, Bu Hasa only':'masked view'}, ${V.dur}. Agent assessment: low risk; approve with conditions.`,[
+ ASK('own',()=>`${p.own} business owner: approve AR-5531?`,()=>`Requester: ${V.who}. Scope: ${V.p==='DP-022'?'monthly aggregates, Bu Hasa only':'masked view'}, ${V.dur}. Agent assessment: low risk; approve with conditions.`,[
   O('Approve the narrowed scope','Read-only, masked, expires automatically',[
    TL('x-apm','grant_access',()=>({request:'AR-5531',expires:V.dur}),'iam',()=>`Granted: role ${V.p}-agg-reader, expires in ${V.dur}`),
    X('granted','AR-5531 granted with conditions'),
@@ -1272,7 +1275,7 @@ const sqlFlare=code(`<span class="c">-- fct_flare_recovery.sql · Data Transform
 <span class="k">join</span> {{ source(<span class="a">'sap'</span>, <span class="a">'gas_price'</span>) }} p <span class="k">using</span> (month)`);
 SC.dsn.new=d=>{const V=d.V;V.sla=V.sla||'06:00';
  const build=[
-  X('G2','G2 · data owner signed and DMO authorised DP-062 contract v1.0'),
+  X('G2','G2 · contract signed, design and security approved for DP-062 v1.0'),
   DEL('b3','Build the pipelines from approved standard patterns, as the contract specifies'),
   TL('b3','list_patterns',{source_types:['PI Web API','OData','REST']},'pat','3 approved patterns: PAT-04 historian batch, PAT-07 OData incremental, PAT-09 REST daily'),
   TH('b3','The historian team suggested a custom streaming job. It is not in the pattern library, and the contract asks for daily data.'),
@@ -1350,16 +1353,16 @@ SC.dsn.new=d=>{const V=d.V;V.sla=V.sla||'06:00';
 <span class="k">reconcile</span>: flared volume vs historian, tolerance 1%`)),
  TL('orch','start_build',{item:'BL-118'},'lh','Refused: the contract is not signed',{block:1}),
  G('orch','lh','No build starts before the data contract is signed at G2.'),
- TL('b1','route_for_signature',{contract:'DP-062 v1.0',to:['data owner','DMO']},'own','Sent to the Gas Operations data owner, then the DMO'),
+ TL('b1','route_for_signature',{contract:'DP-062 v1.0',to:['business owner','design board']},'own','Sent to the Gas Operations business owner, then the design board'),
  SYS('G2 · contract signature'),
- ASK('own','G2 · sign the DP-062 data contract?','Gas Operations data owner. 4 sources, 6 quality rules, 2 governed KPIs, SLA 06:00 daily, Internal, no personal data.',[
+ ASK('own','G2 · sign the DP-062 data contract?','Gas Operations business owner. 4 sources, 6 quality rules, 2 governed KPIs, SLA 06:00 daily, Internal, no personal data.',[
   O('Sign the contract','As drafted',[],{rec:1}),
   O('Sign, with the SLA at 07:00','The gas plants close their day at 05:00',[],{set:{sla:'07:00'}})]),
- ASK('dmo','G2 · authorise the build of DP-062?','Contract signed by the data owner. Size M, about 6 weeks, design slot 3 of 4.',[
-  O('Authorise the build','Start Build now',build,{rec:1}),
+ ASK('arb','G2 · approve the design and security of DP-062?','Design Authority, Enterprise Architecture, Cybersecurity and IT PMO. Contract signed by the business owner. Solution design on standard patterns, security assessment with no open findings, size M: about 6 weeks, design slot 3 of 4.',[
+  O('Approve design and security','Start Build now',build,{rec:1}),
   O('Hold until next sprint','Keep the signed contract',[
-   X('G2-','G2 · DP-062 build held by the DMO'),
-   END('Contract signed, build held by the DMO',['The contract is signed and stored with the product.','The DMO chose when the build starts.'])])])]};
+   X('G2-','G2 · DP-062 build held by the design board'),
+   END('Contract signed, build held by the design board',['The contract is signed and stored with the product.','The design board chose when the build starts.'])])])]};
 
 /* overlap: extend, do not duplicate */
 SC.dsn.extend=d=>[
@@ -1375,8 +1378,8 @@ SC.dsn.extend=d=>[
  DEL('b1','Amend the DP-014 data contract for v2.1'),
  TL('b1','amend_contract',{product:'DP-014',from:'v2.0',to:'v2.1'},'lh','Additive: +6 columns, 1 new source (DP-008). No column removed or renamed.'),
  TL('b1','check_consumers',{product:'DP-014'},'cat','41 consumers · none affected by an additive change'),
- ASK('own','G2 · sign the DP-014 v2.1 contract amendment?','Production Engineering data owner. Additive change; 41 consumers unaffected.',[
-  O('Sign the amendment','DMO authorisation follows from the G1 decision',[],{rec:1}),
+ ASK('own','G2 · sign the DP-014 v2.1 contract amendment?','Production Engineering business owner. Additive change; 41 consumers unaffected.',[
+  O('Sign the amendment','Additive change: the G2 design and security approval still holds',[],{rec:1}),
   O('Sign, and tell the 41 users first','Notice before the build',[TL('b1','notify_consumers',{product:'DP-014',users:41},'cat','41 users notified of v2.1')])]),
  X('G2','G2 · DP-014 v2.1 amendment signed'),
  DEL('b3','Add the DP-008 source with a standard pattern'),
@@ -1411,14 +1414,14 @@ SC.dsn.blocked=d=>[
  G('b3','lims','Source access blocked. The agent does not use personal credentials or copy files by hand.'),
  TH('b3','Two of three sources work. Request access for the service account, and keep building what does not depend on LIMS.'),
  HAND('x-apm','Access request for svc-edpp-ingest: read-only, LIMS water_analysis schema','b3'),
- TL('x-apm','route_request',{system:'LIMS',owner:'Laboratory services'},'own','AR-5540 sent to the LIMS data owner · SLA 2 working days'),
+ TL('x-apm','route_request',{system:'LIMS',owner:'Laboratory services'},'own','AR-5540 sent to the LIMS business owner · SLA 2 working days'),
  X('access','AR-5540 pipeline access to LIMS requested for BL-121'),
  ASK('dmo','LIMS access is pending, with a 2-day SLA. How should the build go on?','',[
   O('Build the rest now, add LIMS when granted','No idle time · LIMS columns are stubbed until then',[
    DEL('b4','Write the transformation code for the available sources'),
    TL('b4','generate_sql',{models:3,stub:'lims columns'},'lh','3 models built · LIMS columns stubbed against the contract · 9/9 tests'),
    SYS('One day later'),
-   ASK('own','Grant read access on LIMS water_analysis to svc-edpp-ingest?','Laboratory services data owner. Read-only, one schema, service account, no personal data.',[
+   ASK('own','Grant read access on LIMS water_analysis to svc-edpp-ingest?','Laboratory services business owner. Read-only, one schema, service account, no personal data.',[
     O('Approve, read-only','Expires with the product, reviewed yearly',[
      TL('x-apm','grant_access',{account:'svc-edpp-ingest',scope:'water_analysis, read'},'lims','Granted · logged · review in 12 months'),
      X('granted','AR-5540 granted: BL-121 unblocked'),
@@ -1430,7 +1433,7 @@ SC.dsn.blocked=d=>[
      TL('b7','apply_cleansing',{rules:['normalise to mg/L','deduplicate']},'lh','Quality score 81 → 96'),
      DEL('b8','Reconcile injection volumes against SAP'),
      TL('b8','reconcile',{measure:'injection volume, Q3',against:'SAP S/4HANA'},'sap','Product 3.2% above SAP · tolerance 1% · 2 wells reported twice in SAP'),
-     RET('b8','Difference of 3.2% found and explained; the evidence goes to the data owner'),
+     RET('b8','Difference of 3.2% found and explained; the evidence goes to the business owner'),
      X('05','DP-063 validated with one reconciliation difference to explain'),
      HAND('x-cer','DP-063 handed to Certify and Release with a reconciliation difference flagged'),
      END('Blocked at the source, unblocked through the Access policy manager',["The agent hit a real access wall and did not work around it.","The owner approved in one day while the build went on.","A reconciliation difference is flagged for the owner (demo 3, returned at G3)."],{next:['cer','reject','See what the owner does at G3']})],{rec:1}),
@@ -1446,7 +1449,7 @@ SC.dsn.blocked=d=>[
 SC.cer.certify=d=>[
  U('DP-062 Flare gas recovery opportunities is validated. Prepare it for certification and release.','Build orchestrator','x-dsn'),
  DEL('c1','Compile the certification pack for DP-062'),
- TL('c1','get_contract',{product:'DP-062',version:'1.0'},'lh','Contract v1.0, signed at G2 by the data owner and the DMO'),
+ TL('c1','get_contract',{product:'DP-062',version:'1.0'},'lh','Contract v1.0, signed by the business owner; design and security approved at G2'),
  TL('c1','get_quality_results',{product:'DP-062'},'lh','6 of 6 rules pass · quality score 97'),
  TL('c1','get_reconciliation',{product:'DP-062'},'lh','Flared volume 0.4%, tolerance 1% · capacity and price exact'),
  TL('c1','get_lineage',{product:'DP-062'},'cat','4 sources → 3 tables · lineage complete'),
@@ -1456,22 +1459,25 @@ SC.cer.certify=d=>[
  DEL('c2','Prepare the marketplace listing'),
  TL('c2','draft_listing',{product:'DP-062'},'cat','Listing drafted: description, sample, KPI cards, owner, SLA'),
  TL('c2','publish_listing',{product:'DP-062'},'cat','Refused: DP-062 is not certified',{block:1}),
- G('c2','cat','Nothing is published before the data owner certifies it at G3.'),
- TL('c1','route_to_owner',{pack:'CP-062',owner:'Gas Operations'},'own','Certification pack sent to the data owner'),
- SYS('G3 · owner certification'),
- ASK('own','G3 · certify DP-062 Flare gas recovery opportunities for release?','Gas Operations data owner. Contract met, quality 97, reconciled within 1%, lineage complete.',[
+ G('c2','cat','Nothing is published before Cybersecurity clears it and the business owner certifies it at G3.'),
+ TL('c1','route_to_owner',{pack:'CP-062',owner:'Gas Operations'},'own','Certification pack sent to the business owner'),
+ SYS('G3 · certification'),
+ ASK('cyb','G3 · security clearance for DP-062?','Cybersecurity. Classification Internal, no personal data. Access rules, masking and service accounts checked against the contract.',[
+  O('Grant security clearance','No findings',[],{rec:1}),
+  O('Clear, with a 90-day access review','An extra check on the first consumers',[])]),
+ ASK('own','G3 · certify DP-062 Flare gas recovery opportunities for release?','Gas Operations business owner. Build validated by the DMO, contract met, quality 97, reconciled within 1%, lineage and access rules complete, security cleared.',[
   O('Certify for release','Valid for 12 months; recertification is scheduled',[
    TL('c1','record_certification',{product:'DP-062',valid:'12 months'},'reg','Certified until December 2027 · recertification scheduled'),
-   X('G3','G3 · data owner certified DP-062 v1.0'),
+   X('G3','G3 · Cybersecurity cleared and business owner certified DP-062 v1.0'),
    DEL('c3','Set the access rules at publication'),
    TL('c3','set_access_rules',{product:'DP-062',open_to:['Gas Operations','HSE'],others:'on request'},'iam','Rules active: 2 reader groups · request workflow for others · yearly review'),
-   TL('c2','publish_listing',{product:'DP-062',certified_by:'data owner'},'cat','Live: DP-062 v1.0 · 2 subscriber groups and the requester notified'),
+   TL('c2','publish_listing',{product:'DP-062',certified_by:'business owner'},'cat','Live: DP-062 v1.0 · 2 subscriber groups and the requester notified'),
    X('06','DP-062 v1.0 published on the marketplace'),
    HAND('x-run','DP-062 handed to Run and Sustain: SLA 06:00 daily, value case AED 18M a year, recertification December 2027'),
-   END('Certified by its owner, then published with access rules',['The pack gathered every piece of evidence in one place.','The publisher was blocked until the owner certified at G3.','Access rules were set at publication; Run and Sustain takes over (demo 4).'],{next:['run','operate','Continue in phase 4: run and sustain']})],{rec:1}),
+   END('Certified by its owner, then published with access rules',['The pack gathered every piece of evidence in one place.','The publisher was blocked until Cybersecurity cleared it and the owner certified it at G3.','Access rules were set at publication; Run and Sustain takes over (demo 4).'],{next:['run','operate','Continue in phase 4: run and sustain']})],{rec:1}),
   O('Return to Design and Build','Ask for more evidence',[
    X('G3-','G3 · DP-062 returned to Design and Build'),
-   HAND('x-dsn','DP-062 returned: the data owner asked for more evidence'),
+   HAND('x-dsn','DP-062 returned: the business owner asked for more evidence'),
    END('Returned at G3',['The owner decides what is good enough to release.','The product goes back to Design and Build with the reason.'])])])];
 
 SC.cer.reject=d=>[
@@ -1483,9 +1489,9 @@ SC.cer.reject=d=>[
  G('c1','lh','The product misses a tolerance in its own contract. The pack says so first.'),
  TH('c1','The cause is known: 2 wells are reported twice in SAP. Either the product excludes them, or the contract changes. Both are Design and Build decisions. Recommend: return.'),
  CARD(tcard('Certification pack CP-063 · DP-063 v1.0','Certification pack assembler · agent 3.1',ck([[1,'Data contract v1.0','Signed at G2'],[1,'Quality rules','7 of 7 pass · score 96'],[0,'Reconciliation','3.2% · tolerance 1%'],[1,'Lineage','Complete · 3 sources'],[1,'Access rules','Water Management readers']]))),
- TL('c1','route_to_owner',{pack:'CP-063',owner:'Water Management'},'own','Certification pack sent to the data owner, with the recommendation'),
+ TL('c1','route_to_owner',{pack:'CP-063',owner:'Water Management'},'own','Certification pack sent to the business owner, with the recommendation'),
  SYS('G3 · owner certification'),
- ASK('own','G3 · certify DP-063 Produced water quality?','Water Management data owner. Reconciliation is 3.2% against a 1% tolerance. Agent recommendation: return to Design and Build.',[
+ ASK('own','G3 · certify DP-063 Produced water quality?','Water Management business owner. Reconciliation is 3.2% against a 1% tolerance. Agent recommendation: return to Design and Build.',[
   O('Return to Design and Build','Fix the double-counted wells, then come back',[],{rec:1}),
   O('Certify it anyway','Accept the difference',[
    TL('c1','record_certification',{product:'DP-063'},'reg','Refused: the product does not meet its signed contract',{block:1}),
@@ -1507,10 +1513,10 @@ SC.cer.access=d=>{const V=d.V;return [
   O('No, assay quality only','API gravity, sulphur, yields',[],{rec:1,set:{scope:'assay columns only, prices masked'}}),
   O('Yes, assays and prices','Needs an NDA attestation',[],{set:{scope:'assays and prices, with NDA'}})]),
  TL('c3','propose_scope',()=>({product:'DP-033',scope:V.scope||'assay columns only, prices masked'}),'iam',()=>`View DP-033 · ${V.scope||'assay columns only, prices masked'} · 12 months`),
- TL('c3','route_request',{owner:'Crude Marketing'},'own','AR-5547 sent to the data owner · SLA 3 working days'),
+ TL('c3','route_request',{owner:'Crude Marketing'},'own','AR-5547 sent to the business owner · SLA 3 working days'),
  X('access','AR-5547 access request for DP-033 routed to its owner'),
  TL('c3','check_queue',{older_than:'3 days'},'iam','4 other requests waiting more than 3 days · owners reminded'),
- ASK('own','Approve AR-5547?',()=>`Crude Marketing data owner. Requester: refinery planner, Ruwais. Scope: ${V.scope||'assay columns only, prices masked'}.`,()=>[
+ ASK('own','Approve AR-5547?',()=>`Crude Marketing business owner. Requester: refinery planner, Ruwais. Scope: ${V.scope||'assay columns only, prices masked'}.`,()=>[
   O('Approve the requested scope',()=>V.scope&&/prices,/.test(V.scope)?'Includes prices, NDA recorded':'Prices stay masked',[
    TL('c3','grant_access',()=>({request:'AR-5547',scope:V.scope||'assay only'}),'iam','Granted · expires in 12 months · logged'),
    X('granted','AR-5547 granted'),
@@ -1556,7 +1562,7 @@ SC.run.operate=d=>[
 SC.run.recertify=d=>[
  SYS('DP-014 certification expires in 30 days'),
  DEL('r5','Prepare the 12-month recertification of DP-014'),
- TL('r5','schedule_review',{product:'DP-014',due:'in 30 days'},'cat','Review RC-014 opened · data owner and DMO invited'),
+ TL('r5','schedule_review',{product:'DP-014',due:'in 30 days'},'cat','Review RC-014 opened · business owner and DMO invited'),
  TL('r5','rerun_checks',{product:'DP-014',contract:'v2.1'},'obs','11 of 12 rules pass · completeness on Asab units 94%, rule 98%'),
  TL('r5','compare_contract',{product:'DP-014'},'cat','Schema matches · SLA met 98% of days · drift: Asab units K-4xx stopped sending trips in June'),
  DEL('r2','Report usage and value since the last certification'),
@@ -1566,7 +1572,7 @@ SC.run.recertify=d=>[
  CARD(tcard('Recertification pack RC-014 · DP-014 v2.1','Recertification agent · agent 4.5',ck([[1,'Usage','47 users, +15%'],[1,'Value case','Met'],[1,'SLA','98% of days'],[0,'Completeness, Asab','94% · rule 98%'],[1,'Schema','Matches the contract']]))),
  TH('r5','Valuable and used, but one drift breaks a contract rule. Recommend: renew for 12 months, with a fix for the Asab gap within 60 days.'),
  SYS('G4 · renew, fix or retire'),
- ASK('own','G4 · renew, fix or retire DP-014?','Production Engineering data owner. Recommendation: renew with a fix for the Asab gap within 60 days.',[
+ ASK('own','G4 · renew, fix or retire DP-014?','Production Engineering business owner. Recommendation: renew with a fix for the Asab gap within 60 days.',[
   O('Renew with a fix','Fix the Asab gap within 60 days',[],{rec:1}),
   O('Renew as it is','Accept the gap and change the rule',[G('r5','cat','Accepting the gap changes a contract rule. That is a contract amendment at G2; until then the fix stands.')])]),
  ASK('dmo','G4 · confirm the renewal of DP-014 with a fix?','DMO lead. One Build slot for a small fix, about 3 days.',[
@@ -1575,7 +1581,7 @@ SC.run.recertify=d=>[
  X('G4','G4 · DP-014 renewed for 12 months, with a fix'),
  TL('r5','record_certification',{product:'DP-014',valid:'12 months'},'cat','Recertified until December 2027 · fix FR-318 due in 60 days'),
  HAND('x-dsn','Fix request FR-318 for DP-014: restore trips from Asab units K-4xx','r5'),
- END('Recertified at G4, with a fix',['The agent re-ran every check and compared the contract with reality.','The data owner and the DMO decided at G4; the agent recommended.','The fix goes to Build with a deadline; the product stays live.'])];
+ END('Recertified at G4, with a fix',['The agent re-ran every check and compared the contract with reality.','The business owner and the DMO decided at G4; the agent recommended.','The fix goes to Build with a deadline; the product stays live.'])];
 
 SC.run.retire=d=>{const rest=[
   X('G4-','G4 · DP-019 to be retired, replaced by DP-031'),
@@ -1591,7 +1597,7 @@ SC.run.retire=d=>{const rest=[
   TL('r6','find_consumers',{product:'DP-019'},'cat','No consumers left · all moved to DP-031'),
   TL('r6','archive_product',{product:'DP-019'},'cat','Archived: data kept 7 years under the retention policy · delisted from the marketplace'),
   X('09','DP-019 retired: consumers moved to DP-031, archived and delisted'),
-  END('Retired at G4, with nobody left behind',['Low use and a replacement were found by the agents.','The data owner and the DMO decided at G4.','Consumers moved first; only then was the product archived and delisted.'])];
+  END('Retired at G4, with nobody left behind',['Low use and a replacement were found by the agents.','The business owner and the DMO decided at G4.','Consumers moved first; only then was the product archived and delisted.'])];
  const confirm=ASK('dmo','G4 · confirm the retirement of DP-019?','DMO lead. 4 users, 2 reports and 1 pipeline to move.',[
   O('Confirm retirement','Start the move to DP-031',rest,{rec:1}),
   O('Hold for one quarter','Review again next quarter',[
@@ -1605,7 +1611,7 @@ SC.run.retire=d=>{const rest=[
  TL('r5','rerun_checks',{product:'DP-019'},'obs','Source system scheduled for decommissioning in Q2'),
  TH('r5','Low use, a certified replacement and a source that is going away. Recommend: retire, after moving every consumer to DP-031.'),
  SYS('G4 · renew, fix or retire'),
- ASK('own','G4 · renew, fix or retire DP-019?','Refining Performance data owner. Recommendation: retire; DP-031 replaces it.',[
+ ASK('own','G4 · renew, fix or retire DP-019?','Refining Performance business owner. Recommendation: retire; DP-031 replaces it.',[
   O('Retire','Move the consumers to DP-031 first',[confirm],{rec:1}),
   O('Renew for 6 months','Keep it running for now',[
    X('G4','G4 · DP-019 renewed for 6 months'),
@@ -1615,7 +1621,7 @@ SC.run.retire=d=>{const rest=[
 /* SAP pathway: SAP already ships the data, so it is turned on and shared, not rebuilt */
 SC.dsn.sap=d=>{
  const build=[
-  X('G2','G2 · data owner and SAP source owner signed, DMO authorised DP-070 contract v1.0'),
+  X('G2','G2 · contract signed, design and security approved for DP-070 v1.0'),
   DEL('b3','Turn on the SAP products and share them into Unity Catalog'),
   TL('b3','list_patterns',{pathway:'SAP'},'pat','SAP pathway pattern: PAT-20 SAP product share through BDC Connect, zero-copy'),
   TH('b3','The maintenance team asked for a custom extractor from the S/4HANA order tables. On the SAP pathway, SAP already ships this data as a product.'),
@@ -1672,24 +1678,24 @@ SC.dsn.sap=d=>{
 <span class="k">schema</span>: as SAP defines it      <span class="k">sla</span>: shared by 07:00 daily
 <span class="k">kpis</span>: [KPI-205 maintenance cost per equipment]
 <span class="k">reconcile</span>: cost and order count vs SAP S/4HANA, tolerance 0%`)),
- TL('b1','route_for_signature',{contract:'DP-070 v1.0',to:['data owner','SAP source owner','DMO']},'own','Sent to the data owner and the SAP source owner, then the DMO'),
+ TL('b1','route_for_signature',{contract:'DP-070 v1.0',to:['business owner','design board']},'own','Sent to the Maintenance Excellence business owner, then the design board'),
  SYS('G2 · contract signature'),
- ASK('own','G2 · sign the DP-070 data contract?','Maintenance Excellence data owner, with the SAP source owner (proposed for SAP products). 2 SAP products, 5 quality rules, SLA 07:00, Confidential: cost.',[
+ ASK('own','G2 · sign the DP-070 data contract?','Maintenance Excellence business owner. 2 SAP products, 5 quality rules, SLA 07:00, Confidential: cost.',[
   O('Sign the contract','As drafted',[],{rec:1}),
   O('Sign, with the SLA at 08:00','Leaves time for the SAP overnight jobs',[],{set:{sla:'08:00'}})]),
- ASK('dmo','G2 · authorise the SAP build of DP-070?','Contract signed. Size S on the SAP pathway, about 4 days, against about 5 weeks for a custom build.',[
-  O('Authorise the build','Turn on and share now',build,{rec:1}),
+ ASK('arb','G2 · approve the design and security of DP-070?','Design Authority, Enterprise Architecture, Cybersecurity and IT PMO. Contract signed. SAP pathway design, SAP access rights mapped to Unity Catalog, size S: about 4 days, against about 5 weeks for a custom build.',[
+  O('Approve design and security','Turn on and share now',build,{rec:1}),
   O('Hold until next sprint','Keep the signed contract',[
-   X('G2-','G2 · DP-070 build held by the DMO'),
-   END('Contract signed, build held by the DMO',['The contract is signed and stored with the product.','The DMO chose when the build starts.'])])])]};
+   X('G2-','G2 · DP-070 build held by the design board'),
+   END('Contract signed, build held by the design board',['The contract is signed and stored with the product.','The design board chose when the build starts.'])])])]};
 
 /* ---------- under the hood and accelerator catalogue ---------- */
 $('#orchips').innerHTML=Object.values(PROC).map(P=>`<span><i>${P.n}</i>${P.o}</span>`).join('');
 $('#agchips').innerHTML=Object.values(AGI).map(a=>`<span><i>${agNo(a.id)}</i>${a.s}</span>`).join('');
-const ACX={a1:['Business user confirms the match',90],a2:['Business user answers; requester confirms the case',80],a3:['DMO approves at G1',75],
- b1:['Data owner and DMO sign at G2',75],b2:['Data steward settles KPI conflicts',70],b3:['Engineers review generated code in CI',85],b4:['Engineers review code in CI',85],b5:['Data owner confirms the classification',90],b6:['None: packaging is automatic',95],b7:['Data steward approves cleansing',75],b8:['Data owner reviews any difference',85],
- c1:['Data owner certifies at G3',80],c2:['None after G3: certification releases it',90],c3:['Data owner approves or narrows access',70],
- r1:['On-call engineer handles incidents',85],r2:['None: read-only tracking',95],r3:['Users answer; the agent summarises',85],r4:['Product owner chooses the changes',75],r5:['Data owner and DMO decide at G4',70],r6:['Data owner and DMO decide at G4',70],
+const ACX={a1:['Business user confirms the match',90],a2:['Business user answers; requester confirms the case',80],a3:['DMO and business owner sign off at G1',75],
+ b1:['Business owner signs; design board approves at G2',75],b2:['Data steward settles KPI conflicts',70],b3:['Engineers review generated code in CI',85],b4:['Engineers review code in CI',85],b5:['Business owner confirms the classification',90],b6:['None: packaging is automatic',95],b7:['Data steward approves cleansing',75],b8:['Business owner reviews any difference',85],
+ c1:['Cybersecurity clears; business owner certifies at G3',80],c2:['None after G3: certification releases it',90],c3:['Business owner approves or narrows access',70],
+ r1:['On-call engineer handles incidents',85],r2:['None: read-only tracking',95],r3:['Users answer; the agent summarises',85],r4:['Product owner chooses the changes',75],r5:['Business owner and DMO decide at G4',70],r6:['Business owner and DMO decide at G4',70],
  x1:['Product owner approves page releases',80],x2:['None: counting is automatic',95],x3:['None: records what people decide',95],x4:['None: the view refreshes itself',95],x5:['Programme lead reviews and shares',80]};
 const XT={x1:['update_page','render_banner'],x2:['count_step_events','measure_cycle_time'],x3:['record_gate_decision','update_status'],x4:['render_portfolio','update_view'],x5:['draft_report','list_watch_points']};
 /* tools and scenarios per agent, read from the demo scripts themselves */
@@ -1752,9 +1758,9 @@ function scen(k,c,V){const sc={req:'',who:'',asks:[],res:{},sys:{},tools:{},bloc
   if(s.k==='ask'){const o=v(s.opts);sc.asks.push({who:s.who,q:v(s.q),o:o.map(x=>v(x.l)+(x.rec?' (recommended)':''))});o.forEach(x=>walk(x.then||[]))}
   if(s.k==='end')sc.ends.push(v(s.t))});
  try{walk(SC[k][c](d0))}catch(e){console.error(e)}return sc}
-const GATE={start_design:'dmo',start_build:'dmo',publish_listing:'own',record_certification:'own',archive_product:'dmo',grant_access:'own'};
+const GATE={start_design:'dmo',start_build:'arb',publish_listing:'own',record_certification:'own',archive_product:'dmo',grant_access:'own'};
 const NOGO=/reject|defer|hold|pause|keep it|not now|^no\b|decline|staging|return/i;
-const RULES={dis:'- Look for an existing product first. Only the DMO approves an item for design, at G1; never start design yourself.',dsn:'- The data contract comes first. No build before the data owner signs it and the DMO authorises the build at G2. Pipelines use approved standard patterns only. Validate with quality rules and reconcile against the systems of record. If the item is on the SAP pathway, turn on and share what SAP ships through BDC Connect into Unity Catalog, model in Datasphere, never write custom extractors, and always reconcile against SAP.',cer:'- Compile the certification pack first. Nothing is published before the data owner certifies it at G3. Set access rules at publication.',run:'- Fixes go to x-dsn, new scope to x-dis. Renew, fix or retire is decided by the data owner and the DMO at G4. Archive only after every consumer has moved.'};
+const RULES={dis:'- Look for an existing product first. Only the DMO and the business owner approve an item for design, at G1; never start design yourself.',dsn:'- The data contract comes first. No build before the business owner signs it and the design board (Design Authority, Enterprise Architecture, Cybersecurity, IT PMO) approves the design and security at G2. Pipelines use approved standard patterns only. Validate with quality rules and reconcile against the systems of record. If the item is on the SAP pathway, turn on and share what SAP ships through BDC Connect into Unity Catalog, model in Datasphere, never write custom extractors, and always reconcile against SAP.',cer:'- Compile the certification pack first. Nothing is published before Cybersecurity clears it and the business owner certifies it at G3. Set access rules at publication.',run:'- Fixes go to x-dsn, new scope to x-dis. Renew, fix or retire is decided by the business owner and the DMO at G4. Archive only after every consumer has moved.'};
 function simulate(d,ag,name,args){const L=d.L,sc=L.sc;
  let g=GATE[name];if(typeof g==='function')g=g(args);if(g&&!d.pos[g])g=null;
  if(name==='start_design'&&d.k==='dis'&&!L.ok.dmo)g='dmo';
@@ -1805,7 +1811,7 @@ Decision points in this scenario, in order. At each, call ask_human with the nam
 ${sc.asks.map(a=>`- ${a.who}: ${a.q} Options like: ${a.o.join(' / ')}`).join('\n')||'- none expected'}
 Rules:
 - Work in small steps. Delegate one focused task at a time with delegate_to_agent; the agents call the tools. Never invent tool results.
-- Human gates (decision owners are proposed): G1 after Prioritise (DMO), G2 after Design contract (data owner and DMO), G3 before Publish (data owner), G4 after Recertify (data owner and DMO). Design, build, publication, archiving and access grants are blocked by guardrails until the right person approves through ask_human.\n- Pass what each agent produces to the next agent as its input.
+- Human gates: G1 after Prioritise (DMO and business owner: value and timing), G2 after the data contract (business owner signs; design board approves design and security), G3 before Publish (Cybersecurity clearance, then business owner certifies), G4 every 12 months or on change (business owner and DMO). Design, build, publication, archiving and access grants are blocked by guardrails until the right person approves through ask_human.\n- Pass what each agent produces to the next agent as its input.
 ${RULES[k]}\n- After calling ask_human, stop and end your turn with one short sentence. The answer arrives in the next message.
 - Call report_event when something countable happens: a step completed (01, 02, 04, 05, 06, 09), a gate decision (G1 to G4, add - when returned, held or retired), or served, access, granted, incident, improved.
 - Speak to ${sc.who} in short, plain sentences. Before each tool call, write one line starting with "Thought:".
@@ -1873,38 +1879,38 @@ const TOURS={
   L('The value case','#dis .con',PH_('dis','new'),[['del:a2','The Value case writer takes the confirmed gap as its input.'],['ask:u','It asks who will use the product, and how often.'],['ask:u#2','Then it asks how urgent it is.'],['pick#2','The user needs it this quarter.']]),
   L('Proposed','#dis .con',PH_('dis','new'),[['tl:a2.estimate_value','The agent estimates the value from synthetic benchmarks: about eighteen million dirhams a year.'],['card#1','It writes the request with its value case: the problem, the users, the value and the urgency.'],['x:01','Lifecycle metrics counts a new proposal.']]),
   L('Ranked and sized','#dis .con',PH_('dis','new'),[['del:a3','The Backlog ranker and sizer takes the request and its value case.'],['tl:a3.score_and_size','It scores value, feasibility and alignment, and sizes it: medium, about six weeks.'],['card#2','The item ranks third of twenty-eight.'],['tl:a3.prepare_g1_pack','And the agent prepares the G1 decision pack for the DMO.']]),
-  L('Gate G1','#dis .con',PH_('dis','new'),[['g','Notice the guardrail. The agent tried to start design, and was refused.'],['sys','Only the DMO approves an item for design, at gate G1.'],['ask:dmo','On Thursday the DMO reviews the backlog. The agent recommends approval.'],['pick#3','The DMO approves.']]),
-  L('Handed to design','#dis .con',PH_('dis','new'),[['x:G1','The gate tracker records the G1 decision.'],['hand:x-dsn','The item is handed to Design and Build, with everything the next agent needs.'],['end','The DMO decided, not the user and not an agent.']]),
+  L('Gate G1','#dis .con',PH_('dis','new'),[['g','Notice the guardrail. The agent tried to start design, and was refused.'],['sys','Gate G1 is signed off by two people: the DMO and the business owner.'],['ask:own','At the Thursday review, the business owner agrees the value and the timing.'],['ask:dmo','Then the DMO approves it for design. The agent recommends approval.'],['pick#4','Value and timing are agreed.']]),
+  L('Handed to design','#dis .con',PH_('dis','new'),[['x:G1','The gate tracker records the G1 decision.'],['hand:x-dsn','The item is handed to Design and Build, with everything the next agent needs.'],['end','The DMO and the business owner decided, not the user and not an agent.']]),
   L('Edge case: it already exists','#dis .con',PH_('dis','reuse'),[['u','Now a request that a product already answers: compressor trips at Bab.'],['tl:a1.get_product','The User Query Analyzer finds the compressor trip product.'],['ret:a1','It checks the access policy, and confirms the user can already read it.'],['tl:a1.link_to_workspace','The product is linked to their workspace.'],['end','Nothing new is proposed, and the reuse is counted.']]),
-  L('Edge case: access blocked','#dis .con',PH_('dis','blocked'),[['tl:a1.get_product','Last, a product that exists but is confidential.'],['g','Access is blocked, so no data is shown.'],['hand:x-apm','The request goes to the Access policy manager from phase three.'],['tl:x-apm.propose_scope','It narrows the scope to monthly aggregates.'],['ask:own','The data owner decides.'],['end','Access is granted, with an expiry date.']]),
+  L('Edge case: access blocked','#dis .con',PH_('dis','blocked'),[['tl:a1.get_product','Last, a product that exists but is confidential.'],['g','Access is blocked, so no data is shown.'],['hand:x-apm','The request goes to the Access policy manager from phase three.'],['tl:x-apm.propose_scope','It narrows the scope to monthly aggregates.'],['ask:own','The business owner decides.'],['end','Access is granted, with an expiry date.']]),
   L('What comes next','#dis .con',null,[[0,'That is phase one: a need turned into an approved item at gate G1, or served by a product that already exists.'],[0,'Next, the phase two tour shows how the approved item is designed and built.']])]},
- dsn:{t:'Design and Build',short:'Phase 2 tour',mins:'About 6 min',who:'The DMO, data owners, engineers and stewards',see:['A data contract signed at G2 before any build','Standard-pattern pipelines, code, metadata and packaging','Quality validation and reconciliation','The SAP pathway: turn on and share, not rebuild'],out:'A validated product, ready for certification',steps:[
-  L('Who this is for','#dsn .head',null,[[0,'This tour is for the DMO, data owners, engineers and data stewards.'],[0,'In Design and Build, the data contract comes first. Nothing is built until it is signed at gate G2.'],[0,'Then six agents build and validate the product.','#dsn .bs']]),
+ dsn:{t:'Design and Build',short:'Phase 2 tour',mins:'About 6 min',who:'The DMO, business owners, engineers and stewards',see:['A data contract signed at G2 before any build','Standard-pattern pipelines, code, metadata and packaging','Quality validation and reconciliation','The SAP pathway: turn on and share, not rebuild'],out:'A validated product, ready for certification',steps:[
+  L('Who this is for','#dsn .head',null,[[0,'This tour is for the DMO, business owners, engineers and data stewards.'],[0,'In Design and Build, the data contract comes first. Nothing is built until it is signed at gate G2.'],[0,'Then six agents build and validate the product.','#dsn .bs']]),
   L('The data contract','#dsn .con',PH_('dsn','new'),[['u','The DMO starts the design of the flare gas item approved at G1.'],['del:b1','The Data contract drafter takes the G1 pack as its input.'],['tl:b1.profile_source#2','It profiles the sources: the process historian and SAP.'],['tl:b1.draft_contract','And it drafts the contract: grain, sources, quality rules, the SLA, the owner and the classification.']]),
   L('Governed KPIs','#dsn .con',PH_('dsn','new'),[['del:b2','The KPI definer brings in the KPIs from the single source of truth.'],['th:b2','It finds two definitions with the same name and different denominators.'],['ask:stw','It will not choose silently: the data steward decides.'],['pick#1','The steward keeps both, with explicit names.']]),
-  L('Gate G2','#dsn .con',PH_('dsn','new'),[['card#1','The contract is ready for signature.'],['g','The orchestrator tries to start the build, and is refused: the contract is not signed.'],['ask:own','At gate G2, the data owner signs the contract.'],['ask:dmo','Then the DMO authorises the build.'],['x:G2','The gate tracker records G2.']]),
+  L('Gate G2','#dsn .con',PH_('dsn','new'),[['card#1','The contract is ready for signature.'],['g','The orchestrator tries to start the build, and is refused: the contract is not signed.'],['ask:own','At gate G2, the business owner signs the contract.'],['ask:arb','Then the design board approves the design and security: the Design Authority, Enterprise Architecture, Cybersecurity and the IT PMO.'],['x:G2','The gate tracker records G2.']]),
   L('Build on standard patterns','#dsn .con',PH_('dsn','new'),[['del:b3','The Data Pipeline builder takes the signed contract.'],['g#2','A custom streaming job is refused: only approved standard patterns are allowed.'],['card#2','It builds three pipelines from the pattern library, with their tests.'],['tl:b4.run_contract_tests','The Data Transformation coder writes the code and tests it against the contract.'],['tl:b5.record_lineage','The Metadata enricher records lineage from source to product.'],['card#4','And the packager versions everything as one product.']]),
   L('Validate','#dsn .con',PH_('dsn','new'),[['tl:b7.run_quality_rules',"The Data Quality validator runs the contract's quality rules."],['ask:stw#2','It finds gaps, stuck meters and negative flows, and recommends cleansing. The steward approves.'],['tl:b8.reconcile','The Data Quality Reconciler checks the totals against the historian,'],['card#6','and against SAP. Everything is within the one percent tolerance.']]),
   L('Handed to release','#dsn .con',PH_('dsn','new'),[['x:05','Lifecycle metrics counts a validated product.'],['hand:x-cer','It goes to Certify and Release, with its contract and all its results.'],['end','Agents did the work; people decided at every gate.']]),
-  L('Edge case: overlap','#dsn .con',PH_('dsn','extend'),[['tl:orch.check_overlap','Now a request that overlaps an existing product by eighty-two percent.'],['ask:dmo','The orchestrator recommends extending that product instead of duplicating it.'],['tl:b1.amend_contract','The contract is amended. It is an additive change, so nothing breaks for current users.'],['ask:own','The data owner signs the amendment at G2.'],['tl:b4.generate_sql','One pipeline is added from a standard pattern, and the transformation coder adds six new columns.'],['end','The product becomes version two point one, and its forty-one users keep working.']]),
+  L('Edge case: overlap','#dsn .con',PH_('dsn','extend'),[['tl:orch.check_overlap','Now a request that overlaps an existing product by eighty-two percent.'],['ask:dmo','The orchestrator recommends extending that product instead of duplicating it.'],['tl:b1.amend_contract','The contract is amended. It is an additive change, so nothing breaks for current users.'],['ask:own','The business owner signs the amendment at G2.'],['tl:b4.generate_sql','One pipeline is added from a standard pattern, and the transformation coder adds six new columns.'],['end','The product becomes version two point one, and its forty-one users keep working.']]),
   L('Edge case: source blocked','#dsn .con',PH_('dsn','blocked'),[['g',"Last, the lab system refuses the pipeline's service account."],['hand:x-apm','The agent does not work around it. The Access policy manager takes over.'],['tl:b4.generate_sql','Meanwhile the build continues with the other sources.'],['tl:x-apm.grant_access','A day later, the owner of the lab data grants the service account read-only access.'],['tl:b8.reconcile','The reconciler then finds a difference of 3.2 percent with SAP, and flags it.'],['end','Phase three shows what the owner does with it.']]),
-  L('The SAP pathway','#dsn .con',PH_('dsn','sap'),[['tl:orch.list_sap_products','Last, an item on the SAP pathway: maintenance cost per equipment. Before anything is built, the orchestrator finds that SAP already ships this data, as two data products.'],['tl:b1.read_sap_definition','So the Data contract drafter reads the schema and the grain from SAP, instead of designing them. It adds what SAP does not give: the owner, the SLA, quality rules and the classification.'],['ask:own','At gate G2, the data owner signs together with the SAP source owner. Then the DMO authorises a build that is sized in days, not weeks.'],['g','Notice the guardrail. A custom extractor from the SAP tables is refused, because on the SAP pathway, SAP ships the product.'],['tl:b3.share_to_unity_catalog','Instead, the Data Pipeline builder turns the SAP products on, and shares them into Unity Catalog through BDC Connect, without copying any data.'],['tl:b8.reconcile','On this pathway, reconciliation against SAP is mandatory. Here it matches exactly.'],['end','Same steps, same agents and the same gates. Only the way the product is built has changed.']]),
+  L('The SAP pathway','#dsn .con',PH_('dsn','sap'),[['tl:orch.list_sap_products','Last, an item on the SAP pathway: maintenance cost per equipment. Before anything is built, the orchestrator finds that SAP already ships this data, as two data products.'],['tl:b1.read_sap_definition','So the Data contract drafter reads the schema and the grain from SAP, instead of designing them. It adds what SAP does not give: the owner, the SLA, quality rules and the classification.'],['ask:own','At gate G2, the business owner signs the contract.'],['ask:arb','Then the design board approves the design and security, for a build sized in days, not weeks.'],['g','Notice the guardrail. A custom extractor from the SAP tables is refused, because on the SAP pathway, SAP ships the product.'],['tl:b3.share_to_unity_catalog','Instead, the Data Pipeline builder turns the SAP products on, and shares them into Unity Catalog through BDC Connect, without copying any data.'],['tl:b8.reconcile','On this pathway, reconciliation against SAP is mandatory. Here it matches exactly.'],['end','Same steps, same agents and the same gates. Only the way the product is built has changed.']]),
   L('What comes next','#dsn .con',null,[[0,'That is phase two: a contract signed at G2, then a product built and validated, on either pathway.'],[0,'Next, the phase three tour shows how it is certified and released.']])]},
- cer:{t:'Certify and Release',short:'Phase 3 tour',mins:'About 3 min',who:'Data owners, the DMO and the marketplace team',see:['The certification pack','The owner certifying at G3 before publication','A product returned, and an access request'],out:'A certified product, published with access rules',steps:[
-  L('Who this is for','#cer .head',null,[[0,'This tour is for data owners, the DMO and the marketplace team.'],[0,'It covers gate G3, where the owner certifies, and step six, Publish.']]),
+ cer:{t:'Certify and Release',short:'Phase 3 tour',mins:'About 3 min',who:'Business owners, Cybersecurity, the DMO and the marketplace team',see:['The certification pack','The owner certifying at G3 before publication','A product returned, and an access request'],out:'A certified product, published with access rules',steps:[
+  L('Who this is for','#cer .head',null,[[0,'This tour is for business owners, Cybersecurity, the DMO and the marketplace team.'],[0,'It covers gate G3, where Cybersecurity clears and the business owner certifies, and step six, Publish.']]),
   L('The certification pack','#cer .con',PH_('cer','certify'),[['u','The validated flare gas product arrives from Design and Build.'],['del:c1','The Certification pack assembler gathers the evidence.'],['tl:c1.get_reconciliation','The signed contract, the quality results and the reconciliation,'],['tl:c1.draft_access_rules','the lineage, and the proposed access rules.'],['card#1','Everything goes into one certification pack.']]),
-  L('Gate G3','#cer .con',PH_('cer','certify'),[['tl:c2.draft_listing','The Marketplace publisher drafts the listing.'],['g','When it tries to publish, it is refused: the product is not certified yet.'],['ask:own','At gate G3, the data owner reviews the pack.'],['pick#1','And certifies the product.']]),
+  L('Gate G3','#cer .con',PH_('cer','certify'),[['tl:c2.draft_listing','The Marketplace publisher drafts the listing.'],['g','When it tries to publish, it is refused: the product is not certified yet.'],['ask:cyb','At gate G3, Cybersecurity gives the security clearance first.'],['ask:own','Then the business owner reviews the pack.'],['pick#2','And certifies the product for use.']]),
   L('Published','#cer .con',PH_('cer','certify'),[['x:G3','The certification is recorded, and the gate tracker logs G3.'],['tl:c3.set_access_rules','The Access policy manager sets the access rules.'],['tl:c2.publish_listing#2','Now the publisher can publish.'],['hand:x-run','The product goes to Run and Sustain.'],['end','Nothing was published before the owner certified it.']]),
   L('Edge case: returned at G3','#cer .con',PH_('cer','reject'),[['tl:c1.get_reconciliation','Now a product that misses its contract: a difference of 3.2 percent, against a one percent tolerance.'],['card#1','The pack shows the gap before the owner is asked.'],['ask:own','The agent recommends returning it to Design and Build.'],['x:G3-','The owner returns it, and the gate tracker records the decision.'],['end','Nothing is published, and Design and Build gets a precise fix to make.']]),
-  L('Edge case: access request','#cer .con',PH_('cer','access'),[['g','Last, a refinery planner asks for confidential crude pricing.'],['ask:u','The Access policy manager asks whether prices are really needed.'],['tl:c3.propose_scope','The planner needs only quality data, so the agent narrows the scope and masks the prices.'],['ask:own','It routes the request to the data owner, and chases older requests in the queue.'],['end','The owner decides, and access is granted, scoped to the need.']]),
+  L('Edge case: access request','#cer .con',PH_('cer','access'),[['g','Last, a refinery planner asks for confidential crude pricing.'],['ask:u','The Access policy manager asks whether prices are really needed.'],['tl:c3.propose_scope','The planner needs only quality data, so the agent narrows the scope and masks the prices.'],['ask:own','It routes the request to the business owner, and chases older requests in the queue.'],['end','The owner decides, and access is granted, scoped to the need.']]),
   L('What comes next','#cer .con',null,[[0,'That is phase three: certified at G3, then published with access rules.'],[0,'Next, the phase four tour shows how products are run, renewed and retired.']])]},
- run:{t:'Run and Sustain',short:'Phase 4 tour',mins:'About 4 min',who:'Product owners, data owners and the DMO',see:['SLAs, value and feedback in operation','Recertification at G4','Retirement, with consumers moved first'],out:'Products that stay valuable, or retire cleanly',steps:[
-  L('Who this is for','#run .head',null,[[0,'This tour is for product owners, data owners and the DMO.'],[0,'It covers steps seven to nine, Operate, Recertify and Retire, and gate G4.']]),
+ run:{t:'Run and Sustain',short:'Phase 4 tour',mins:'About 4 min',who:'Product owners, business owners and the DMO',see:['SLAs, value and feedback in operation','Recertification at G4','Retirement, with consumers moved first'],out:'Products that stay valuable, or retire cleanly',steps:[
+  L('Who this is for','#run .head',null,[[0,'This tour is for product owners, business owners and the DMO.'],[0,'It covers steps seven to nine, Operate, Recertify and Retire, and gate G4.']]),
   L('SLAs','#run .con',PH_('run','operate'),[['tl:r1.check_sla','Every morning, the SLA monitor checks each product against its SLAs.'],['tl:r1.read_pipeline_logs','The flare gas product is late. The logs show a renamed historian tag.'],['x:incident','It raises an incident, and the cockpit counts it.'],['ret:r1','The product was still on time on 29 days out of 30.']]),
   L('Value and feedback','#run .con',PH_('run','operate'),[['tl:r2.track_value','The Usage and value tracker compares the value delivered with the original value case.'],['card#1','About six million dirhams a year after ninety days, ahead of plan.'],['tl:r3.collect_responses','The Feedback collector asks the fifty-eight users what they think.']]),
   L('Changes routed','#run .con',PH_('run','operate'),[['th:r4','The Improvement advisor turns these signals into changes.'],['card#2','Fixes go to Build. New scope goes back to Propose.'],['ask:po','The product owner agrees.'],['hand:x-dis','The new scope starts again in phase one, where the DMO decides at G1.'],['end','The lifecycle closes the loop.']]),
-  L('Recertify at G4','#run .con',PH_('run','recertify'),[['tl:r5.rerun_checks','Now the yearly recertification. The Recertification agent re-runs every check.'],['tl:r5.compare_contract','It compares the contract with reality, and finds one data gap.'],['card#1','The pack recommends renewing the product, with a fix.'],['ask:own','At gate G4, the data owner decides,'],['ask:dmo','and the DMO confirms.'],['end','The fix goes to Build with a deadline.']]),
-  L('Retire at G4','#run .con',PH_('run','retire'),[['tl:r2.query_telemetry','Last, a legacy product that few people use.'],['th:r5','A certified replacement exists, so the agent recommends retirement.'],['ask:dmo','At G4, the data owner and the DMO agree.'],['tl:r6.plan_migration','The Retirement agent finds every consumer and plans their move.'],['g','It is not allowed to archive while one report still reads the product.'],['x:09','Thirty days later everyone has moved. The product is archived and delisted.'],['end','Nobody was left behind.']]),
+  L('Recertify at G4','#run .con',PH_('run','recertify'),[['tl:r5.rerun_checks','Now the yearly recertification. The Recertification agent re-runs every check.'],['tl:r5.compare_contract','It compares the contract with reality, and finds one data gap.'],['card#1','The pack recommends renewing the product, with a fix.'],['ask:own','At gate G4, the business owner reconfirms the value and quality,'],['ask:dmo','and the DMO confirms.'],['end','The fix goes to Build with a deadline.']]),
+  L('Retire at G4','#run .con',PH_('run','retire'),[['tl:r2.query_telemetry','Last, a legacy product that few people use.'],['th:r5','A certified replacement exists, so the agent recommends retirement.'],['ask:dmo','At G4, the business owner and the DMO agree.'],['tl:r6.plan_migration','The Retirement agent finds every consumer and plans their move.'],['g','It is not allowed to archive while one report still reads the product.'],['x:09','Thirty days later everyone has moved. The product is archived and delisted.'],['end','Nobody was left behind.']]),
   L('What comes next','#pmo',null,[[0,'That is phase four: products kept valuable, renewed at G4, or retired cleanly.'],[0,'Then look at the programme cockpit, where every step and gate decision shows up.','#funnel']])]}};
 
 const T={sess:0,on:false,i:0,k:0,jump:null,nav:false,paused:false,tts:null,ss:'speechSynthesis' in window,cur:null,onLineCb:null};
