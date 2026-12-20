@@ -1397,7 +1397,16 @@ const TS=()=>T.tour.steps;
 $('#tourcards').innerHTML=Object.entries(TOURS).map(([k,t])=>`<article class="tcard${t.first?' first':''}"><div class="tch"><span>${t.steps.length} steps</span><span>${t.mins}</span></div>${t.first?'<span class="tnew">Start here if you are new</span>':''}<h3>${t.t}</h3><div class="tf"><b>Relevant for</b>${t.who}</div><div class="tf"><b>You will see</b><ul>${t.see.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="tf to"><b>End result</b>${t.out}</div><button class="${t.first?'acc':''}" data-tour="${k}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play with voice</button></article>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b)startTour(b.dataset.tour)});
 function alive(k){if(k!==T.k)throw 'tourjump';if(!T.on)throw 'tourstop'}
-function voiceLabel(){$('#tvoice').textContent=T.tts?'Claude voice':T.ss&&!T.noBrowser?'Browser voice':'Captions only'}
+/* pick the most natural English voice this device has, instead of the browser default */
+const NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|organ|pipe|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|kathy|compact/i;
+function scoreVoice(v){const n=v.name,l=(v.lang||'').toLowerCase();if(!l.startsWith('en')||NOVELTY.test(n))return -1;let s=0;
+ if(/premium/i.test(n))s+=60;else if(/enhanced/i.test(n))s+=50;else if(/natural|neural/i.test(n))s+=55;
+ if(/^google (uk|us) english/i.test(n))s+=40;if(/microsoft .*online/i.test(n))s+=10;
+ if(/daniel|serena|kate|oliver|arthur|martha|samantha|ava|allison|susan|karen|moira|tessa|libby|ryan|sonia|aria|jenny|guy/i.test(n))s+=15;
+ if(l==='en-gb')s+=6;else if(l==='en-us')s+=4;if(!v.localService)s+=2;return s}
+function pickVoice(){if(!T.ss)return;const vs=speechSynthesis.getVoices();let best=null,bs=-1;for(const v of vs){const s=scoreVoice(v);if(s>bs){bs=s;best=v}}T.voice=best;voiceLabel()}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.addEventListener?.('voiceschanged',pickVoice)}
+function voiceLabel(){$('#tvoice').textContent=T.tts?'Claude voice':T.ss&&!T.noBrowser?'Browser voice'+(T.voice?' · '+T.voice.name.replace(/\s*\(.*\)$/,'').replace(/^Microsoft |^Google /,''):''):'Captions only'}
 const hush=()=>{T.onLineCb=null;try{T.tts?.stop()?.catch?.(()=>{})}catch(e){}try{if(T.ss)speechSynthesis.cancel()}catch(e){}};
 async function hold(k){while(T.paused){await sleep(150);alive(k)}}
 const est=t=>Math.max(1600,t.split(/\s+/).length/2.6*1000);
@@ -1419,10 +1428,12 @@ async function speakLines(lines,k,onLine){let at=0;const go=i=>{at=i;onLine(i)};
    const rest=lines.slice(at+1);if(!rest.length)return;return timedLines(rest,k,i=>go(at+1+i))}}
  if(T.ss&&!T.noBrowser){for(let i=0;i<lines.length;i++){go(i);let done=false;
    let bad=false;const t0=Date.now();
-   try{const u=new SpeechSynthesisUtterance(lines[i]);u.lang='en-GB';u.onend=()=>{done=true};u.onerror=()=>{done=true;bad=true};if(i===0)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){done=bad=true}
+   try{const u=new SpeechSynthesisUtterance(lines[i]);if(T.voice){u.voice=T.voice;u.lang=T.voice.lang}else u.lang='en-GB';u.rate=.95;u.onend=()=>{done=true};u.onerror=()=>{done=true;bad=true};if(i===0)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){done=bad=true}
    await wait(est(lines[i])*1.7,k,()=>done);
    /* no voice installed, or speech failed: switch to timed captions so the tour keeps its rhythm */
-   const el=Date.now()-t0;if(bad||el<est(lines[i])*.3){T.noBrowser=true;voiceLabel();await wait(est(lines[i])-el,k);return timedLines(lines.slice(i+1),k,j=>go(i+1+j))}}return}
+   const el=Date.now()-t0;if(bad||el<est(lines[i])*.15){T.noBrowser=true;voiceLabel();await wait(est(lines[i])-el,k);return timedLines(lines.slice(i+1),k,j=>go(i+1+j))}
+   /* a voice that stops early (some browsers cut long lines) still gives the visuals time to follow */
+   if(el<est(lines[i])*.7)await wait(est(lines[i])*.85-el,k)}return}
  return timedLines(lines,k,go)}
 async function timedLines(lines,k,go){for(let i=0;i<lines.length;i++){go(i);await wait(est(lines[i]),k)}}
 
