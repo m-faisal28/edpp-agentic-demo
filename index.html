@@ -1418,8 +1418,11 @@ async function speakLines(lines,k,onLine){let at=0;const go=i=>{at=i;onLine(i)};
   catch(e){alive(k);T.onLineCb=null;if(e?.code==='not_granted'||e?.code==='unavailable'){T.tts=null;voiceLabel()}
    const rest=lines.slice(at+1);if(!rest.length)return;return timedLines(rest,k,i=>go(at+1+i))}}
  if(T.ss&&!T.noBrowser){for(let i=0;i<lines.length;i++){go(i);let done=false;
-   try{const u=new SpeechSynthesisUtterance(lines[i]);u.lang='en-GB';u.onend=u.onerror=()=>{done=true};if(i===0)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){done=true}
-   await wait(est(lines[i])*1.7,k,()=>done)}return}
+   let bad=false;const t0=Date.now();
+   try{const u=new SpeechSynthesisUtterance(lines[i]);u.lang='en-GB';u.onend=()=>{done=true};u.onerror=()=>{done=true;bad=true};if(i===0)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){done=bad=true}
+   await wait(est(lines[i])*1.7,k,()=>done);
+   /* no voice installed, or speech failed: switch to timed captions so the tour keeps its rhythm */
+   const el=Date.now()-t0;if(bad||el<est(lines[i])*.3){T.noBrowser=true;voiceLabel();await wait(est(lines[i])-el,k);return timedLines(lines.slice(i+1),k,j=>go(i+1+j))}}return}
  return timedLines(lines,k,go)}
 async function timedLines(lines,k,go){for(let i=0;i<lines.length;i++){go(i);await wait(est(lines[i]),k)}}
 
