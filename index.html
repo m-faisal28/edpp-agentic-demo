@@ -612,6 +612,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes scl{from{transform:scale(.85,.8)}to{transform:scale(1.05,1.15)}}
 @media(prefers-reduced-motion:reduce){#scene *,.sc-h .lv::before{animation:none!important}#scene .pk{display:none}}
 @media(max-width:600px){.sc-h{position:static;padding:14px 16px 0}.scene svg{min-height:240px}.sc-h .sc-n{display:none}.duo-s{display:none}.duo .eye{flex-basis:100%}}
+
+body.rec #tour .tb{display:none!important}
 </style>
 </head>
 <body>
@@ -2008,7 +2010,7 @@ function startTour(key){hush();release();for(const k in D)if(D[k].mode!=='rep')s
 $('#tback').onclick=()=>goStep(T.i-1);$('#tnext').onclick=()=>{T.nav=false;const n=T.i+1;hush();setPaused(false);if(n>=TS().length){finished(n);return}if(T.i>=TS().length){T.i=n;runTour();return}T.jump=n;T.k++};
 $('#treplay').onclick=()=>{hush();setPaused(false);T.nav=true;T.jump=T.i;T.k++};
 $('#tpause').onclick=()=>setPaused(!T.paused);$('#tstop').onclick=endTour;
-document.addEventListener('keydown',e=>{if(!T.on||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){e.preventDefault();$('#tback').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('#tnext').click()}});
+document.addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P')&&!e.target.closest('input,textarea')){document.body.classList.toggle('rec');if(T.on)fitBar();return}if(!T.on||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){e.preventDefault();$('#tback').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('#tnext').click()}});
 (async()=>{try{const t=await window.claude?.use?.('tts');if(t){T.tts=t;voiceLabel();t.onState?.(({state,reason})=>{if(state==='idle'&&reason==='viewer_stopped'&&T.on)setPaused(true)});
  t.onLine?.(({line,id})=>{T.onLineCb&&T.onLineCb(id,line)})}}catch(e){}})();
 
