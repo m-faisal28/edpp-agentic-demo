@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDPP agentic operating model</title>
+<meta name="claude:search" content="An agentic operating model demo for an energy company's data products programme. Four processes (demand management, data product development, marketplace maintenance, programme management) each run an orchestrator over specialist agents. Three interactive demos show the demand, development and maintenance flows, each with three edge cases (the product exists, does not exist, or exists with access blocked) and a behind-the-scenes spider web of agents, tools and human decisions. Synthetic data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0A1636;--or:#FF6436;--bg:#fff;--ink:#0A1636;--mute:#5B6472;--line:#D5DCE6;--pan:#E8EEF3;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.08}
+h2{font-size:clamp(28px,3.4vw,46px);line-height:1.1}
+h3{font-size:clamp(21px,1.9vw,26px);line-height:1.25}
+p{margin:0}
+a{color:inherit}a:hover,a:focus-visible{color:var(--or)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+code,pre{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.dark{background:var(--navy);color:#fff;--ink:#fff;--mute:#B3BDC7;--line:rgba(255,255,255,.16);--pan:rgba(255,255,255,.06);--card:rgba(255,255,255,.035)}
+.alt{background:#F4F7FA}
+.eye{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.eye b{color:var(--ink);font-weight:500}
+.lead{font-size:17px;color:var(--mute);max-width:70ch;margin-top:16px}
+.note{font-size:13px;color:var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+button,.btn{font:500 13px/1 Geist,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,button:focus-visible,.btn:hover{background:var(--or);border-color:var(--or);color:#0A1636}
+button.ghost{background:transparent;color:var(--ink)}
+button.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.acc{background:var(--or);border-color:var(--or);color:#0A1636}
+button.acc:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.dark button.acc:hover{background:#fff;border-color:#fff;color:#0A1636}
+button:disabled{opacity:.4;cursor:default;pointer-events:none}
+input{font:16px/1.4 Geist,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 12px;min-height:44px;width:100%}
+header{background:var(--navy);color:#fff;padding:18px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1)}
+header .lg{display:flex;align-items:center;gap:16px;font-size:13px;color:#B3BDC7;flex-wrap:wrap}
+header svg{height:20px;width:auto;display:block}
+header nav{display:flex;gap:24px;font-size:13px;flex-wrap:wrap}header nav a{text-decoration:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .note{margin-top:16px;color:#7D8EA2}
+.mx{border:1px solid rgba(255,255,255,.14);border-radius:6px;background:rgba(255,255,255,.03)}
+.mx .mh{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.mx .mh b{font:400 20px/1.2 Spectral,serif}
+.mx .mh span{font-size:12px;color:#7D8EA2}
+.mxg{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.08)}
+.mxg>div{background:#0A1636;padding:12px 14px;font-size:12px;color:#7D8EA2;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:flex-end}
+.mxg>div.rl{text-transform:none;letter-spacing:0;font-size:14px;color:#fff;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.mxg>div.rl small{font-size:12px;color:#7D8EA2}
+.mxg>button{border-radius:0;border:0;background:#0A1636;color:#D5DCE6;min-height:76px;padding:12px 14px;font:400 13px/1.35 Geist,sans-serif;text-align:left;justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:6px}
+.mxg>button i{font-style:normal;font-size:11px;color:#7D8EA2;display:flex;gap:6px;align-items:center}
+.mxg>button i::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid currentColor}
+.mxg>button:hover,.mxg>button:focus-visible{background:#13224a;color:#fff}
+.mxg>button:hover i{color:#FF6436}
+.mxg>button.done i::before{background:#B3BDC7;border-color:#B3BDC7}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.1)}
+.kp div{background:#0A1636;padding:14px 16px}
+.kp b{display:block;font:400 30px/1 Spectral,serif;color:#fff}
+.kp span{font-size:12px;color:#7D8EA2}
+
+/* operating model */
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;position:relative}
+.lane{border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;flex-direction:column;position:relative}
+.lane .lh{padding:20px 20px 16px;border-bottom:1px solid var(--line)}
+.lane .lh .eye{margin-bottom:6px}
+.orc{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+.orc .ob{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--or);display:grid;place-items:center;flex:none}
+.orc .ob::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.orc b{color:var(--ink);font-weight:500}
+.lane ol{list-style:none;margin:0;padding:8px 0;flex:1}
+.lane ol>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 20px;align-items:start}
+.lane li .n{width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:500 12px/1 Geist,sans-serif;font-variant-numeric:tabular-nums}
+.lane li b{display:block;font-weight:500;font-size:14px}
+.lane li span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.ppl{margin:0 20px 16px;padding:12px 14px;background:var(--pan);border-radius:4px;font-size:13px}
+.ppl .eye{margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.ppl ul{margin:0;padding-left:18px;color:var(--ink)}
+.lane .lf{padding:0 20px 20px}
+.lane .lf button{width:100%}
+.arrow{position:absolute;top:118px;right:-48px;width:48px;height:0;border-top:1px solid var(--ink);z-index:2}
+.arrow::after{content:"";position:absolute;right:-1px;top:-5px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.arrow span{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;text-align:center;font-size:11px;line-height:1.3;color:var(--mute)}
+.hands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:32px}
+.hands div{background:#fff;padding:16px 18px;font-size:13px;color:var(--mute)}
+.hands b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:4px}
+.hands code{font-size:12px;color:var(--ink)}
+.p4{margin-top:32px;border:1px solid var(--ink);border-radius:6px;background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0}
+.p4 .lh{padding:24px;border-right:1px solid rgba(255,255,255,.12)}
+.p4 .lh .eye{color:#B3BDC7;margin-bottom:6px}
+.p4 .lh p{font-size:13px;color:#B3BDC7;margin-top:10px}
+.p4 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.p4 li{padding:24px 20px;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
+.p4 li:last-child{border-right:0}
+.p4 li .n{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;font:500 12px/1 Geist,sans-serif}
+.p4 li b{font-weight:500;font-size:14px}
+.p4 li span{font-size:13px;color:#B3BDC7;line-height:1.4}
+.rule{margin-top:32px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border-left:3px solid var(--or);background:var(--pan);border-radius:0 4px 4px 0;font-size:15px}
+.rule b{font-weight:500}
+.legend{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:20px}
+.legend span{display:flex;gap:8px;align-items:center}
+.lg-a{width:14px;height:14px;border-radius:50%;border:1px solid var(--ink)}
+.lg-h{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--or)}
+.lg-s{width:12px;height:12px;border-radius:2px;border:1px solid var(--mute);background:var(--pan)}
+.lg-x{width:14px;height:14px;border-radius:50%;border:1px dashed var(--ink)}
+
+/* demo */
+.demo{border-top:1px solid var(--line)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cases button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:6px;padding:16px 18px;min-height:112px;background:#fff;color:var(--ink);border:1px solid var(--line);font:400 13px/1.4 Geist,sans-serif}
+.cases button .ct{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cases button b{font:400 19px/1.25 Spectral,serif}
+.cases button span{color:var(--mute)}
+.cases button:hover{border-color:var(--ink);background:var(--pan);color:var(--ink)}
+.cases button[aria-pressed=true]{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.cases button.done .ct::after{content:"Seen";margin-left:auto;font-size:11px;letter-spacing:.04em;padding:2px 6px;border:1px solid var(--line);border-radius:2px}
+.ci{width:18px;height:18px;flex:none}
+.ci svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.con{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:24px;align-items:stretch}
+.pane{border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;flex-direction:column;min-height:760px}
+.pane .ph{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pane .ph b{font:400 21px/1.2 Spectral,serif}
+.pane .ph small{display:block;font-size:12px;color:var(--mute)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;padding:2px;gap:2px}
+.seg button{min-height:36px;border:0;border-radius:2px;background:transparent;color:var(--ink);padding:0 10px;font-weight:400;font-size:12.5px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:500}
+.seg button:hover{background:var(--pan);color:var(--ink)}
+.seg button[aria-pressed=true]:hover{background:var(--ink);color:#fff}
+.icb{min-height:38px;padding:0 12px;font-size:12.5px}
+.feed{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-height:420px;overflow-y:auto}
+.feed .empty{color:var(--mute);font-size:14px;margin:auto;text-align:center;max-width:36ch;display:flex;flex-direction:column;gap:12px;align-items:center}
+.f{font-size:14px;animation:up .35s cubic-bezier(.16,1,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.f{animation:none}}
+.f.user{align-self:flex-end;background:var(--navy);color:#fff;padding:10px 14px;border-radius:6px 6px 0 6px;max-width:86%}
+.f.user .lab{display:block;font-size:11px;color:#B3BDC7;margin-bottom:2px;letter-spacing:.02em}
+.f.asst{align-self:flex-start;border:1px solid var(--line);padding:10px 14px;border-radius:6px 6px 6px 0;max-width:92%;background:#fff}
+.f.asst .lab,.f.sub .lab{display:block;font-size:11px;color:var(--mute);margin-bottom:2px;letter-spacing:.02em;font-style:normal}
+.f.sys{align-self:center;font-size:12px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;display:flex;gap:12px;align-items:center;width:100%}
+.f.sys::before,.f.sys::after{content:"";flex:1;height:1px;background:var(--line)}
+.f.del{display:flex;gap:8px;align-items:baseline;font-weight:500;font-size:13px;flex-wrap:wrap}
+.f.del .ar{color:var(--or)}
+.f.del small{font-weight:400;color:var(--mute);flex-basis:100%;padding-left:16px;font-size:13px}
+.f.sub{margin-left:16px;border-left:1px dashed var(--line);padding:0 0 0 12px;color:var(--mute);font-style:italic;font-size:13px}
+.f.tool{margin-left:16px;font-size:12.5px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 10px;background:var(--pan);border-radius:4px}
+.f.tool code{font-size:12px;word-break:break-word}
+.f.tool .rs{color:var(--mute)}
+.f.tool .rs::before{content:"→ ";color:var(--ink)}
+.f.tool.bl{background:transparent;border:1px solid var(--or)}
+.f.guard{margin-left:16px;border:1px solid var(--or);border-radius:4px;padding:8px 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.f.guard svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--ink);stroke-width:1.5}
+.f.ret{margin-left:16px;font-size:13px;border-left:2px solid var(--ink);padding:2px 0 2px 10px}
+.f.hand{font-size:13px;border:1px dashed var(--ink);border-radius:4px;padding:8px 12px;display:flex;gap:10px;align-items:center}
+.f.hand .ar{color:var(--or);font-weight:500}
+.dec{border:1px solid var(--ink);border-radius:6px;padding:16px;background:#fff}
+.dec .who{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dec .who::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--or)}
+.dec .q{font:400 20px/1.3 Spectral,serif;margin:6px 0 6px}
+.dec .cx{color:var(--mute);font-size:13px;margin-bottom:12px}
+.dec .opts{display:flex;flex-direction:column;gap:8px}
+.dec .opts button{flex-direction:column;align-items:flex-start;text-align:left;padding:10px 14px;min-height:56px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400;gap:3px;line-height:1.35}
+.dec .opts button b{font-weight:500}
+.dec .opts button span{color:var(--mute);font-size:13px}
+.dec .opts button:hover{border-color:var(--or);background:var(--pan);color:var(--ink)}
+.dec .opts button.rec{border-color:var(--ink)}
+.dec .opts button.rec b::after{content:"  · agent's recommendation";font-weight:400;color:var(--mute);font-size:12px}
+.dec.done{opacity:.75}.dec.done .opts button{pointer-events:none}
+.dec.done .opts button.ch{border-color:var(--or);opacity:1}
+.dec.done .opts button:not(.ch){display:none}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13px;background:#fff}
+.card .chd{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--pan)}
+.card .chd b{font-weight:500;font-size:14px}
+.card .chd span{font-size:12px;color:var(--mute)}
+.card .cb{padding:12px 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.facts div span{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.tag{font-size:11px;padding:2px 6px;border:1px solid var(--line);border-radius:2px;white-space:nowrap}
+.tag.lk{border-color:var(--or)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--pan);font-weight:500}
+pre.code{margin:0;padding:12px 14px;background:#0A1636;color:#E8EEF3;font-size:12px;line-height:1.55;overflow-x:auto;white-space:pre}
+pre.code .k{color:#FF6436}pre.code .c{color:#7D8EA2}pre.code .a{color:#B3BDC7}
+.bars{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:6px 10px;align-items:center}
+.bars i{display:block;height:8px;background:var(--ink);border-radius:1px}
+.bars i.o{background:var(--or)}
+.bars .v{font-variant-numeric:tabular-nums;text-align:right}
+.tree{font-family:"Geist Mono",monospace;font-size:12px;line-height:1.7;white-space:pre}
+.quote{font:italic 400 15px/1.4 Spectral,serif;border-left:2px solid var(--line);padding-left:10px;margin-top:8px}
+.end{border:1px solid var(--ink);border-radius:6px;padding:16px 18px;background:var(--navy);color:#fff}
+.end .eye{color:#FF6436;margin-bottom:4px}
+.end h4{font:400 21px/1.25 Spectral,serif;margin:0 0 8px}
+.end ul{margin:0;padding-left:18px;font-size:13.5px;color:#D5DCE6;display:grid;gap:4px}
+.end .eb{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.end button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);min-height:40px}
+.end button:hover{background:#fff;color:#0A1636;border-color:#fff}
+.end button.acc{background:#FF6436;border-color:#FF6436;color:#0A1636}
+.end button.acc:hover{background:#fff;border-color:#fff}
+.typing::after{content:"▍";animation:blink 1s steps(2) infinite;color:var(--mute)}@keyframes blink{50%{opacity:0}}
+.chat{border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:36px;font-weight:400;font-size:12.5px;background:#fff;color:var(--ink);border-color:var(--line);text-align:left;line-height:1.3;padding:6px 10px}
+.chips button:hover{border-color:var(--ink);background:var(--pan);color:var(--ink)}
+.chat form{display:flex;gap:8px}
+.chat .note{font-size:12px}
+
+/* backstage */
+.bs{background:var(--navy);color:#fff;border-radius:6px;display:flex;flex-direction:column;min-height:760px;overflow:hidden;border:1px solid #0A1636}
+.bs .ph{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bs .ph b{font:400 21px/1.2 Spectral,serif}
+.bs .ph small{display:block;font-size:12px;color:#7D8EA2}
+.st{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:4px;font-size:12px;color:#D5DCE6;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#7D8EA2}
+.st[data-s=run]::before{background:#fff;animation:pulse 1.2s ease-in-out infinite}
+.st[data-s=wait]::before{background:#FF6436;animation:pulse 1.2s ease-in-out infinite}
+.st[data-s=done]::before{background:#B3BDC7}
+@keyframes pulse{50%{opacity:.3}}
+.met{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.met div{background:#0A1636;padding:12px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.met span{font-size:11px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;color:#7D8EA2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.met b{font:400 28px/1 Spectral,serif;font-variant-numeric:tabular-nums;color:#fff}
+.met div.hot b{color:#FF6436}
+.met b.tick{animation:tick .5s cubic-bezier(.16,1,.3,1)}@keyframes tick{from{transform:translateY(6px);opacity:.3}}
+.web{display:block;width:100%;height:auto;max-height:470px}
+.web text{font-family:Geist,sans-serif;fill:#B3BDC7;font-size:11px}
+.web .ring{fill:none;stroke:rgba(255,255,255,.07)}
+.web .spoke{stroke:rgba(255,255,255,.06)}
+.web .e{stroke:rgba(255,255,255,0);stroke-width:1;fill:none;transition:stroke .4s}
+.web .e.was{stroke:rgba(255,255,255,.32)}
+.web .e.act{stroke:#FF6436;stroke-width:1.6;stroke-dasharray:4 4;animation:dash 0.8s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.web .nd circle.b,.web .nd rect.b{fill:#0A1636;stroke:rgba(255,255,255,.45);stroke-width:1;transition:stroke .3s,fill .3s}
+.web .nd.used circle.b,.web .nd.used rect.b{stroke:#fff}
+.web .nd.on circle.b,.web .nd.on rect.b{stroke:#FF6436;stroke-width:1.6;fill:#13224a}
+.web .nd.on text{fill:#fff}
+.web .nd .num{fill:#fff;font-size:12px;font-weight:500}
+.web .nd.h circle.b{stroke:#FF6436;stroke-opacity:.6}
+.web .nd.h.on circle.b{stroke-opacity:1}
+.web .nd.x circle.b{stroke-dasharray:3 3}
+.web .nd .ic{fill:none;stroke:#D5DCE6;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.web .nd.on .ic{stroke:#fff}
+.web .halo{fill:none;stroke:#FF6436;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.web .nd.on .halo{animation:halo 1.6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes halo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.web .orch circle.b{fill:#13224a;stroke:#FF6436;stroke-width:1.5}
+.web .orch text{fill:#fff;font-size:12px}
+.web .orch .spin{fill:none;stroke:#FF6436;stroke-width:1;stroke-dasharray:2 7;transform-box:fill-box;transform-origin:center}
+.bs.running .web .orch .spin{animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.web .sub{font-size:9.5px;fill:#7D8EA2}
+.web .pk{fill:#fff}.web .pk.o{fill:#FF6436}
+.web .burst{fill:none;stroke:#FF6436;stroke-width:2}
+@media(prefers-reduced-motion:reduce){.web .e.act,.bs.running .web .orch .spin,.web .nd.on .halo{animation:none}}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:0 20px;padding:10px 14px;border:1px solid rgba(255,255,255,.12);border-radius:4px;background:rgba(255,255,255,.04);font-size:13px;min-height:42px}
+.now .nl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#FF6436;display:flex;align-items:center;gap:8px}
+.now .nl::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.now .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#E8EEF3}
+.now .nt b{font-weight:500;color:#fff}
+.tabs{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid rgba(255,255,255,.1);margin-top:12px}
+.tabs button{min-height:44px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:#B3BDC7;font-weight:400;padding:0 10px;gap:8px}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:#FF6436;font-weight:500}
+.tabs button:hover,.tabs button:focus-visible{background:rgba(255,255,255,.05);color:#fff;border-color:transparent;border-bottom-color:rgba(255,255,255,.3)}
+.tabs button[aria-selected=true]:hover{border-bottom-color:#FF6436}
+.tabs i{font:500 11px/18px Geist,sans-serif;font-style:normal;min-width:20px;height:18px;padding:0 5px;border-radius:4px;background:rgba(255,255,255,.1);color:#D5DCE6;text-align:center}
+.tabs i:empty{display:none}
+.tp{flex:1 1 0;min-height:220px;overflow-y:auto;padding:4px 16px 16px;font-size:13px;scrollbar-color:rgba(255,255,255,.25) transparent}
+.tp .empty{color:#7D8EA2;padding:32px 16px;text-align:center;max-width:44ch;margin:0 auto}
+.tr{display:grid;grid-template-columns:44px 128px 74px minmax(0,1fr) 50px;gap:10px;align-items:baseline;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.06);animation:up .3s cubic-bezier(.16,1,.3,1)}
+.tr .tm,.tr .ms{font-family:"Geist Mono",monospace;font-size:11px;color:#7D8EA2}
+.tr .ms{text-align:right}
+.tr .ag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:12.5px}
+.tr .kd{justify-self:start;font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:4px 6px;border-radius:2px;border:1px solid rgba(255,255,255,.18);color:#B3BDC7;white-space:nowrap}
+.tr .kd.guard{border-color:#FF6436;color:#FF6436}
+.tr .kd.human{background:#FF6436;border-color:#FF6436;color:#0A1636}
+.tr .kd.handoff,.tr .kd.event{border-style:dashed}
+.tr .tx{color:#D5DCE6;font-size:12.5px;line-height:1.4}
+.tr .tx code{font-size:11.5px;color:#fff}
+.lg2{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.lg2 b{font-weight:500;display:block}
+.lg2 span{color:#B3BDC7;font-size:12.5px}
+
+/* cockpit */
+.ck{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+.fun{border:1px solid var(--line);border-radius:6px;background:#fff}
+.fun .fh,.sf .fh{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.fun .fh b,.sf .fh b{font:400 21px/1.2 Spectral,serif}
+.fr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.fr:last-child{border-bottom:0}
+.fr .bar{height:10px;background:var(--pan);border-radius:1px;position:relative;overflow:hidden}
+.fr .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .6s cubic-bezier(.16,1,.3,1)}
+.fr .v{text-align:right;font-variant-numeric:tabular-nums;font:400 22px/1 Spectral,serif}
+.fr .v small{display:block;font:500 11px/1.4 Geist,sans-serif;color:var(--mute)}
+.fr .v small.up{color:var(--ink)}
+.fr.flash{background:var(--pan);transition:background 1s}
+.sf{border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;flex-direction:column}
+.sfl{flex:1;min-height:240px;max-height:420px;overflow-y:auto;padding:6px 18px}
+.sfl div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;animation:up .3s}
+.sfl div span{font-family:"Geist Mono",monospace;font-size:11px;color:var(--mute)}
+.sfl .empty{display:block;color:var(--mute);border:0;padding:24px 0}
+.rep{margin-top:24px}
+.rep .card .cb{font-size:14px;display:grid;gap:12px}
+.rep h4{font:400 24px/1.2 Spectral,serif;margin:0}
+.agl{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+.agl span{display:flex;align-items:center;gap:6px}
+.agl span::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--mute)}
+.agl span.on{color:var(--ink)}.agl span.on::before{background:var(--or);border-color:var(--or)}
+.tour{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#0A1636;color:#fff;border-top:3px solid #FF6436;padding:14px max(4vw,16px) calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(10,22,54,.25)}
+.tour[hidden]{display:none}
+.tw{max-width:1100px;margin:0 auto;display:grid;gap:10px}
+.tm{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#B3BDC7;flex-wrap:wrap}
+.tm b{color:#FF6436;font-weight:500}
+#tcap{font:400 clamp(16px,1.6vw,19px)/1.45 Spectral,Georgia,serif;max-height:26vh;overflow:auto}
+.tb{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tsegs{display:flex;gap:3px}
+.tsegs button{flex:1;min-height:0;height:18px;padding:0;border:0;border-radius:0;background:transparent;position:relative;cursor:pointer}
+.tsegs button::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .25s,height .2s,top .2s}
+.tsegs button.d::before{background:#B3BDC7}.tsegs button.c::before{background:#FF6436;top:6px;height:6px}
+.tsegs button:hover,.tsegs button:focus-visible{background:transparent}.tsegs button:hover::before{background:#fff;top:5px;height:8px}.tsegs button:focus-visible{outline:2px solid #FF6436;outline-offset:1px}
+.tour.paused .tsegs button.c::before{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}
+.tour button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tkeys{font-size:12px;color:#7D8EA2}@media(max-width:700px){.tkeys{display:none}}
+@media(max-width:600px){.tour{padding-top:10px}.tw{gap:6px}#tcap{font-size:15px;max-height:16vh}.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tour .tbtns{display:contents}.tour .tb button{padding:0 4px;font-size:12.5px;gap:4px}.tour .tl{display:none}body.touring{padding-bottom:230px}}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tour button.ghost{color:#fff;border-color:rgba(255,255,255,.5)}.tour button.ghost:hover{background:#fff;color:#0A1636;border-color:#fff}
+body.touring{padding-bottom:260px}
+.tour-hi{outline:3px solid #FF6436!important;outline-offset:6px;border-radius:6px}
+.tour-pt{outline:2px solid #FF6436!important;outline-offset:3px;border-radius:4px;transition:outline-color .2s}
+/* during a tour the whole demo (conversation and behind the scenes) fits above the tour bar */
+@media(min-width:1101px){body.touring .con{height:max(540px,calc(100vh - var(--tbh,200px) - 32px))}body.touring .pane,body.touring .bs{min-height:0}body.touring .bs svg.web{flex:1 1 0;min-height:220px;height:auto;width:100%}body.touring .pane .chat{display:none}body.touring .pane .feed{min-height:0}body.touring .bs .tp{flex:0 0 104px;height:104px;min-height:0;max-height:104px}}
+#tcap span{color:#7D8EA2;transition:color .25s}#tcap span.past{color:#B3BDC7}#tcap span.cur{color:#fff}
+.thd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end}
+.tours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.tcard{border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--card);transition:border-color .2s,box-shadow .2s;position:relative}
+.tcard:hover{border-color:var(--ink);box-shadow:0 16px 32px -24px rgba(10,22,54,.45)}
+.tcard.first{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.tch{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);flex-wrap:wrap}
+.tnew{position:absolute;top:-11px;left:23px;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;background:var(--or);color:#0A1636;font-weight:500}
+.tcard h3{font-size:24px;line-height:1.2}
+.tf{font-size:14px;line-height:1.45}.tf b{display:block;font:500 11px/1.4 Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.tf ul{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--mute)}
+.tf.to{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-weight:500}
+.tcard button{align-self:flex-start}.tcard button svg{width:14px;height:14px;fill:currentColor}
+@media(max-width:1100px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.thd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tours{grid-template-columns:minmax(0,1fr)}}
+.tour .tvc{color:#7D8EA2}
+.dtour{margin-top:16px}
+
+/* under the hood */
+.stack{display:flex;flex-direction:column;gap:6px;margin-top:40px}
+.ly{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;padding:16px 20px;border-radius:4px;background:rgba(255,255,255,.05);align-items:center}
+.ly.hl2{background:#FF6436;color:#0A1636}.ly.hl2 .chips span{border-color:rgba(10,22,54,.35);color:#0A1636}.ly.hl2 small{color:#0A1636}
+.ly b{font:400 21px/1.2 Spectral,serif;display:block}
+.ly small{color:#B3BDC7;font-size:13px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 span{font-size:13px;border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:4px 10px;color:#E8EEF3}
+.chips2 span i{font-style:normal;color:#7D8EA2;margin-right:6px;font-variant-numeric:tabular-nums}
+.ly.hl2 .chips2 span{border-color:rgba(10,22,54,.35);color:#0A1636}.ly.hl2 .chips2 span i{color:#0A1636}
+.loopx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.loopx div{border-top:2px solid rgba(255,255,255,.3);padding-top:12px;font-size:14px;color:#D5DCE6}
+.loopx div:nth-child(6){border-color:#FF6436}
+.loopx b{display:block;color:#fff;font:400 20px Spectral,serif;margin-bottom:4px}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:40px}
+.gr div{background:#0A1636;padding:18px 20px;font-size:14px;color:#D5DCE6}
+.gr b{display:block;color:#fff;font-weight:500;margin-bottom:4px}
+.gr span{font-size:12px;color:#7D8EA2;display:block;margin-top:6px}
+/* accelerator catalogue */
+.acf{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+.acf button{min-height:40px;background:#fff;color:var(--ink);border-color:var(--line);font-weight:400}
+.acf button:hover{border-color:var(--ink);background:var(--pan);color:var(--ink)}
+.acf button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500}
+.acf button i{font-style:normal;color:var(--mute);margin-left:4px}.acf button[aria-pressed=true] i{color:#B3BDC7}
+.acg{margin-top:32px}
+.acg h3{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}
+.acg h3 small{font:400 13px/1.4 Geist,sans-serif;color:var(--mute)}
+.acs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ac{border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.ac .ah{display:flex;gap:10px;align-items:center}
+.ac .ah .n{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:500 12px/1 Geist,sans-serif;flex:none}
+.ac h4{margin:0;font:400 20px/1.2 Spectral,serif}
+.ac p{font-size:13.5px;color:var(--mute);line-height:1.45}
+.ac dl{font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0}.ac dt{color:var(--mute)}.ac dd{margin:0}
+.ac dd code{font-size:11.5px;background:var(--pan);padding:1px 5px;border-radius:2px;margin:0 2px 2px 0;display:inline-block}
+.ac .sp{display:flex;height:6px;border-radius:2px;overflow:hidden;background:var(--line)}.ac .sp i{background:var(--ink)}
+.ac .sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.ac .lk{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:auto;padding-top:6px;font-size:13px}
+.ac .lk a{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:1100px){.loopx{grid-template-columns:repeat(3,minmax(0,1fr))}.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.loopx{grid-template-columns:repeat(2,minmax(0,1fr))}.ly{grid-template-columns:minmax(0,1fr);gap:8px}.gr{grid-template-columns:minmax(0,1fr)}}
+
+/* hero network */
+.hb{position:relative;overflow:hidden}
+.hb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:24px 24px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 30%,#000 75%);pointer-events:none}
+.hb .wrap{position:relative}
+.hero{align-items:center}
+.mxw{margin-top:56px}
+.cst{margin:0;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:rgba(10,22,54,.6);backdrop-filter:blur(2px);overflow:hidden}
+.cst-h{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#7D8EA2;letter-spacing:.04em}
+.cst-h .lv{display:flex;align-items:center;gap:8px;color:#D5DCE6;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.cst-h .lv::before{content:"";width:7px;height:7px;border-radius:50%;background:#FF6436;animation:pulse 1.4s ease-in-out infinite}
+.cst-c{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+#cst{display:block;width:100%;height:auto}
+#cst text{font-family:Geist,sans-serif}
+#cst .orb{fill:none;stroke:rgba(255,255,255,.12);stroke-dasharray:2 5}
+#cst .sp{stroke:rgba(255,255,255,.1)}
+#cst .hw{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1}
+#cst .hw.lit{stroke:rgba(255,100,54,.7);stroke-width:1.4;stroke-dasharray:4 4;animation:dash .8s linear infinite}
+#cst .ev{stroke:rgba(255,255,255,.1);stroke-dasharray:1 4}
+#cst .a circle{fill:#0A1636;stroke:rgba(255,255,255,.45);transition:stroke .3s,fill .3s}
+#cst .a text{fill:#B3BDC7;font-size:8.5px;font-weight:500}
+#cst .a.on circle{stroke:#FF6436;fill:#1b2b57;stroke-width:1.6}
+#cst .a.on text{fill:#fff}
+#cst .h circle.c{fill:#13224a;stroke:#FF6436;stroke-width:1.5}
+#cst .h .rg{fill:none;stroke:#FF6436;stroke-width:1;stroke-dasharray:2 7;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+#cst .h text{fill:#fff;font-size:11px}
+#cst .h text.s{fill:#D5DCE6;font-size:9px;letter-spacing:.08em}
+#cst .h.p4 circle.c{fill:#0A1636;stroke:#fff;stroke-opacity:.6}
+#cst .pk{fill:#fff}#cst .pk.o{fill:#FF6436}
+#cst .hl{fill:none;stroke:#FF6436;stroke-width:1.5;opacity:0}
+.cst-t{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#E8EEF3;min-height:46px}
+.cst-t .nl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#FF6436}
+#cstt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cstt b{font-weight:500;color:#fff}#cstt code{font-size:12px;color:#fff}
+#cstt.fl{animation:up .35s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){#cst .h .rg,#cst .hw.lit,.cst-h .lv::before{animation:none}}
+footer{padding:32px max(4vw,16px);background:var(--navy);color:#7D8EA2;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:1100px){.hero{grid-template-columns:minmax(0,1fr);gap:40px}.lanes{grid-template-columns:minmax(0,1fr);gap:40px}.arrow{top:auto;bottom:-40px;right:auto;left:50%;width:0;height:40px;border-top:0;border-left:1px solid var(--ink)}.arrow::after{right:auto;left:-5px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}.arrow span{top:50%;left:12px;transform:translateY(-50%);text-align:left;width:220px}.con{grid-template-columns:minmax(0,1fr)}.pane,.bs{min-height:0}.feed{flex:none;height:560px}.tp{flex:none;height:320px}.ck{grid-template-columns:minmax(0,1fr)}.p4{grid-template-columns:minmax(0,1fr)}.p4 .lh{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.hands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}.cases button{min-height:0}.p4 ol{grid-template-columns:repeat(2,minmax(0,1fr))}.met{grid-template-columns:repeat(3,minmax(0,1fr))}.met div:nth-child(n+4){display:none}.tr{grid-template-columns:40px 92px minmax(0,1fr)}.tr .kd,.tr .ms{display:none}.hands{grid-template-columns:minmax(0,1fr)}.fr{grid-template-columns:minmax(0,1fr) 80px}.fr .bar{grid-column:1/-1;grid-row:2}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.mxg{grid-template-columns:repeat(3,minmax(0,1fr))}.mxg>div.rl{grid-column:1/-1}.mxg>div.hd{display:none}.mxg>button{min-height:64px}header nav{gap:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lg"><svg viewBox="0 0 400 49" aria-label="Artefact" role="img" fill="#fff"><path d="M105.773 47.6104H95.2861L83.1107 30.6202H69.7504V47.6104H61.2301V0.59752H87.522C90.547 0.59752 93.2947 1.35376 95.8407 2.71499C103.832 7.202 105.697 17.5625 99.8235 24.5703C97.9582 26.7886 95.7146 28.4271 92.7905 29.5363L105.773 47.6104ZM93.5215 18.596C94.9584 15.6719 94.177 12.4957 91.7066 10.5547C90.1689 9.21864 88.2279 8.61365 86.1356 8.4624H69.8009V23.0578H85.7827C89.0093 23.0578 91.9334 21.5201 93.5215 18.596Z"/><path d="M196.975 27.444L170.734 27.4692L170.708 39.6699H200.681V47.6104H162.138V0.59752H200.429V8.51282H170.734L170.708 19.6547H197L196.975 27.444Z"/><path d="M318.326 36.1407C324.88 40.9051 334.611 41.3336 341.795 37.3003L346.962 33.8972L351.097 40.9051C341.543 48.3918 328.939 50.5093 317.923 45.8458C308.344 41.7873 302.672 32.4856 303.554 22.1503C304.437 11.6638 312.453 3.6981 322.511 1.02605C332.594 -1.59558 343.307 0.874811 351.424 7.65575L346.206 14.6888C344.341 13.1259 342.375 11.8403 340.181 10.6555C336.904 8.96657 333.35 8.26074 329.594 8.33636C324.628 8.43719 319.914 10.3782 316.486 13.9073C310.411 20.2093 311.091 30.8723 318.351 36.166L318.326 36.1407Z"/><path d="M248.374 20.9151L248.399 28.8304H222.46V47.6104H213.688V0.59752H251.298L251.323 8.63886H222.46V20.9151H248.374Z"/><path d="M276.153 9.84884L258.659 47.5852L249.735 47.6104L271.818 0.59752H280.918L302.924 47.5852L293.673 47.6104L276.153 9.84884Z"/><path d="M26.4432 9.82364L8.89841 47.6104L0 47.5852L22.0822 0.59752H31.1822L53.1888 47.5852H43.9123L26.4432 9.82364Z"/><path d="M134.913 47.5852L126.191 47.6104V8.63886H108.999V0.59752H152.508L152.533 8.63886H134.913V47.5852Z"/><path d="M382.38 47.5852L373.683 47.6104V8.63886H356.491V0.59752H399.975L400 8.63886H382.38V47.5852Z"/></svg><span>for ADNOC · EDPP agentic operating model</span></div>
+  <nav><a href="#tours">Voice tours</a><a href="#model">Operating model</a><a href="#dem">Demand</a><a href="#dev">Development</a><a href="#mnt">Maintenance</a><a href="#pmo">Programme cockpit</a><a href="#hood">Under the hood</a><a href="#accelerators">Accelerators</a></nav>
+</header>
+
+<section class="band dark hb">
+  <div class="wrap hero">
+    <div>
+      <div class="eye" style="color:#B3BDC7">EDPP · Agentic operating model</div>
+      <h1>Four orchestrators, twenty agents, and people who decide</h1>
+      <p class="lead" style="color:#D5DCE6">Each process of the data products programme runs as an orchestrator that leads its own specialist agents. Three live demos show demand, development and maintenance, each with the cases that happen in real life: the product exists, it does not exist yet, or it exists but access is blocked.</p>
+      <div class="btns"><button class="acc" data-tour="ov">Play the voice tour</button><button class="ghost" data-scroll="tours" style="color:#fff;border-color:rgba(255,255,255,.5)">Choose a tour for your role</button></div>
+      <p class="note">Synthetic data. No ADNOC data is used.</p>
+    </div>
+    <figure class="cst" aria-label="Animated view of the four orchestrators and twenty agents passing work to each other">
+      <div class="cst-h"><span class="lv">Live · the agent network at work</span><span class="cst-c" id="cstc">0 tool calls</span></div>
+      <svg id="cst" viewBox="0 0 600 470" role="img" aria-label="The demand, development and maintenance orchestrators around the programme orchestrator, each with its agents; work flows between them"></svg>
+      <div class="cst-t"><span class="nl">Now</span><span id="cstt">Starting the network…</span></div>
+    </figure>
+  </div>
+  <div class="wrap mx mxw">
+    <div class="mh"><b>Nine scenarios, three demos</b><span>Pick any cell to run it</span></div>
+    <div class="mxg" id="matrix"></div>
+    <div class="kp"><div><b>4</b><span>orchestrators</span></div><div><b>20</b><span>specialist agents</span></div><div><b>3</b><span>spider webs</span></div><div><b>0</b><span>builds without the DMO</span></div></div>
+  </div>
+</section>
+
+<section class="band" id="tours">
+  <div class="wrap">
+    <div class="thd"><div><div class="eye">Guided tours with voice</div><h2>Which tour is for you?</h2></div><p class="lead" style="margin:0">Each tour is narrated and drives the page for you: it runs the scenarios, makes the recommended decisions and explains what the agents and people do. Use Back and Next, or the arrow keys, to move between steps.</p></div>
+    <div class="tours" id="tourcards"></div>
+  </div>
+</section>
+
+<section class="band alt" id="model">
+  <div class="wrap">
+    <div class="head"><div><div class="eye">The agentic workflow</div><h2>How the four processes work together</h2><p class="lead">Every numbered item is an agent. Every process is an orchestrator that plans the work, delegates to its agents, calls tools and stops when a person has to decide. Processes hand work to each other; programme management listens to all of them.</p></div></div>
+    <div class="lanes" id="lanes"></div>
+    <div class="hands">
+      <div><b>Demand → Development</b>A backlog item the DMO approved, with its systems, sources and APIs detailed. <code>BL-118</code></div>
+      <div><b>Development → Maintenance</b>A published product on the marketplace, with metadata, KPI definitions and owner. <code>DP-062</code></div>
+      <div><b>Maintenance → Demand</b>Unmet demand from zero-result searches, and improvements that need a new build.</div>
+      <div><b>Access manager → all</b>Agent 3.5 runs the access workflow when a product or a source exists but is locked.</div>
+    </div>
+    <div class="p4" id="p4lane"></div>
+    <div class="rule"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1636" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p><b>No end-to-end automation from a user prompt to a published product.</b> Business users raise demand; the Data Management Office (DMO) decides what gets built and triggers development. Agents prepare, recommend and execute; people approve at every gate.</p></div>
+    <div class="legend"><span><i class="lg-a"></i>AI agent</span><span><i class="lg-h"></i>Person who decides</span><span><i class="lg-s"></i>System or tool</span><span><i class="lg-x"></i>Agent from another process</span></div>
+  </div>
+</section>
+
+<div id="demos"></div>
+
+<section class="band alt" id="pmo">
+  <div class="wrap">
+    <div class="head"><div><div class="eye">Process 4 · EDPP programme management</div><h2>The programme cockpit listens to every demo</h2><p class="lead">The four programme agents collect funnel metrics and status updates from every event in the demos above, visualise the programme and produce the report. Run a demo and watch the numbers move.</p><div class="agl" id="p4ag"></div></div><button class="acc" id="mkrep">Produce the programme report</button></div>
+    <div class="ck">
+      <div class="fun"><div class="fh"><b>Data product funnel</b><span class="note">Quarter to date · synthetic · deltas from this session</span></div><div id="funnel"></div></div>
+      <div class="sf"><div class="fh"><b>Status feed</b><span class="note">Status collector · agent 4.2</span></div><div class="sfl" id="sfeed"><span class="empty">Run any demo: each event shows up here.</span></div></div>
+    </div>
+    <div class="rep" id="rep"></div>
+  </div>
+</section>
+
+<div class="tour" id="tour" hidden role="region" aria-label="Guided tour">
+  <div class="tw">
+    <div class="tm"><span><b>Voice tour</b> · <span id="tstep"></span></span><span id="tvoice" class="tvc"></span></div>
+    <p id="tcap" aria-live="polite"></p>
+    <div class="tsegs" id="tsegs" role="group" aria-label="Tour steps"></div>
+    <div class="tb"><span class="tbtns"><button class="ghost" id="tback" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back</button><button class="ghost" id="tpause" aria-pressed="false">Pause</button><button class="ghost" id="treplay" aria-label="Replay step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5"/></svg><span class="tl">Replay step</span></button><button class="acc" id="tnext" aria-keyshortcuts="ArrowRight"><span id="tnl">Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></span><span class="tbtns"><span class="tkeys">← → to move between steps</span><button class="ghost" id="tstop">End tour</button></span></div>
+  </div>
+</div>
+
+<section class="band dark" id="hood">
+  <div class="wrap">
+    <div class="eye" style="color:#B3BDC7">Under the hood</div>
+    <h2>How the agents work</h2>
+    <p class="lead" style="color:#D5DCE6">Every agent runs the same loop. A language model plans, tools act on enterprise systems, results go to shared memory, and a policy layer stops anything that builds, writes, grants or publishes until the right person approves it.</p>
+    <div class="loopx">
+      <div><b>Perceive</b>Reads the request, shared memory and the run log.</div>
+      <div><b>Plan</b>Reasons about the next best step and writes down why.</div>
+      <div><b>Delegate</b>The process orchestrator hands one focused task to one specialist.</div>
+      <div><b>Act</b>The specialist calls tools with explicit arguments and a stated reason.</div>
+      <div><b>Observe</b>Results update memory; errors and blocks are handled, not hidden.</div>
+      <div><b>Decide</b>Choices and write actions go to a named person: user, DMO, steward or owner.</div>
+    </div>
+    <div class="stack">
+      <div class="ly"><div><b>Experience</b><small>Where people meet the agents</small></div><div class="chips2"><span>Demand assistant (chat)</span><span>DMO build console</span><span>Data marketplace</span><span>Programme cockpit</span><span>Decision cards</span></div></div>
+      <div class="ly hl2"><div><b>Four orchestrators</b><small>Plan, route, escalate, hand off</small></div><div class="chips2" id="orchips"></div></div>
+      <div class="ly"><div><b>Twenty specialist agents</b><small>Own reasoning loop, scoped tools</small></div><div class="chips2" id="agchips"></div></div>
+      <div class="ly"><div><b>Tools and connectors</b><small>MCP-style, configured per system</small></div><div class="chips2"><span>Process historian (PI Web API)</span><span>Maintenance ERP (OData)</span><span>LIMS (REST)</span><span>Source registry</span><span>Lakehouse</span><span>Code repo and CI</span><span>KPI single source of truth</span><span>Marketplace catalog</span><span>Access policy (IAM)</span><span>Usage telemetry</span><span>Survey channel</span><span>Roadmap backlog</span></div></div>
+      <div class="ly"><div><b>Memory</b><small>Shared across agents and processes</small></div><div class="chips2"><span>Shared facts per run</span><span>Run log</span><span>Decision and approvals register</span><span>Catalog, glossary and KPI SST as long-term memory</span></div></div>
+      <div class="ly"><div><b>Guardrails and audit</b><small>Enforced by the runtime, not the prompt</small></div><div class="chips2"><span>Human gates on build, publish, grant and release</span><span>Data classification</span><span>Least-privilege scopes</span><span>No personal credentials</span><span>Immutable audit trail</span></div></div>
+    </div>
+    <div class="gr">
+      <div><b>Only the DMO starts a build</b>An agent that tries to trigger development is refused.<span>Seen in demo 1 · product does not exist</span></div>
+      <div><b>Publication needs sign-off</b>The publisher prepares the listing; the DMO releases it.<span>Seen in demo 2 · product does not exist</span></div>
+      <div><b>Extend, don't duplicate</b>Over 75% overlap means the existing product is extended.<span>Seen in demo 2 · product exists</span></div>
+      <div><b>No workarounds on access</b>A refused source goes through the access workflow, never personal credentials.<span>Seen in demo 2 · access blocked</span></div>
+      <div><b>Owners decide on confidential data</b>No automatic approval; the agent narrows the scope first.<span>Seen in demos 1 and 3 · access blocked</span></div>
+      <div><b>Maintenance doesn't build</b>Product changes and new demand go back to development or demand.<span>Seen in demo 3 · all cases</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="accelerators">
+  <div class="wrap">
+    <div class="head"><div><div class="eye">The twenty accelerators</div><h2>Prebuilt, configurable, ready to deploy</h2><p class="lead">Every agent in the four processes is a prebuilt accelerator: its job, the tools it calls, the person who decides, how much of the work it takes on, and where to see it in the demos.</p></div></div>
+    <div class="acf" role="group" aria-label="Filter by process" id="acf"></div>
+    <div id="acgroups"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Demo for ADNOC by Artefact. Synthetic data, synthetic names and values. No ADNOC data is used.</span><span>Agents run on scripted scenarios with live decisions; the demand assistant can read free text.</span></div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SVGN='http://www.w3.org/2000/svg';
+const ICP={h:'M-4.5 6.5c.6-3 2.3-4.5 4.5-4.5s3.9 1.5 4.5 4.5M0 0a2.8 2.8 0 1 0 0-5.6A2.8 2.8 0 1 0 0 0',s:'M-5-4h10v8h-10zM-5-1h10M-5 2h10',x:'M-4 0h8M1-3l3 3-3 3'};
+
+/* ---------- operating model ---------- */
+const PROC={
+ dem:{n:1,t:'Demand management',o:'Demand orchestrator',ag:[
+  {id:'d1',s:'Request matcher',l:'Understands the request and finds the right data products, if they exist'},
+  {id:'d2',s:'Use-case translator',l:'Collects use cases from business users and translates them into data products'},
+  {id:'d3',s:'Prioritiser',l:'Prioritises data products and maintains the roadmap backlog'},
+  {id:'d4',s:'Product detailer',l:'Details systems, sources and APIs for products selected for implementation'}],
+  ppl:['Business users describe the need and its purpose','The DMO approves what gets built']},
+ dev:{n:2,t:'Data product development',o:'Development orchestrator',ag:[
+  {id:'v1',s:'Integration and pipelines',l:'Defines the integration method and develops the pipelines'},
+  {id:'v2',s:'Transformation coder',l:'Develops the data transformation code'},
+  {id:'v3',s:'Quality profiler',l:'Profiles data quality and recommends cleansing'},
+  {id:'v4',s:'KPI SST agent',l:'Sources and enhances KPI definitions in the single source of truth'},
+  {id:'v5',s:'Metadata enricher',l:'Sources and enriches metadata'},
+  {id:'v6',s:'Component organiser',l:'Organises tables, files, metadata and KPI cards into one product'},
+  {id:'v7',s:'Publisher',l:'Publishes the data product on the marketplace'}],
+  ppl:['The DMO triggers each build and signs off publication','Data stewards approve cleansing rules and KPI definitions']},
+ mnt:{n:3,t:'Data marketplace maintenance',o:'Maintenance orchestrator',ag:[
+  {id:'m1',s:'Usage analyst',l:'Analyses the marketplace and product usage'},
+  {id:'m2',s:'Feedback collector',l:'Collects user feedback about published products'},
+  {id:'m3',s:'Improvement advisor',l:'Recommends improvements to data products'},
+  {id:'m4',s:'Marketplace UI builder',l:'Builds and enhances the marketplace interface'},
+  {id:'m5',s:'Access manager',l:'Collects and manages data access requests'}],
+  ppl:['Product owners approve improvements and UI releases','Data owners approve or narrow access']},
+ pmo:{n:4,t:'EDPP programme management',o:'Programme orchestrator',ag:[
+  {id:'p1',s:'Funnel metrics',l:'Collects funnel metrics across the product lifecycle'},
+  {id:'p2',s:'Status collector',l:'Collects status updates from demand, development and maintenance'},
+  {id:'p3',s:'Programme visualiser',l:'Visualises the overall programme status'},
+  {id:'p4',s:'Report producer',l:'Produces and shares programme management reports'}],
+  ppl:['The programme lead reviews and sends the report']}};
+const AGI={};for(const k in PROC)PROC[k].ag.forEach((a,i)=>AGI[a.id]={...a,p:k,i:i+1});
+
+const lanes=$('#lanes');
+['dem','dev','mnt'].forEach((k,i)=>{const P=PROC[k];const el=document.createElement('div');el.className='lane';
+ el.innerHTML=`<div class="lh"><div class="eye">Process ${P.n}</div><h3>${P.t}</h3><div class="orc"><span class="ob"></span><span><b>${P.o}</b> plans, delegates and asks people</span></div></div>
+ <ol>${P.ag.map((a,j)=>`<li><span class="n">${P.n}.${j+1}</span><div><b>${a.s}</b><span>${a.l}</span></div></li>`).join('')}</ol>
+ <div class="ppl"><div class="eye"><i class="lg-h"></i>People decide</div><ul>${P.ppl.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="lf"><button class="ghost" data-scroll="${k}">Run demo ${P.n}: ${['demand','development','maintenance'][i]}</button></div>
+ ${i<2?`<div class="arrow" aria-hidden="true"><span>${i?'Published product':'DMO-approved backlog item'}</span></div>`:''}`;
+ lanes.appendChild(el)});
+$('#p4lane').innerHTML=`<div class="lh"><div class="eye">Process 4 · listens to processes 1 to 3</div><h3>${PROC.pmo.t}</h3><p>The <b style="font-weight:500;color:#fff">Programme orchestrator</b> turns every event from the other three processes into funnel metrics, status and reports. See it live in the programme cockpit.</p></div>
+ <ol>${PROC.pmo.ag.map((a,j)=>`<li><span class="n">4.${j+1}</span><b>${a.s}</b><span>${a.l}</span></li>`).join('')}</ol>`;
+
+/* ---------- synthetic estate ---------- */
+const CAT={
+ 'DP-014':{n:'Compressor trip events and deferred production',dom:'Upstream · Production',v:'v2.0',cls:'Internal',own:'Production Engineering',grain:'Trip event × unit × day',scope:'Bab, Bu Hasa, Asab · 24 months',refresh:'Hourly',kpi:'Deferred production due to trips (kbbl)',users:41,open:1,kw:/compressor|trip|deferred/i},
+ 'DP-008':{n:'Rotating equipment health',dom:'Upstream · Maintenance',v:'v1.4',cls:'Internal',own:'Asset Integrity',grain:'Unit × minute',scope:'All rotating units · 12 months',refresh:'15 minutes',kpi:'Vibration RMS, bearing temperature',users:22,open:1,kw:/vibration|bearing|rotating|pump/i},
+ 'DP-022':{n:'Well test and reservoir pressure',dom:'Upstream · Reservoir',v:'v3.1',cls:'Confidential: reservoir',own:'Reservoir Management',grain:'Well × test',scope:'All onshore fields · 10 years',refresh:'Daily',kpi:'Productivity index, static pressure',users:18,open:0,kw:/well test|reservoir|pressure|productivity/i},
+ 'DP-031':{n:'Refinery energy intensity',dom:'Downstream · Refining',v:'v1.2',cls:'Internal',own:'Refining Performance',grain:'Unit × day',scope:'Ruwais units · 36 months',refresh:'Daily',kpi:'Energy Intensity Index',users:27,open:1,kw:/energy intensity|refinery energy|eii/i},
+ 'DP-033':{n:'Crude assay and pricing',dom:'Downstream · Commercial',v:'v2.3',cls:'Confidential: commercial',own:'Crude Marketing',grain:'Crude grade × month',scope:'All grades · 5 years',refresh:'Monthly',kpi:'API gravity, sulphur, netback price',users:9,open:0,kw:/crude|assay|netback|pricing/i},
+ 'DP-040':{n:'Methane and flaring emissions',dom:'HSE · Emissions',v:'v1.1',cls:'Internal',own:'HSE Emissions',grain:'Flare stack × day',scope:'Gas plants and fields · 36 months',refresh:'Daily',kpi:'Flared volume, methane intensity',users:33,open:1,kw:/methane|emission|flaring volume/i},
+ 'DP-051':{n:'Gas plant availability',dom:'Gas processing',v:'v1.0',cls:'Internal',own:'Gas Operations',grain:'Train × day',scope:'Habshan, Bab, Ruwais · 24 months',refresh:'Daily',kpi:'Availability %',users:15,open:1,kw:/availability|gas plant|train/i}};
+
+/* ---------- spider web layouts ---------- */
+const WEB={
+ dem:[{id:'u',t:'h',l:'Business user'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'iam',t:'s',l:'Access',l2:'policy'},{id:'x-acc',t:'x',l:'Access manager',l2:'Process 3 · 5'},{id:'own',t:'h',l:'Data owner'},{id:'pmo',t:'x',l:'Programme',l2:'Process 4'},{id:'x-dev',t:'x',l:'Development',l2:'Process 2'},{id:'src',t:'s',l:'Source',l2:'registry'},{id:'dmo',t:'h',l:'DMO lead'},{id:'bl',t:'s',l:'Roadmap',l2:'backlog'}],
+ dev:[{id:'dmo',t:'h',l:'DMO lead'},{id:'his',t:'s',l:'Process',l2:'historian'},{id:'erp',t:'s',l:'Maintenance',l2:'ERP'},{id:'lims',t:'s',l:'LIMS'},{id:'own',t:'h',l:'Source owner'},{id:'x-acc',t:'x',l:'Access manager',l2:'Process 3 · 5'},{id:'pmo',t:'x',l:'Programme',l2:'Process 4'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'kpi',t:'s',l:'KPI SST'},{id:'stw',t:'h',l:'Data steward'},{id:'git',t:'s',l:'Code repo',l2:'and CI'},{id:'lh',t:'s',l:'Lakehouse'}],
+ mnt:[{id:'u',t:'h',l:'Marketplace user'},{id:'cat',t:'s',l:'Marketplace',l2:'catalog'},{id:'tel',t:'s',l:'Usage',l2:'telemetry'},{id:'srv',t:'s',l:'Survey',l2:'channel'},{id:'x-dem',t:'x',l:'Demand',l2:'Process 1'},{id:'po',t:'h',l:'Product owner'},{id:'x-dev',t:'x',l:'Development',l2:'Process 2'},{id:'pmo',t:'x',l:'Programme',l2:'Process 4'},{id:'own',t:'h',l:'Data owner'},{id:'iam',t:'s',l:'Access',l2:'policy'},{id:'ui',t:'s',l:'Marketplace',l2:'front end'}]};
+const NODE_NAME={orch:'Orchestrator',u:'Business user',dmo:'DMO lead',own:'Data owner',stw:'Data steward',po:'Product owner','x-acc':'Access manager (3.5)','x-dev':'Development (P2)','x-dem':'Demand (P1)',pmo:'Programme cockpit (P4)'};
+
+/* ---------- demo shells ---------- */
+const IC={
+ ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+ nw:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
+ lk:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+const CASES=[{k:'exists',t:'Product exists',ic:'ok'},{k:'new',t:'Product does not exist yet',ic:'nw'},{k:'blocked',t:'Exists, access blocked',ic:'lk'}];
+const DEMOS={
+ dem:{n:1,t:'Demand management',h:'A business user describes a use case; the demand agents find, translate or unlock',front:'Demand assistant',fsub:'Conversational AI for business users',
+  lead:'A business user writes their use case in plain words. The Request matcher looks for an existing product first. If there is none, the use case is translated into a data product, prioritised and put in front of the DMO. If it exists but is locked, the access workflow starts.',
+  cases:{exists:'Compressor trips and deferred production at Bab: matched to a published product in seconds.',new:'Flare gas recovery: no product yet, so the use case becomes a backlog item the DMO approves.',blocked:'Well tests and reservoir pressure: the product exists but is confidential, so access is requested.'}},
+ dev:{n:2,t:'Data product development',h:'The DMO triggers a build; pipeline and transformation agents do the engineering',front:'DMO build console',fsub:'Development is triggered by the DMO, never by end users',
+  lead:'The DMO starts a build from an approved backlog item. The Development orchestrator checks for overlap, then its agents integrate sources, write pipeline and transformation code, profile quality, source KPI definitions and metadata, assemble and publish the product.',
+  cases:{exists:'BL-112 overlaps DP-014 by 82%: the agents extend the existing product to v2.1 instead of duplicating it.',new:'BL-118 Flare gas recovery: a full build, from integration method to publication, with four human gates.',blocked:'BL-121 Produced water: the pipeline account is denied on LIMS, so the access workflow runs while the build continues.'}},
+ mnt:{n:3,t:'Data marketplace maintenance',h:'Usage, feedback, improvements, interface and access, after publication',front:'Marketplace operations',fsub:'What happens after a product is live',
+  lead:'Once products are live, the maintenance agents watch usage, ask users for feedback, recommend improvements, change the marketplace interface and handle access requests. Anything that needs a new build goes back to demand or development.',
+  cases:{exists:'DP-014 is popular but users drop at preview: feedback, three improvements and a new field filter.',new:'23 searches for corrosion inspection data return nothing: the gap is routed to demand, not built here.',blocked:'A refinery planner requests confidential crude pricing: least-privilege scope and the data owner decides.'}}};
+
+const D={};
+const demosEl=$('#demos');
+Object.entries(DEMOS).forEach(([k,M],i)=>{
+ const sec=document.createElement('section');sec.className='band demo'+(i%2?' alt':'');sec.id=k;
+ sec.innerHTML=`<div class="wrap">
+  <div class="head"><div><div class="eye">Demo ${M.n} · Process ${M.n}</div><h2>${M.t}</h2><p class="lead">${M.lead}</p></div><button class="ghost" data-tour="${k}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg>Voice tour of this demo</button></div>
+  <div class="cases" role="group" aria-label="Scenarios">${CASES.map(c=>`<button data-case="${c.k}" aria-pressed="false"><span class="ct"><span class="ci">${IC[c.ic]}</span>${c.t}</span><span>${M.cases[c.k]}</span></button>`).join('')}</div>
+  <div class="con">
+   <div class="pane"><div class="ph"><div><b>${M.front}</b><small>${M.fsub}</small></div><div class="ctl"><div class="seg" role="group" aria-label="Mode"><button data-mode="rep" aria-pressed="true">Replay</button><button data-mode="live" aria-pressed="false" disabled title="Live agents run when this page is opened in Claude">Live agents</button></div><div class="seg" role="group" aria-label="Pace"><button data-pace="1" aria-pressed="true">Presenter pace</button><button data-pace="0.3" aria-pressed="false">Fast</button></div><button class="ghost icb" data-reset>Restart</button></div></div>
+    <div class="feed" aria-live="polite"><div class="empty"><span>Pick a scenario above${k==='dem'?', or type your own use case below':''}. You make the decisions when the agents ask.</span></div></div>
+    ${k==='dem'?`<div class="chat"><div class="chips">${[['exists','Compressor trips are cutting output at Bab. Which trips caused the most deferred production?'],['new','Where could flare gas be recovered instead of flared, and what is each opportunity worth?'],['blocked','I need well tests and reservoir pressure for Bu Hasa wells to tune my forecast.']].map(([c,t])=>`<button data-case="${c}">${t}</button>`).join('')}</div><form><input aria-label="Describe your use case" placeholder="Or describe your own use case…" autocomplete="off"><button class="acc" type="submit">Send</button></form><span class="note" data-ai>Free text is matched against the synthetic marketplace catalog.</span></div>`:''}
+   </div>
+   <div class="bs"><div class="ph"><div><b>Behind the scenes</b><small>Process ${M.n} spider web: orchestrator, agents, tools and people</small></div><span class="st" data-s="idle">Idle</span></div>
+    <div class="met"><div><span>Agents used</span><b data-m="ag">0</b></div><div><span>Tool calls</span><b data-m="tl">0</b></div><div><span>Human decisions</span><b data-m="hu">0</b></div><div data-hot><span>Guardrails</span><b data-m="gd">0</b></div><div><span>Elapsed</span><b data-m="el">0s</b></div></div>
+    <svg class="web" viewBox="0 0 640 470" role="img" aria-label="Spider web of the ${M.t} orchestrator, its agents, tools and people"></svg>
+    <div class="now"><span class="nl">Now</span><span class="nt">Waiting for a scenario.</span></div>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="tr">Trace <i></i></button><button role="tab" aria-selected="false" data-tab="dc">Decisions <i></i></button></div>
+    <div class="tp" data-p="tr"><div class="empty">Every delegation, reasoning step, tool call, guardrail and human decision appears here with its timing.</div></div>
+    <div class="tp" data-p="dc" hidden><div class="empty">Decisions made by people in this run.</div></div>
+   </div>
+  </div></div>`;
+ demosEl.appendChild(sec);
+ const d=D[k]={k,sec,mode:'rep',feed:$('.feed',sec),svg:$('svg.web',sec),bs:$('.bs',sec),run:0,pace:1,V:{},pos:{},edges:{},used:new Set(),c:{ag:0,tl:0,hu:0,gd:0},t0:0,tr:$('[data-p=tr]',sec),dc:$('[data-p=dc]',sec)};
+ buildWeb(d);
+ $$('.cases button,.chips button',sec).forEach(b=>b.onclick=()=>start(k,b.dataset.case));
+ $$('[data-mode]',sec).forEach(b=>b.onclick=()=>setMode(d,b.dataset.mode));
+ $$('[data-pace]',sec).forEach(b=>b.onclick=()=>{d.pace=+b.dataset.pace;$$('[data-pace]',sec).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('[data-reset]',sec).onclick=()=>{if(d.case)start(k,d.case,d.V.free?{...d.V}:null)};
+ $$('[role=tab]',sec).forEach(b=>b.onclick=()=>{$$('[role=tab]',sec).forEach(x=>x.setAttribute('aria-selected',x===b));$$('.tp',sec).forEach(p=>p.hidden=p.dataset.p!==b.dataset.tab)});
+ if(k==='dem')$('form',sec).onsubmit=e=>{e.preventDefault();const inp=$('input',sec),t=inp.value.trim();if(!t)return;inp.value='';freeText(t)};
+});
+
+/* hero matrix */
+const mx=$('#matrix');
+mx.innerHTML='<div class="hd"></div>'+CASES.map(c=>`<div class="hd">${c.t}</div>`).join('')+Object.entries(DEMOS).map(([k,M])=>`<div class="rl">Demo ${M.n}<small>${M.t}</small></div>`+CASES.map(c=>`<button data-go="${k}" data-case="${c.k}"><span>${{dem:{exists:'Compressor trips',new:'Flare gas recovery',blocked:'Reservoir data'},dev:{exists:'Extend DP-014',new:'Build DP-062',blocked:'LIMS access denied'},mnt:{exists:'Feedback and UI fix',new:'Zero-result searches',blocked:'Crude pricing access'}}[k][c.k]}</span><i>${c.t}</i></button>`).join('')).join('');
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('#'+g.dataset.go).scrollIntoView();start(g.dataset.go,g.dataset.case);return}
+ const s=e.target.closest('[data-scroll]');if(s)$('#'+s.dataset.scroll).scrollIntoView()});
+
+/* ---------- spider web ---------- */
+function el(tag,attrs,parent){const e=document.createElementNS(SVGN,tag);for(const a in attrs)e.setAttribute(a,attrs[a]);parent&&parent.appendChild(e);return e}
+function buildWeb(d){const svg=d.svg,cx=320,cy=226,ag=PROC[d.k].ag,out=WEB[d.k],RX=236,RY=176;
+ const g0=el('g',{},svg),N=out.length;
+ for(const f of [.3,.55,.8,1.06])el('polygon',{class:'ring',points:Array.from({length:N},(_,i)=>{const t=-Math.PI/2+(i+.5)*2*Math.PI/N;return [cx+RX*f*Math.cos(t),cy+RY*f*Math.sin(t)].map(v=>v.toFixed(1)).join(',')}).join(' ')},g0);
+ for(let i=0;i<N;i++){const t=-Math.PI/2+(i+.5)*2*Math.PI/N;el('line',{class:'spoke',x1:cx,y1:cy,x2:cx+RX*1.06*Math.cos(t),y2:cy+RY*1.06*Math.sin(t)},g0)}
+ d.ge=el('g',{},svg);d.gn=el('g',{},svg);d.gp=el('g',{},svg);
+ const P=d.pos;P.orch=[cx,cy];
+ ag.forEach((a,i)=>{const t=-Math.PI/2+i*2*Math.PI/ag.length;P[a.id]=[cx+126*Math.cos(t),cy+114*Math.sin(t)]});
+ out.forEach((o,i)=>{const t=-Math.PI/2+(i+.5)*2*Math.PI/N;P[o.id]=[cx+RX*Math.cos(t),cy+RY*Math.sin(t)]});
+ // orchestrator
+ const go=el('g',{class:'nd orch',id:d.k+'-orch'},d.gn);
+ el('circle',{class:'spin',cx,cy,r:50},go);el('circle',{class:'b',cx,cy,r:40},go);
+ const [o1,o2]=PROC[d.k].o.split(' ');el('text',{x:cx,y:cy-2,'text-anchor':'middle'},go).textContent=o1;el('text',{x:cx,y:cy+13,'text-anchor':'middle',class:'sub'},go).textContent=o2.toUpperCase();
+ d.nodes={orch:go};
+ ag.forEach((a,i)=>{const [x,y]=P[a.id],g=el('g',{class:'nd ag'},d.gn);el('circle',{class:'halo',cx:x,cy:y,r:19},g);el('circle',{class:'b',cx:x,cy:y,r:19},g);
+  el('text',{x,y:y+4,'text-anchor':'middle',class:'num'},g).textContent=PROC[d.k].n+'.'+(i+1);
+  const below=y>=cy-20,w=a.s.split(' ');const l1=w.length>2?w.slice(0,Math.ceil(w.length/2)).join(' '):w[0],l2=w.length>2?w.slice(Math.ceil(w.length/2)).join(' '):w.slice(1).join(' ');
+  const ty=y+34;el('text',{x,y:ty,'text-anchor':'middle'},g).textContent=l1;if(l2)el('text',{x,y:ty+12,'text-anchor':'middle'},g).textContent=l2;
+  d.nodes[a.id]=g});
+ out.forEach(o=>{const [x,y]=P[o.id],g=el('g',{class:'nd '+o.t},d.gn);el('circle',{class:'halo',cx:x,cy:y,r:15},g);
+  if(o.t==='s')el('rect',{class:'b',x:x-13,y:y-13,width:26,height:26,rx:4},g);else el('circle',{class:'b',cx:x,cy:y,r:15},g);
+  el('path',{class:'ic',d:ICP[o.t==='h'?'h':o.t==='s'?'s':'x'],transform:`translate(${x},${y+(o.t==='h'?1:0)})`},g);
+  const ty=y+30;el('text',{x,y:ty,'text-anchor':'middle'},g).textContent=o.l;if(o.l2)el('text',{x,y:ty+12,'text-anchor':'middle',class:'sub'},g).textContent=o.l2;
+  d.nodes[o.id]=g})}
+function edge(d,a,b){const k=[a,b].sort().join('|');let e=d.edges[k];if(!e&&d.pos[a]&&d.pos[b]){e=el('line',{class:'e',x1:d.pos[a][0],y1:d.pos[a][1],x2:d.pos[b][0],y2:d.pos[b][1]},d.ge);d.edges[k]=e}return e}
+function flow(d,a,b,o){const e=edge(d,a,b);if(!e)return;e.classList.add('was','act');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('act'),1300*d.pace);
+ if(RM||document.hidden)return;const A=d.pos[a],B=d.pos[b],c=el('circle',{class:'pk'+(o?' o':''),r:3.6,cx:A[0],cy:A[1]},d.gp),T=650*Math.max(.5,d.pace),t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/T),q=1-Math.pow(1-p,3);c.setAttribute('cx',A[0]+(B[0]-A[0])*q);c.setAttribute('cy',A[1]+(B[1]-A[1])*q);p<1?requestAnimationFrame(f):c.remove()})(t0)}
+function burst(d,id){if(RM)return;const p=d.pos[id];if(!p)return;const c=el('circle',{class:'burst',cx:p[0],cy:p[1],r:16},d.gp);c.animate([{r:16,opacity:1},{r:44,opacity:0}],{duration:900,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>c.remove()}
+function on(d,id,v=true){const n=d.nodes[id];if(!n)return;n.classList.toggle('on',v);if(v)n.classList.add('used');if(v&&AGI[id]&&!d.used.has(id)){d.used.add(id);setM(d,'ag',d.used.size)}}
+function offAll(d){for(const id in d.nodes)if(id!=='orch')d.nodes[id].classList.remove('on')}
+
+/* ---------- run state ---------- */
+function setMode(d,m){if(d.mode===m)return;d.mode=m;$$('[data-mode]',d.sec).forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));reset(d);d.case=null;d.started=0;$$('.cases button',d.sec).forEach(b=>b.setAttribute('aria-pressed','false'));stat(d,'idle',m==='live'?'Live · idle':'Idle');
+ d.feed.innerHTML=`<div class="empty"><span>${m==='live'?'<b style="font-weight:500">Live agents.</b> Claude runs the orchestrator and each specialist agent: it plans, delegates, calls the simulated tools, meets the guardrails and stops for your decisions. Every run is different. Pick a scenario above'+(d.k==='dem'?', or type your own use case below':'')+'.':'Pick a scenario above'+(d.k==='dem'?', or type your own use case below':'')+'. You make the decisions when the agents ask.'}</span></div>`;now(d,m==='live'?'Live agents':'Replay','waiting for a scenario')}
+
+function setM(d,k,v){const b=$(`[data-m=${k}]`,d.sec);if(b.textContent!==String(v)){b.textContent=v;if(k!=='el'){b.classList.remove('tick');void b.offsetWidth;b.classList.add('tick')}}if(k==='gd')b.parentElement.classList.toggle('hot',v>0)}
+function stat(d,s,t){const e=$('.st',d.sec);e.dataset.s=s;e.textContent=t;d.bs.classList.toggle('running',s==='run'||s==='wait')}
+function now(d,who,t){const n=$('.nt',d.sec);n.innerHTML=`<b>${esc(who)}</b> · ${esc(t)}`}
+const nm=id=>AGI[id]?AGI[id].s:id==='orch'?'Orchestrator':NODE_NAME[id]||id;
+function trace(d,ag,kind,txt,ms){const tr=d.tr;$('.empty',tr)?.remove();const r=document.createElement('div');r.className='tr';
+ const t=((performance.now()-d.t0)/1000).toFixed(1);
+ r.innerHTML=`<span class="tm">+${t}s</span><span class="ag">${esc(AGI[ag]?AGI[ag].p&&PROC[AGI[ag].p].n+'.'+AGI[ag].i+' '+AGI[ag].s:nm(ag))}</span><span class="kd ${kind}">${kind}</span><span class="tx">${txt}</span><span class="ms">${ms?ms+'ms':''}</span>`;
+ tr.appendChild(r);tr.scrollTop=tr.scrollHeight;const c=$('[data-tab=tr] i',d.sec);c.textContent=tr.children.length}
+function add(d,cls,html){const f=d.feed;$('.empty',f)?.remove();const e=document.createElement('div');e.className='f '+cls;e.innerHTML=html;f.appendChild(e);f.scrollTop=f.scrollHeight;return e}
+const P=async(d,ms)=>{await sleep(ms*d.pace);while(window.PAUSED)await sleep(200)};
+function chk(d,id){if(id!==d.run)throw 'stop'}
+async function type(d,e,text,id){if(RM||d.pace<1){e.innerHTML+=esc(text);return}const s=e.innerHTML;e.classList.add('typing');for(let i=0;i<=text.length;i+=4){chk(d,id);e.innerHTML=s+esc(text.slice(0,i));d.feed.scrollTop=d.feed.scrollHeight;await sleep(12)}e.innerHTML=s+esc(text);e.classList.remove('typing')}
+const fmtArgs=a=>Object.entries(a||{}).map(([k,v])=>`${k}: ${typeof v==='string'?'"'+v+'"':v}`).join(', ');
+
+/* step builders */
+const U=(t,who)=>({k:'u',t,who}),A=(t,ag)=>({k:'a',t,ag}),DEL=(ag,t)=>({k:'del',ag,t}),TH=(ag,t)=>({k:'th',ag,t}),
+ TL=(ag,n,a,sys,r,o={})=>({k:'tl',ag,n,a,sys,r,...o}),RET=(ag,t)=>({k:'ret',ag,t}),G=(ag,sys,t)=>({k:'g',ag,sys,t}),
+ ASK=(who,q,cx,opts)=>({k:'ask',who,q,cx,opts}),O=(l,s,then=[],o={})=>({l,s,then,...o}),CARD=h=>({k:'card',h}),
+ X=(e,t)=>({k:'x',e,t}),HAND=(to,t,ag='orch')=>({k:'hand',to,t,ag}),SYS=t=>({k:'sys',t}),END=(t,b,o={})=>({k:'end',t,b,...o}),W=ms=>({k:'w',ms}),SET=v=>({k:'set',v});
+const val=(d,x)=>typeof x==='function'?x(d.V):x;
+
+/* each finished step leaves a token in d.log, so a voice tour can hold the run at the exact visual it is describing */
+const tok=s=>s.k==='tl'?'tl:'+s.ag+'.'+s.n:s.k==='hand'?'hand:'+s.to:s.k==='x'?'x:'+s.e:['del','th','ret'].includes(s.k)?s.k+':'+s.ag:s.k;
+async function gate(d,id){while(d.hold&&d.hold()){await sleep(40);chk(d,id)}}
+async function step(d,s,id){await step0(d,s,id);if(s.k!=='ask')d.log.push(tok(s))}
+async function step0(d,s,id){chk(d,id);const k=s.k;
+ if(k==='u'){const who=val(d,s.who)||d.V.who||'Business user',n=d.k==='dev'?'dmo':'u';on(d,n);flow(d,n,'orch');add(d,'user',`<span class="lab">${esc(who)}</span>${esc(val(d,s.t))}`);trace(d,n,'input',esc(val(d,s.t)).slice(0,160));now(d,who,'request received');await P(d,700);on(d,n,false)}
+ else if(k==='a'){const ag=s.ag||'orch';const e=add(d,'asst',`<span class="lab">${esc(DEMOS[d.k].front)}${ag!=='orch'?' · '+esc(nm(ag)):''}</span>`);flow(d,ag==='orch'?'orch':ag,d.k==='dev'?'dmo':'u');await type(d,e,val(d,s.t),id);trace(d,ag,'reply',esc(val(d,s.t)).slice(0,140));await P(d,500)}
+ else if(k==='del'){offAll(d);on(d,s.ag);flow(d,'orch',s.ag);add(d,'del',`<span class="ar">→</span><span>${esc(PROC[d.k].o)} delegates to ${esc(nm(s.ag))}</span><small>${esc(val(d,s.t))}</small>`);trace(d,'orch','delegate',`→ ${esc(nm(s.ag))}: ${esc(val(d,s.t))}`);now(d,nm(s.ag),val(d,s.t));await P(d,900)}
+ else if(k==='th'){on(d,s.ag);const e=add(d,'sub',`<span class="lab">${esc(nm(s.ag))} · reasoning</span>`);now(d,nm(s.ag),'reasoning…');await type(d,e,val(d,s.t),id);trace(d,s.ag,'reason',esc(val(d,s.t)));await P(d,600)}
+ else if(k==='tl'){on(d,s.ag);flow(d,s.ag,s.sys);const args=val(d,s.a);const e=add(d,'tool'+(s.block?' bl':''),`<code>${esc(nm(s.ag))} · ${esc(s.n)}(${esc(fmtArgs(args))})</code>`);now(d,nm(s.ag),`calling ${s.n}`);
+  const ms=Math.round((s.ms||380+Math.random()*600));await P(d,Math.min(ms,1100));chk(d,id);flow(d,s.sys,s.ag,s.block);
+  const r=val(d,s.r);e.insertAdjacentHTML('beforeend',`<span class="rs">${esc(r)}</span>`);d.feed.scrollTop=d.feed.scrollHeight;d.c.tl++;setM(d,'tl',d.c.tl);
+  trace(d,s.ag,s.block?'guard':'tool',`<code>${esc(s.n)}</code> → ${esc(r)}`,ms);if(s.block)burst(d,s.sys);await P(d,500)}
+ else if(k==='ret'){flow(d,s.ag,'orch');add(d,'ret',`<b>${esc(nm(s.ag))} → orchestrator:</b> ${esc(val(d,s.t))}`);trace(d,s.ag,'result',esc(val(d,s.t)));on(d,s.ag,false);await P(d,700)}
+ else if(k==='g'){burst(d,s.sys||s.ag);add(d,'guard',`<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v5M12 16v.5"/></svg><span><b style="font-weight:500">Guardrail.</b> ${esc(val(d,s.t))}</span>`);d.c.gd++;setM(d,'gd',d.c.gd);trace(d,s.ag,'guard',esc(val(d,s.t)));now(d,'Guardrail',val(d,s.t));await P(d,1200)}
+ else if(k==='hand'){flow(d,s.ag,s.to,1);on(d,s.to);add(d,'hand',`<span class="ar">⇢</span><span><b style="font-weight:500">Handoff to ${esc(nm(s.to))}.</b> ${esc(val(d,s.t))}</span>`);trace(d,s.ag,'handoff',`→ ${esc(nm(s.to))}: ${esc(val(d,s.t))}`);await P(d,1100)}
+ else if(k==='card'){add(d,'card-w',val(d,s.h));trace(d,'orch','output','Output shown to the user');await P(d,900)}
+ else if(k==='sys'){add(d,'sys',esc(val(d,s.t)));await P(d,700)}
+ else if(k==='w'){await P(d,s.ms)}
+ else if(k==='set'){Object.assign(d.V,s.v)}
+ else if(k==='x'){flow(d,'orch','pmo');on(d,'pmo');pmo(d,s.e,val(d,s.t));trace(d,'orch','event',`→ programme cockpit: ${esc(val(d,s.t))}`);await P(d,400);on(d,'pmo',false)}
+ else if(k==='ask'){await ask(d,s,id)}
+ else if(k==='end'){finish(d,s)}}
+async function steps(d,arr,id){for(const s of arr){await gate(d,id);await step(d,s,id)}}
+
+async function ask(d,s,id){offAll(d);on(d,s.who);flow(d,'orch',s.who,1);stat(d,'wait','Waiting for '+nm(s.who));
+ const opts=val(d,s.opts);const card=add(d,'dec',`<div class="who">${esc(nm(s.who))} decides</div><div class="q">${esc(val(d,s.q))}</div>${s.cx?`<div class="cx">${esc(val(d,s.cx))}</div>`:''}<div class="opts">${opts.map((o,i)=>`<button data-i="${i}" class="${o.rec?'rec':''}"><b>${esc(val(d,o.l))}</b>${o.s?`<span>${esc(val(d,o.s))}</span>`:''}</button>`).join('')}</div>`);
+ card.classList.add('dec');d.log.push('ask:'+s.who);trace(d,s.who,'human',`Asked: ${esc(val(d,s.q))}`);now(d,nm(s.who),'decision needed');
+ const t0=performance.now();
+ const o=await new Promise((res,rej)=>{d.cancel=()=>rej('stop');$$('button',card).forEach(b=>b.onclick=()=>{b.classList.add('ch');res(opts[+b.dataset.i])})});
+ chk(d,id);card.classList.add('done');d.log.push('pick');d.c.hu++;setM(d,'hu',d.c.hu);stat(d,'run','Running');flow(d,s.who,'orch',1);on(d,s.who,false);
+ const lab=val(d,o.l);trace(d,s.who,'human',`Chose: ${esc(lab)}${o.rec?' (agent recommendation)':' (overrode the recommendation)'}`,Math.round(performance.now()-t0));
+ $('.empty',d.dc)?.remove();d.dc.insertAdjacentHTML('beforeend',`<div class="lg2"><b>${esc(nm(s.who))}: ${esc(lab)}</b><span>${esc(val(d,s.q))}${o.rec?' · followed the agent':' · overrode the agent'}</span></div>`);$('[data-tab=dc] i',d.sec).textContent=d.dc.children.length;
+ if(o.set)Object.assign(d.V,o.set);await P(d,500);await steps(d,o.then||[],id);return o}
+
+function finish(d,s){offAll(d);stat(d,'done','Finished');clearInterval(d.tick);const other=CASES.filter(c=>c.k!==d.case);
+ const e=add(d,'end',`<div class="eye">Outcome</div><h4>${esc(val(d,s.t))}</h4><ul>${val(d,s.b).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="eb">${s.next?`<button class="acc" data-go="${s.next[0]}" data-case="${s.next[1]}">${esc(s.next[2])}</button>`:''}${other.map(c=>`<button data-go="${d.k}" data-case="${c.k}">Try: ${c.t.toLowerCase()}</button>`).join('')}</div>`);
+ $(`.cases [data-case=${d.case}]`,d.sec).classList.add('done');$(`#matrix [data-go=${d.k}][data-case=${d.case}]`)?.classList.add('done');
+ now(d,'Done',val(d,s.t));trace(d,'orch','result',esc(val(d,s.t)))}
+
+function reset(d){d.run++;d.log=[];d.cancel&&d.cancel();try{d.ac&&d.ac.abort()}catch(e){};clearInterval(d.tick);d.feed.innerHTML='';d.tr.innerHTML='';d.dc.innerHTML='<div class="empty">Decisions made by people in this run.</div>';$$('.tabs i',d.sec).forEach(i=>i.textContent='');
+ d.c={ag:0,tl:0,hu:0,gd:0};d.used=new Set();['ag','tl','hu','gd'].forEach(k=>setM(d,k,0));setM(d,'el','0s');
+ for(const k in d.edges)d.edges[k].remove();d.edges={};for(const id in d.nodes)d.nodes[id].classList.remove('on','used');d.gp.innerHTML=''}
+async function start(k,c,V){const d=D[k];reset(d);const id=d.run;d.case=c;d.V=V||{};d.started=1;
+ $$('.cases button',d.sec).forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===c));
+ d.t0=performance.now();d.tick=setInterval(()=>setM(d,'el',Math.round((performance.now()-d.t0)/1000)+'s'),500);
+ d.hold=d.nextHold||null;d.nextHold=null;stat(d,'run','Running');on(d,'orch');
+ try{if(d.mode==='live')await liveRun(d,c,V,id);else await steps(d,SC[k][c](d),id)}catch(e){if(e!=='stop'){console.error(e);add(d,'guard','Something went wrong in this run: '+esc(e.message||e))}}}
+
+/* ---------- programme cockpit (process 4) ---------- */
+const FUN=[['captured','Demand captured',126],['served','Served by an existing product',41],['backlog','Prioritised in the backlog',28],['approved','Approved by the DMO',11],['published','Published or new version',23],['access','Access requests',57],['granted','Access granted',49],['improved','Improvements shipped',12]];
+const C={};FUN.forEach(([k,,b])=>C[k]={b,d:0});
+function drawFunnel(flash){$('#funnel').innerHTML=FUN.map(([k,l])=>{const v=C[k].b+C[k].d,max=C.captured.b+C.captured.d;return `<div class="fr${flash===k?' flash':''}" data-k="${k}"><span>${l}</span><span class="bar"><i style="width:${Math.min(100,v/max*100).toFixed(1)}%"></i></span><span class="v">${v}<small class="${C[k].d?'up':''}">${C[k].d?'+'+C[k].d+' this session':'baseline'}</small></span></div>`}).join('')}
+drawFunnel();
+$('#p4ag').innerHTML=PROC.pmo.ag.map(a=>`<span data-a="${a.id}">4.${a.i} ${a.s}</span>`).join('');
+const blink=(id,ms=1600)=>{const e=$(`#p4ag [data-a=${id}]`);e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)};
+const LOG=[];
+function pmo(d,e,t){if(e&&C[e]){C[e].d++;drawFunnel(e);blink('p1')}blink('p2');blink('p3');
+ const sf=$('#sfeed');$('.empty',sf)?.remove();const tm=new Date().toTimeString().slice(0,5);LOG.push({p:PROC[d.k].t,t,e});
+ sf.insertAdjacentHTML('afterbegin',`<div><span>${tm}</span><span><b style="font-weight:500">${esc(PROC[d.k].t)}.</b> ${esc(t)}</span></div>`)}
+$('#mkrep').onclick=async()=>{const r=$('#rep');blink('p1',2600);blink('p2',2600);blink('p3',2600);blink('p4',3200);
+ r.innerHTML='<div class="card"><div class="chd"><b>Report producer · agent 4.4</b><span>Collecting metrics and status…</span></div></div>';await sleep(RM?50:1400);
+ const conv=Math.round((C.published.b+C.published.d)/(C.captured.b+C.captured.d)*100),reuse=Math.round((C.served.b+C.served.d)/(C.captured.b+C.captured.d)*100);
+ const ev=LOG.slice(-8).reverse();const blocked=LOG.some(l=>/pending|requested/i.test(l.t))&&!LOG.some(l=>/granted/i.test(l.t));
+ r.innerHTML=`<div class="card"><div class="chd"><b>EDPP weekly programme report · draft</b><span>Produced by agent 4.4 · synthetic · for review by the programme lead</span></div><div class="cb">
+ <h4>Demand to value, week 51</h4>
+ <div class="facts" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><span>Demand captured</span>${C.captured.b+C.captured.d}</div><div><span>Reuse rate</span>${reuse}% served by existing products</div><div><span>Demand to publication</span>${conv}%</div><div><span>Access granted</span>${C.granted.b+C.granted.d} of ${C.access.b+C.access.d}</div></div>
+ <div><b style="font-weight:500">This week</b><ul style="margin:6px 0 0;padding-left:18px">${ev.length?ev.map(l=>`<li>${esc(l.p)}: ${esc(l.t)}</li>`).join(''):'<li>No demo events yet this session: run a demo to add live events.</li>'}</ul></div>
+ <div><b style="font-weight:500">Watch points</b><ul style="margin:6px 0 0;padding-left:18px"><li>${blocked?'Source access is pending for a build: track the access SLA.':'Access lead time: 1.8 days on average, inside the 3-day target.'}</li><li>4 development slots this quarter, 3 committed: the DMO has one slot left.</li></ul></div>
+ <p class="note">Sending is a human step: the programme lead reviews and shares this report.</p></div></div>`};
+
+/* ---------- scenario scripts ---------- */
+const pv=rows=>`<table><thead><tr>${rows[0].map((h,i)=>`<th class="${i&&typeof rows[1][i]==='number'?'r':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr class="${r.hl?'hl':''}">${r.map(c=>`<td class="${typeof c==='number'?'r':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const prodCard=(id,extra='')=>{const p=CAT[id];return `<div class="card"><div class="chd"><b>${id} · ${p.n}</b><span class="tag${p.open?'':' lk'}">${p.open?'Published '+p.v:'Confidential · '+p.v}</span></div><div class="cb"><div class="facts"><div><span>Domain</span>${p.dom}</div><div><span>Owner</span>${p.own}</div><div><span>Grain</span>${p.grain}</div><div><span>Coverage</span>${p.scope}</div><div><span>Refresh</span>${p.refresh}</div><div><span>Key KPI</span>${p.kpi}</div></div>${extra}</div></div>`};
+const code=s=>`<div class="card"><pre class="code">${s}</pre></div>`;
+const bars=(t,rows)=>`<div class="card"><div class="chd"><b>${t}</b></div><div class="cb"><div class="bars">${rows.map(([l,v,m,o])=>`<span>${l}</span><i class="${o?'o':''}" style="width:${(v/m*100).toFixed(0)}%"></i><span class="v">${v}</span>`).join('')}</div></div></div>`;
+
+const SC={dem:{},dev:{},mnt:{}};
+
+/* Demand: exists */
+SC.dem.exists=d=>{const V=d.V;V.p=V.p||'DP-014';const p=CAT[V.p],is14=V.p==='DP-014';V.who=V.who||'Production engineer · Bab';
+ return [
+ U(V.q||'Our compressor trips at Bab keep cutting output. I need to see which trips caused the most deferred production over the last six months, so I can target the worst units.'),
+ A('Understood. Before anything new is created, I will check whether a published data product already answers this.'),
+ DEL('d1','Parse the use case and search the marketplace for matching products'),
+ TH('d1',V.ent||'Asset: compressors. Event: trips. Measure: deferred production. Scope: Bab, last six months. Intent: rank the worst units; read-only analytics.'),
+ TL('d1','search_catalog',{q:V.kwq||'compressor trip deferred production',domain:p.dom.split(' ·')[0]},'cat',is14?'3 candidates: DP-014 (0.94), DP-008 Rotating equipment health (0.61), DP-051 Gas plant availability (0.38)':`Best candidate: ${V.p} (0.9)`),
+ TL('d1','get_product',{id:V.p},'cat',`${p.v} · grain ${p.grain} · ${p.scope} · refresh ${p.refresh.toLowerCase()}`),
+ TH('d1',is14?'DP-014 covers the asset, the event, the measure, the field and the time window. DP-008 adds vibration but no deferred volumes. Full match: nothing new to build.':`${V.p} covers what was asked. Full match: nothing new to build.`),
+ TL('d1','check_access',{user:V.who,product:V.p},'iam',`Allowed: classification ${p.cls}, requester already in the reader group`),
+ RET('d1',`Full match: ${V.p}. The requester already has access.`),
+ A(`Good news: this already exists. ${p.n} (${V.p}) covers ${p.scope.split(' ·')[0]}, refreshed ${p.refresh.toLowerCase()}, and you already have access.`),
+ CARD(prodCard(V.p,is14?`<div style="margin-top:12px">${pv([['Unit (Bab)','Trips, 6 mo','Deferred, kbbl'],['K-201B gas lift compressor',7,3.9],['K-114A export compressor',4,2.6],['K-305 booster',5,1.8],['K-201A gas lift compressor',2,0.9]])}<p class="note" style="margin-top:6px">Preview from the product · synthetic values</p></div>`:'')),
+ ASK('u',`Does ${V.p} answer your question?`,'',[
+  O('Yes, open it in my workspace','Link the product to my analytics workspace',[
+   TL('d1','link_to_workspace',{product:V.p,tool:'Power BI'},'cat','Shared dataset linked, starter report created'),
+   X('served',`${V.p} reused for a new request: no build needed`),
+   A('Done. The product is in your workspace with a starter report. I logged this request as served by an existing product, so the programme can see the reuse.'),
+   END('Served by an existing product',['No new product was created: reuse comes first.','Answer in under a minute, instead of days of emails to find the right team.','The request is logged as served by an existing product, which feeds the reuse rate in the programme cockpit.'])],{rec:1}),
+  O('Close, but I also need something it does not have',is14?'For example vibration readings before each trip':'Tell the agent what is missing',[
+   U(is14?'I also need the vibration readings in the 24 hours before each trip.':'It is close, but some fields I need are missing.'),
+   TH('d1',is14?'The gap is vibration. DP-008 holds vibration per unit per minute for the same compressors. This is a join on unit tag, not a new product.':'The gap is small. Log it as an enhancement to the existing product rather than a new one.'),
+   ...(is14?[TL('d1','get_product',{id:'DP-008'},'cat','v1.4 · unit × minute · vibration RMS and bearing temperature · same unit tags'),
+   A('You can combine DP-014 with DP-008 Rotating equipment health on the unit tag. I linked both to your workspace and saved the join as a starter notebook.')]:[]),
+   DEL('d2','Record the gap as a candidate enhancement'),
+   TL('d2','log_use_case',{type:'enhancement',base:V.p},'bl',`UC-2290 logged as an enhancement to ${V.p}, queued for the DMO backlog review`),
+   X('captured','UC-2290 captured as an enhancement'),X('served',`${V.p} reused, with an enhancement request`),
+   END('Served now, enhancement captured',['The user gets an answer today from existing products.',`The gap is logged as an enhancement to ${V.p}, not as a duplicate product.`,'The DMO decides at the next backlog review whether the enhancement is built.'])])])]};
+
+/* Demand: new */
+SC.dem.new=d=>{const V=d.V;Object.assign(V,{name:V.name||'Flare gas recovery opportunities',who:V.who||'Gas operations engineer',grain:V.grain||'Per flare stack, daily',cons:V.cons||'Gas operations weekly, HSE monthly',kpis:V.kpis||['Recoverable flare gas (MMscf/d)','Recovery value (AED/yr)','Recovery rate (%)'],srcs:V.srcs||[['Process historian','Flare flow meters, 46 tags','PI Web API','Hourly','Integrated'],['LIMS','Gas composition','REST','Daily','New'],['Maintenance ERP','Compressor spare capacity','OData','Daily','Integrated'],['DP-040','Flared volumes','Marketplace share','Daily','Published']],rel:V.rel===undefined?'DP-040':V.rel,score:V.score||82});
+ const fl=!V.free;
+ return [
+ U(V.q||'We want to know where flare gas could be recovered instead of flared at our gas plants, and what each opportunity is worth.'),
+ A('Let me check the marketplace first.'),
+ DEL('d1','Search for products that already answer this'),
+ TL('d1','search_catalog',{q:V.kwq||'flare gas recovery opportunity value'},'cat',V.rel?`1 partial match: ${V.rel} ${CAT[V.rel]?.n||''} (0.52). No product answers the question.`:'No product above the 0.5 match threshold.'),
+ TH('d1',fl?'DP-040 gives flared volumes per stack per day, but nothing on recoverable volume, compressor capacity or gas value. It is an input, not an answer.':(V.ent||'No product covers this use case.')+(V.rel?` ${V.rel} is a reusable input.`:'')),
+ RET('d1','No matching product.'+(V.rel?` ${V.rel} is reusable as an input.`:'')),
+ A(`No product answers this yet${V.rel?`. ${V.rel} has part of the data, not the whole answer`:''}. I will capture your use case so it can become a data product. Two quick questions first.`),
+ DEL('d2','Interview the requester and translate the use case into a data product'),
+ ASK('u','What level of detail do you need?','',[O(()=>V.grain,'Matches how decisions are made',[], {rec:1}),O('Monthly, per site','Lighter, but hides daily events',[],{set:{grain:'Monthly, per site'}})]),
+ ASK('u','Who will use it, and how often?','',[O(()=>V.cons,'Recurring use: higher value score',[],{rec:1}),O('Only my team, now and then','Lower value score',[],{set:{cons:'One team, ad hoc',score:64}})]),
+ TH('d2',()=>`Business question becomes a product: grain "${V.grain}". Measures: ${V.kpis.join(', ')}. Consumers: ${V.cons}.${V.rel?` Reuse ${V.rel} rather than re-ingesting.`:''}`),
+ TL('d2','draft_product_spec',()=>({name:V.name,grain:V.grain,kpis:V.kpis.length}),'bl',()=>`Spec drafted: "${V.name}" · ${V.kpis.length} KPIs · ${V.srcs.length} sources${V.rel?' · reuses '+V.rel:''}`),
+ CARD(()=>`<div class="card"><div class="chd"><b>Data product candidate · ${esc(V.name)}</b><span>Drafted by agent 1.2</span></div><div class="cb"><div class="facts"><div><span>Business question</span>${esc((V.q||'Where can flare gas be recovered, and what is it worth?').slice(0,120))}</div><div><span>Grain</span>${esc(V.grain)}</div><div><span>KPIs</span>${V.kpis.map(esc).join('<br>')}</div><div><span>Consumers</span>${esc(V.cons)}</div></div></div></div>`),
+ DEL('d3','Score the candidate and place it in the roadmap backlog'),
+ TL('d3','get_backlog',{status:'open'},'bl','27 open candidates · 4 development slots this quarter'),
+ TH('d3',()=>fl?`Value: about AED 18M a year of recoverable gas (synthetic estimate), high. Feasibility: 3 of 4 sources already integrated, high. Alignment: decarbonisation target, high. Consumers: ${V.cons}.`:`Value, feasibility and alignment scored from the spec. Consumers: ${V.cons}.`),
+ TL('d3','score_candidate',()=>({name:V.name}),'bl',()=>`Score ${V.score}/100 · rank ${V.score>75?3:14} of 28`),
+ CARD(()=>`<div class="card"><div class="chd"><b>Roadmap backlog · top of the list</b><span>Agent 1.3 · synthetic</span></div><div class="cb">${pv([['Rank','Candidate','Score'],['1','Gas plant availability GP2','91'],['2','Refinery energy intensity v2','86'],Object.assign([V.score>75?'3':'14',esc(V.name)+' (new)',String(V.score)],{hl:1}),['4','Produced water quality','79'],['5','Crude assay quality alerts','74']])}</div></div>`),
+ TL('d3','log_use_case',()=>({name:V.name}),'bl','UC-2291 logged · backlog item BL-118 created'),
+ X('captured','UC-2291 captured from a business user'),X('backlog',()=>`BL-118 ${V.name} ranked in the backlog`),
+ TL('d3','start_development',{item:'BL-118'},'x-dev','Refused: product creation needs a DMO decision',{block:1}),
+ G('d3','x-dev','End users cannot start a build. Only the DMO triggers development.'),
+ A(()=>`Logged as UC-2291 and ranked ${V.score>75?'3rd':'14th'} of 28. Whether it gets built is decided by the Data Management Office, not automatically. The DMO reviews the top of the backlog on Thursday and you will be told the decision.`),
+ SYS('Thursday · DMO backlog review'),
+ ASK('dmo',()=>`BL-118 ${V.name} is ranked ${V.score>75?'3rd':'14th'}. Select it for implementation?`,()=>V.score>75?'Agent recommendation: approve. Most sources are already integrated and one development slot is free this quarter.':'Agent recommendation: defer. The score is below the cut-off for this quarter.',[
+  O('Approve for implementation','Use the free development slot',[
+   X('approved',()=>`BL-118 ${V.name} approved by the DMO`),
+   DEL('d4','Detail BL-118 for implementation: systems, sources and APIs'),
+   TL('d4','lookup_sources',()=>({product:'BL-118',kpis:V.kpis.length}),'src',()=>`${V.srcs.length} sources found in the registry`),
+   TL('d4','check_source_readiness',{item:'BL-118'},'src',()=>`${V.srcs.filter(s=>s[4]!=='New').length} ready · ${V.srcs.filter(s=>s[4]==='New').length} new source needs a service account`),
+   TH('d4',()=>fl?'LIMS has no pipeline yet. Flag the access need now, so Development can request it on day one.':'One source is new. Flag the access need now, so Development can request it on day one.'),
+   CARD(()=>`<div class="card"><div class="chd"><b>BL-118 implementation detail</b><span>Agent 1.4</span></div><div class="cb">${pv([['System','Data','Interface','Frequency','Status'],...V.srcs])}</div></div>`),
+   RET('d4','BL-118 detailed and ready for development'),
+   HAND('x-dev','BL-118 handed to Development with its specification. The DMO starts the build.'),
+   X('',()=>'BL-118 detailed and handed to Development'),
+   END('A new product is approved and detailed, ready for the DMO to build',['The business user described a need; agents turned it into a scored, specified candidate.','The build was not started by the user or the agents: the DMO approved it.','The detailed specification is handed to Development (see demo 2, product does not exist).'],{next:['dev','new','Continue in demo 2: build it']})],{rec:V.score>75}),
+  O('Defer to next quarter','Keep it in the backlog',[
+   TL('d3','update_backlog',{item:'BL-118',status:'deferred'},'bl','Deferred to Q2, review date set'),
+   A('Update for the requester: the DMO has deferred BL-118 to next quarter. Your use case stays in the backlog with its score.'),
+   END('Captured and prioritised, deferred by the DMO',['Demand is not lost: the use case and its score stay in the backlog.','The DMO, not the agent, made the call.'])],{rec:V.score<=75})])]};
+
+/* Demand: blocked */
+SC.dem.blocked=d=>{const V=d.V;V.p=V.p||'DP-022';const p=CAT[V.p];V.who=V.who||'Production engineer · Bu Hasa';
+ return [
+ U(V.q||'I need well test results and reservoir pressure for Bu Hasa wells to tune my production forecast.'),
+ DEL('d1','Find products for this request'),
+ TL('d1','search_catalog',{q:V.kwq||'well test reservoir pressure'},'cat',`Best match: ${V.p} ${p.n} (0.91)`),
+ TL('d1','get_product',{id:V.p},'cat',`${p.v} · classification ${p.cls} · owner ${p.own}`),
+ TL('d1','check_access',{user:V.who,product:V.p},'iam',`Denied: requester is not a reader; ${p.cls.toLowerCase()} data needs owner approval`,{block:1}),
+ G('d1','iam','Access blocked. No data and no preview are shared before the owner approves.'),
+ TH('d1','The product exists, so creating a new one would be a duplicate. Route to the access workflow with the use case attached.'),
+ HAND('x-acc',`Access request for ${V.p}, with the use case attached`,'d1'),
+ A(`This product exists: ${p.n} (${V.p}). It is confidential, so I cannot open it for you yet. I have started an access request; the Access manager needs your purpose.`),
+ ASK('u',`What will you use ${V.p} for?`,'',[
+  O(V.v1||'Tune the Bu Hasa production forecast, every month','A recurring purpose',[],{rec:1,set:{dur:'12 months'}}),
+  O(V.v2||'A one-off study','Shorter access',[],{set:{dur:'3 months'}})]),
+ TH('x-acc',()=>V.p==='DP-022'?`Least privilege: forecasting needs monthly well-level aggregates, not raw gauge logs. Propose a masked view for Bu Hasa wells only, ${V.dur}.`:`Least privilege: grant the narrowest view that serves the purpose, for ${V.dur}.`),
+ TL('x-acc','propose_scope',()=>({product:V.p,duration:V.dur}),'iam',()=>V.p==='DP-022'?`View ${V.p}.agg_monthly: Bu Hasa wells, monthly averages, no raw gauge data, ${V.dur}`:`Masked view of ${V.p}, ${V.dur}`),
+ TL('x-acc','route_request',{owner:p.own},'own','Request AR-5531 sent to the data owner · SLA 3 working days'),
+ X('access',`AR-5531 access request for ${V.p} routed to its owner`),
+ ASK('own',()=>`${p.own} data owner: approve AR-5531?`,()=>`Requester: ${V.who}. Scope: ${V.p==='DP-022'?'monthly aggregates, Bu Hasa only':'masked view'}, ${V.dur}. Agent assessment: low risk; approve with conditions.`,[
+  O('Approve the narrowed scope','Read-only, masked, expires automatically',[
+   TL('x-acc','grant_access',()=>({request:'AR-5531',expires:V.dur}),'iam',()=>`Granted: role ${V.p}-agg-reader, expires in ${V.dur}`),
+   X('granted','AR-5531 granted with conditions'),
+   A(()=>`Access granted: you can now use the aggregated view of ${V.p} for ${V.dur}. It expires automatically and the owner can see who uses it.`),
+   END('The product existed and was unlocked through the access workflow',['No duplicate was built: the existing product was found first.','The owner approved a narrower view than a raw extract: least privilege.','Access expires automatically; the request and decision are logged.'],{next:['mnt','blocked','See access management in demo 3']})],{rec:1}),
+  O('Reject','Explain why to the requester',[
+   TL('x-acc','notify_requester',{request:'AR-5531',decision:'rejected'},'u','Requester notified with the reason and an alternative'),
+   A('The owner declined: reservoir pressure is restricted to reservoir engineering. As an alternative, DP-014 gives production and deferral by well without reservoir data.'),
+   END('Blocked, with a reason and an alternative',['The owner kept control of confidential data.','The requester got a reason and an alternative product, not silence.'])])])]};
+
+/* Development: exists (extend) */
+SC.dev.exists=d=>[
+ U('Start development of BL-112 Compressor health and trip features.','DMO lead'),
+ A('Starting BL-112. First, an overlap check against the marketplace.'),
+ TL('orch','check_overlap',{item:'BL-112'},'cat','DP-014 Compressor trip events: 82% overlap (same units, same grain) · DP-008 Rotating equipment health: 64%'),
+ TH('orch','A new product would duplicate DP-014 pipelines and split the deferred-production KPI. The real gap is six vibration features that DP-008 already has. Extend DP-014 as v2.1.'),
+ ASK('dmo','BL-112 overlaps an existing product by 82%. How should it be built?','',[
+  O('Extend DP-014 to v2.1','Reuse 3 pipelines, add 1 · the 41 existing users keep working',[],{rec:1}),
+  O('Build a separate new product','Separate owner and release cycle',[
+   G('orch','cat','Programme standard: products that overlap more than 75% are extended, not duplicated. Overriding needs the data governance board.'),
+   A('Going ahead with the extension, and logging your preference for the data governance board.')])]),
+ DEL('v1','Add the vibration source to the DP-014 pipelines'),
+ TL('v1','inspect_pipelines',{product:'DP-014'},'git','3 pipelines: historian trips, ERP work orders, production allocation'),
+ TH('v1','Reuse all three. Add one hourly batch from DP-008 (marketplace share), not a new historian extract: same tags, no second copy.'),
+ TL('v1','generate_pipeline',{source:'DP-008',mode:'incremental, hourly'},'git','1 new pipeline · 96 lines · tests 6/6 passed'),
+ DEL('v2','Add the trip-precursor features to the transformation code'),
+ TL('v2','generate_sql',{model:'fct_compressor_trip',change:'add 6 columns'},'git','+6 columns: vib_rms_24h, vib_rms_trend, bearing_temp_max_24h, starts_7d, runtime_since_pm, alarm_count_24h'),
+ CARD(code(`<span class="c">-- fct_compressor_trip.sql · v2.1 · generated by agent 2.2</span>
+<span class="k">select</span> t.*,
+  <span class="k">avg</span>(v.vib_rms) <span class="k">filter</span> (<span class="k">where</span> v.ts > t.trip_ts - <span class="a">interval '24 hours'</span>) <span class="k">as</span> vib_rms_24h,
+  <span class="k">max</span>(v.bearing_temp) <span class="k">filter</span> (<span class="k">where</span> v.ts > t.trip_ts - <span class="a">interval '24 hours'</span>) <span class="k">as</span> bearing_temp_max_24h
+<span class="k">from</span> {{ ref(<span class="a">'int_trip_events'</span>) }} t
+<span class="k">left join</span> {{ source(<span class="a">'dp_008'</span>, <span class="a">'unit_vibration'</span>) }} v <span class="k">on</span> v.unit_tag = t.unit_tag
+<span class="k">group by</span> t.trip_id`)),
+ TL('v2','check_contract',{product:'DP-014',consumers:41},'cat','Additive change only: no column removed or renamed · no breaking change'),
+ DEL('v3','Profile the new columns'),
+ TL('v3','profile',{columns:6},'lh','1.8% gaps on vib_rms_24h (units offline) · no outliers beyond 6σ'),
+ TH('v3','Gaps match planned shutdowns. Leave them null and document it; interpolating would invent vibration data.'),
+ DEL('v4','Check the KPI definitions'),
+ TL('v4','search_kpi_sst',{q:'deferred production due to trips'},'kpi','KPI-207 reused unchanged · no new KPI needed'),
+ DEL('v5','Update the metadata'),
+ TL('v5','update_metadata',{product:'DP-014',columns:6},'cat','6 descriptions drafted, lineage to DP-008 added, changelog for v2.1'),
+ DEL('v7','Publish DP-014 v2.1 as a minor version'),
+ TL('v7','publish_version',{product:'DP-014',version:'v2.1'},'cat','DP-014 v2.1 live · 41 users notified with the changelog'),
+ X('published','DP-014 v2.1 published as an extension, not a duplicate'),
+ END('The existing product was extended, not duplicated',['82% overlap detected before any code was written.','One pipeline and six columns added instead of a new product: 41 users keep working.','KPI-207 reused, so the deferred-production number stays the same everywhere.'])];
+
+/* Development: new (full build) */
+SC.dev.new=d=>{const V=d.V;V.int=V.int||'hourly batch';return [
+ U('Start development of BL-118 Flare gas recovery opportunities. Target: published by the end of the sprint.','DMO lead'),
+ A('Starting BL-118 with the specification from Demand management: 4 sources, 3 KPIs.'),
+ TL('orch','check_overlap',{item:'BL-118'},'cat','No product with this scope · DP-040 reused as an input'),
+ DEL('v1','Choose the integration methods and build the pipelines'),
+ TL('v1','profile_source',{system:'historian',tags:46},'his','46 flare meter tags at 1-second resolution · 2.1 billion rows a year'),
+ TL('v1','profile_source',{system:'ERP',entity:'compressor capacity'},'erp','Daily, OData API, already integrated'),
+ TH('v1','One second is far finer than flare decisions need. Option A: hourly batch with one-minute aggregates, cheap and enough for daily decisions. Option B: streaming, near real time, about four times the cost, only worth it if alerts are in scope.'),
+ ASK('dmo','Which integration method for the historian?','',[
+  O('Hourly batch with one-minute aggregates','Low cost · 1 hour latency · enough for daily decisions',[],{rec:1}),
+  O('Streaming','About 4× the cost · 1 minute latency · needed only for alerts',[],{set:{int:'streaming'}})]),
+ TL('v1','generate_pipeline',()=>({sources:3,mode:V.int}),'git','3 pipelines generated · 412 lines · 18/18 tests passed'),
+ CARD(()=>code(`<span class="c"># hist_flare_meters.yml · generated by agent 2.1</span>
+<span class="k">source</span>: historian.pi_web_api
+<span class="k">tags</span>: <span class="a">FT-44*</span>, <span class="a">FT-45*</span>        <span class="c"># 46 flare flow meters</span>
+<span class="k">mode</span>: ${V.int==='streaming'?'stream':'batch'}             <span class="c"># ${V.int==='streaming'?'1-minute latency':'every hour'}</span>
+<span class="k">aggregate</span>: { <span class="k">window</span>: 1m, <span class="k">fn</span>: [avg, max] }
+<span class="k">target</span>: lakehouse.raw.flare_meter_1m
+<span class="k">tests</span>: [not_null(ts), unique(tag, ts), freshness(< 2h)]`)),
+ TL('v1','deploy_pipeline',{env:'dev',backfill:'24 months'},'lh','Backfill done · 2.4 million rows loaded'),
+ RET('v1','Pipelines live in dev, backfilled 24 months'),
+ DEL('v2','Write the transformation code'),
+ TH('v2','Recoverable volume = flared volume minus purge and pilot gas, capped by spare compressor capacity. Value = recoverable volume × gas price.'),
+ TL('v2','generate_sql',{models:4},'git','stg_flare, int_flare_daily, int_recovery_capacity, fct_flare_recovery · 7 tests'),
+ CARD(code(`<span class="c">-- fct_flare_recovery.sql · generated by agent 2.2</span>
+<span class="k">select</span> f.stack_id, f.day,
+  f.flared_mmscf,
+  <span class="k">least</span>(f.flared_mmscf - f.purge_pilot_mmscf, c.spare_capacity_mmscf) <span class="k">as</span> recoverable_mmscf,
+  recoverable_mmscf * p.gas_price_aed_per_mmscf <span class="k">as</span> recovery_value_aed
+<span class="k">from</span> {{ ref(<span class="a">'int_flare_daily'</span>) }} f
+<span class="k">join</span> {{ ref(<span class="a">'int_recovery_capacity'</span>) }} c <span class="k">using</span> (plant_id, day)
+<span class="k">join</span> {{ source(<span class="a">'erp'</span>, <span class="a">'gas_price'</span>) }} p <span class="k">using</span> (month)`)),
+ TL('v2','run_tests',{models:4},'lh','7/7 passed'),
+ DEL('v3','Profile data quality and recommend cleansing'),
+ TL('v3','profile',{table:'flare_meter_1m'},'lh','3.1% gaps · 2 stuck meters (FT-4410, FT-4417 flat for 19 days) · 0.4% negative flows'),
+ CARD(bars('Data quality findings · flare meters',[['Gaps under 2 hours',3.1,4],['Stuck meters (% of rows)',2.6,4,1],['Negative flows',0.4,4]])),
+ TH('v3','The stuck meters would overstate recovery at Habshan stack 4 by about 9%. Negative flows are sensor noise. Recommend: interpolate short gaps, exclude stuck meters, clip negatives to zero.'),
+ ASK('stw','Apply the cleansing rules?','Data steward, Gas operations',[
+  O('Apply all three rules','Interpolate gaps under 2 hours · exclude stuck meters · clip negatives',[],{rec:1}),
+  O('Apply, but flag stuck meters instead of excluding them','Keeps the rows, marks them unreliable',[],{set:{flag:1}})]),
+ TL('v3','apply_rules',{rules:3},'lh','Rules active · quality score 86 → 97 · 2 maintenance work orders raised for FT-4410 and FT-4417'),
+ DEL('v4','Source the KPI definitions from the KPI single source of truth'),
+ TL('v4','search_kpi_sst',{q:'flare gas recovery rate'},'kpi','2 definitions with the same name: KPI-311 (HSE: recovered ÷ total flared) and KPI-388 (Gas operations: recovered ÷ recoverable)'),
+ TH('v4','Same name, different denominators: 41% and 68% for the same month. A steward has to decide; the agent will not choose silently.'),
+ ASK('stw','Which definition is the standard for this product?','',[
+  O('Keep both, with explicit names','"Recovery rate (of flared)" for KPI-311 and "Capture rate (of recoverable)" for KPI-388',[],{rec:1}),
+  O('Adopt KPI-311 only','HSE definition becomes the single one',[])]),
+ TL('v4','update_kpi_sst',{kpis:['KPI-311','KPI-388']},'kpi','Definitions updated, owners notified, lineage linked to DP-062'),
+ DEL('v5','Source and enrich the metadata'),
+ TL('v5','harvest_metadata',{product:'DP-062'},'cat','38 columns · 38 descriptions drafted · 4 glossary terms linked · owner Gas Operations · classification Internal · no personal data'),
+ DEL('v6','Organise the product components'),
+ TL('v6','assemble_product',{product:'DP-062'},'lh','3 tables · 12 flare stack drawings (PDF) · 2 KPI cards · metadata · sample notebook'),
+ CARD(`<div class="card"><div class="chd"><b>DP-062 Flare gas recovery opportunities · components</b><span>Agent 2.6</span></div><div class="cb tree">DP-062/
+├─ tables/      fct_flare_recovery · dim_flare_stack · dim_plant
+├─ files/       12 flare stack drawings (PDF)
+├─ kpis/        KPI-311 Recovery rate (of flared)
+│               KPI-388 Capture rate (of recoverable)
+├─ metadata/    38 columns · glossary · lineage · owner
+└─ notebook/    getting_started.ipynb</div></div>`),
+ DEL('v7','Publish DP-062 on the marketplace'),
+ TL('v7','publish_listing',{product:'DP-062',env:'production'},'cat','Refused: publishing to production needs DMO sign-off',{block:1}),
+ G('v7','cat','Publication is a human gate. The agent prepared the listing; the DMO signs it off.'),
+ ASK('dmo','Publish DP-062 Flare gas recovery opportunities?','Quality score 97 · 7/7 tests · KPI definitions approved by the steward',[
+  O('Publish now','Requester and Gas operations are notified',[
+   TL('v7','publish_listing',{product:'DP-062',signed_off_by:'DMO lead'},'cat','Live: DP-062 v1.0 · 2 subscriber groups notified'),
+   X('published','DP-062 Flare gas recovery opportunities published'),
+   END('A new product, built by agents and released by people',['Seven agents did the engineering: integration, code, quality, KPIs, metadata, packaging, listing.','Four human decisions: integration method, cleansing rules, KPI standard and publication.','Ready for maintenance: usage and feedback start from day one (demo 3).'],{next:['mnt','exists','See what happens after publication']})],{rec:1}),
+  O('Hold for one more quality review','Publish next week',[
+   TL('v7','schedule_review',{product:'DP-062'},'cat','Listing staged · review booked with the data steward'),
+   END('Built and staged, held by the DMO',['Everything is ready, but the DMO chose another review before release.','Nothing reaches users without a human sign-off.'])])])]};
+
+/* Development: blocked source */
+SC.dev.blocked=d=>[
+ U('Start development of BL-121 Produced water quality and reinjection.','DMO lead'),
+ TL('orch','check_overlap',{item:'BL-121'},'cat','No product with this scope · new build'),
+ DEL('v1','Integrate the three sources: LIMS water analyses, historian injection rates, ERP well master'),
+ TL('v1','connect_source',{system:'historian',tags:'injection rates'},'his','Connected · 212 tags'),
+ TL('v1','connect_source',{system:'ERP',entity:'well master'},'erp','Connected · 1,940 wells'),
+ TL('v1','connect_source',{system:'LIMS',schema:'water_analysis'},'lims','403: service account svc-edpp-ingest has no read role on LIMS water_analysis',{block:1}),
+ G('v1','lims','Source access blocked. The agent will not use personal credentials or copy files by hand.'),
+ TH('v1','Two of three sources work. Request access for the service account through the access workflow, and keep building what does not depend on LIMS.'),
+ HAND('x-acc','Access request for svc-edpp-ingest: read-only, LIMS water_analysis schema','v1'),
+ TL('x-acc','route_request',{system:'LIMS',owner:'Laboratory services'},'own','AR-5540 sent to the LIMS data owner · SLA 2 working days'),
+ X('access','AR-5540 pipeline access to LIMS requested for BL-121'),
+ ASK('dmo','LIMS access is pending, with a 2-day SLA. How should the build proceed?','',[
+  O('Build the rest now and add LIMS when granted','No idle time · LIMS columns are stubbed until then',[
+   DEL('v2','Write the transformation code for the available sources'),
+   TL('v2','generate_sql',{models:3,stub:'lims columns'},'git','3 models built · LIMS columns stubbed with contracts · 9/9 tests'),
+   SYS('One day later'),
+   ASK('own','Grant read access on LIMS water_analysis to svc-edpp-ingest?','Laboratory services data owner. Read-only, one schema, service account, no personal data.',[
+    O('Approve, read-only','Expires with the product, reviewed yearly',[
+     TL('x-acc','grant_access',{account:'svc-edpp-ingest',scope:'water_analysis, read'},'lims','Granted · logged · review in 12 months'),
+     X('granted','AR-5540 granted: BL-121 unblocked'),
+     TL('v1','connect_source',{system:'LIMS',schema:'water_analysis'},'lims','Connected · 182,000 analyses'),
+     TL('v1','generate_pipeline',{source:'LIMS',mode:'daily batch'},'git','1 pipeline · 88 lines · tests 5/5'),
+     DEL('v3','Profile the LIMS data'),
+     TL('v3','profile',{table:'water_analysis'},'lh','Oil-in-water results use both mg/L and ppm (12% of rows) · 0.7% duplicates'),
+     TH('v3','Mixed units would make reinjection compliance look worse than it is. Normalise to mg/L and remove the duplicates.'),
+     TL('v3','apply_rules',{rules:['normalise to mg/L','deduplicate']},'lh','Quality score 81 → 96'),
+     DEL('v5','Enrich metadata and stage the listing'),
+     TL('v5','harvest_metadata',{product:'DP-063'},'cat','27 columns described · owner Water Management · classification Internal'),
+     TL('v7','stage_listing',{product:'DP-063'},'cat','Listing staged · DMO sign-off requested'),
+     END('Blocked at the source, unblocked through access management',['The agent hit a real access wall and did not work around it.','The access workflow (agent 3.5) got the owner\'s approval in one day, while the build continued.','The product is staged and waits for the DMO\'s sign-off.'])],{rec:1}),
+    O('Reject','Owner keeps the schema closed',[
+     TL('x-acc','notify',{request:'AR-5540',decision:'rejected'},'dmo','DMO informed · alternative: aggregated LIMS view DP-030'),
+     END('Blocked, with an alternative route',['The owner refused raw access to the schema.','The agent proposed the aggregated LIMS product instead; the DMO decides the next step.'])])])],{rec:1}),
+  O('Pause BL-121 until access is granted','Free the team for another item',[
+   TL('orch','update_status',{item:'BL-121',status:'paused: access'},'git','Paused · resumes automatically when AR-5540 is granted'),
+   X('','BL-121 paused while LIMS access is pending'),
+   END('Paused, waiting on access',['The status is visible in the programme cockpit.','The build resumes automatically when the owner approves.'])])])];
+
+/* Maintenance: exists */
+SC.mnt.exists=d=>[
+ SYS('Weekly marketplace review · Monday 07:00'),
+ DEL('m1','Analyse marketplace and product usage for the last 30 days'),
+ TL('m1','query_telemetry',{window:'30 days'},'tel','312 active users (+9%) · 61 products · DP-014: 41 users, 38% of sessions leave at the preview'),
+ TL('m1','search_logs',{product:'DP-014'},'tel','"deferred by field" searched 64 times, 12% click-through'),
+ TH('m1','DP-014 is popular but users leave at the preview. It could be a missing field filter or unclear units. Ask users rather than guess.'),
+ DEL('m2','Collect feedback from DP-014 users'),
+ TL('m2','send_survey',{product:'DP-014',users:41,questions:3},'srv','Sent in the marketplace and by chat'),
+ TL('m2','collect_responses',{survey:'SV-88'},'srv','17 responses (41%) · rating 3.6 out of 5'),
+ TH('m2','Themes: no field-level filter (9), unit unclear, kbbl or kboe (6), refresh too slow (4).'),
+ CARD(bars('Feedback themes · DP-014 · 17 responses',[['No filter by field',9,10,1],['Unit unclear (kbbl or kboe)',6,10],['Refresh too slow',4,10]])+`<div class="card" style="margin-top:8px"><div class="cb"><p class="quote">"I have to export everything to filter Bab only."</p><p class="quote">"Is deferred production in barrels or barrels of oil equivalent?"</p><p class="note" style="margin-top:6px">Synthetic responses</p></div></div>`),
+ DEL('m3','Recommend improvements'),
+ TH('m3','Field filter: an interface change, low effort. Units: a metadata fix, minutes. Faster refresh: a product change, three times the compute, asked for by 4 people; that goes to Development, not here.'),
+ CARD(`<div class="card"><div class="chd"><b>Recommended improvements · DP-014</b><span>Agent 3.3</span></div><div class="cb">${pv([['Improvement','Type','Effort','Route'],['Explain units on every column','Metadata','Minutes','Maintenance'],['Add a field filter on the product page','Interface','1 day','Maintenance'],['Refresh every 15 minutes','Product change','1 sprint','Development backlog']])}</div></div>`),
+ ASK('po','Which improvements go ahead?','Product owner, DP-014',[
+  O('Units and field filter now; refresh to the backlog','Fast wins now, product change through the DMO',[],{rec:1}),
+  O('All three now','Including the faster refresh',[
+   G('m3','x-dev','Product changes go through the development backlog and the DMO. Maintenance ships only metadata and interface changes.')])]),
+ TL('m3','update_metadata',{product:'DP-014',columns:6},'cat','Unit "kbbl, thousand barrels of oil" added to 6 columns'),
+ HAND('x-dev','15-minute refresh sent to the development backlog as BL-130 for the DMO','m3'),
+ DEL('m4','Build the field filter on the DP-014 product page'),
+ TL('m4','generate_ui_change',{page:'ProductPage',feature:'field filter'},'ui','3 files · 84 lines · accessibility checks passed'),
+ CARD(code(`<span class="c">// ProductPreview.tsx · change generated by agent 3.4</span>
+<span class="k">+</span> &lt;FacetFilter
+<span class="k">+</span>   label=<span class="a">"Field"</span>
+<span class="k">+</span>   options={product.dimensions.field}   <span class="c">// Bab, Bu Hasa, Asab</span>
+<span class="k">+</span>   onChange={setField} /&gt;
+<span class="k">+</span> &lt;UnitHint column={col} /&gt;            <span class="c">// shows "kbbl" on hover</span>`)),
+ TL('m4','deploy_preview',{env:'staging'},'ui','Preview ready on the marketplace staging site'),
+ TL('m4','deploy',{env:'production'},'ui','Refused: interface releases need product owner approval',{block:1}),
+ G('m4','ui','Interface changes reach users only after the product owner approves.'),
+ ASK('po','Release the field filter to the marketplace?','Preview tested on staging · accessibility checks passed',[
+  O('Release to production','A/B test against the old page for two weeks',[
+   TL('m4','deploy',{env:'production',ab_test:'2 weeks'},'ui','Live · A/B test running'),
+   TL('m2','schedule_followup',{respondents:17,in:'30 days'},'srv','Follow-up survey scheduled'),
+   X('improved','DP-014: units explained and field filter released'),
+   END('An existing product improved from real usage and feedback',['Usage showed the problem; users explained it in their own words.','Two fixes shipped this week; the product change went to the DMO\'s backlog.','A follow-up survey in 30 days checks whether it worked.'])],{rec:1}),
+  O('Keep it in staging','Wait for more feedback',[
+   END('Improvement ready, held in staging',['The product owner keeps control of releases.'])])])];
+
+/* Maintenance: new (zero-result) */
+SC.mnt.new=d=>[
+ U('Search: corrosion inspection results pipelines','Integrity engineer'),
+ TL('m1','search_marketplace',{q:'corrosion inspection results pipelines'},'cat','0 results'),
+ A('No product matches "corrosion inspection results pipelines".','m1'),
+ DEL('m1','Analyse the zero-result search pattern'),
+ TL('m1','query_telemetry',{type:'zero-result searches',window:'30 days'},'tel','23 similar searches from 9 users (integrity, inspection, corrosion, wall thickness)'),
+ TH('m1','This is unmet demand, not a search problem. No product covers inspection data, so tuning synonyms will not help.'),
+ DEL('m3','Decide where this belongs'),
+ TH('m3','Not an improvement to an existing product. It is new demand: route it to Demand management. Maintenance does not create products.'),
+ DEL('m2','Ask the 9 searchers what they need'),
+ TL('m2','send_survey',{users:9,question:'What were you looking for?'},'srv','Sent'),
+ TL('m2','collect_responses',{survey:'SV-91'},'srv','5 replies: wall-thickness trends, inspection due dates, corrosion rate by pipeline segment'),
+ HAND('x-dem','Demand signal for the Use-case translator (agent 1.2): 23 searches, 9 users, 5 descriptions','m3'),
+ X('captured','Unmet demand for pipeline inspection data sent to Demand management'),
+ DEL('m4','Improve the zero-result page'),
+ TH('m4','Users reach a dead end. Add a "Describe what you need" button that opens the Demand assistant with the search already filled in.'),
+ ASK('po','Add a "Describe what you need" button to zero-result pages?','Marketplace product owner',[
+  O('Yes, release it','Turns every dead end into captured demand',[
+   TL('m4','generate_ui_change',{page:'SearchResults',feature:'request data'},'ui','2 files · 41 lines · accessibility checks passed'),
+   TL('m4','deploy',{env:'production',approved_by:'product owner'},'ui','Live'),
+   X('improved','Zero-result page now captures demand'),
+   END('A gap routed to demand, not built in maintenance',['Usage data showed demand that nobody had raised formally.','The searchers were asked; their answers travel with the demand signal.','The DMO decides whether a product is built, as for any other demand (demo 1).'],{next:['dem','new','See how demand becomes a product']})],{rec:1}),
+  O('Not now','Keep the current page',[
+   END('Gap routed to demand',['The demand signal reached Demand management.','The interface stays as it is for now.'])])])];
+
+/* Maintenance: blocked (access request) */
+SC.mnt.blocked=d=>{const V=d.V;return [
+ U('Request access: DP-033 Crude assay and pricing','Refinery planner · Ruwais'),
+ DEL('m5','Handle the access request for DP-033'),
+ TL('m5','get_identity',{user:'refinery.planner'},'iam','Refinery planner, Ruwais · group Downstream-Planning'),
+ TL('m5','check_policy',{product:'DP-033'},'iam','Confidential: commercial · price columns need Commercial approval and an NDA attestation · assay columns need owner approval',{block:1}),
+ G('m5','iam','No automatic approval for confidential commercial data.'),
+ TH('m5','A planner usually needs crude quality for yield models, not prices. A narrower scope is approved faster. Ask before routing.'),
+ ASK('u','Do you need the price columns?','Refinery planner',[
+  O('No, assay quality only','API gravity, sulphur, yields',[],{rec:1,set:{scope:'assay columns only, prices masked'}}),
+  O('Yes, assays and prices','Needs an NDA attestation',[],{set:{scope:'assays and prices, with NDA'}})]),
+ TL('m5','propose_scope',()=>({product:'DP-033',scope:V.scope||'assay columns only, prices masked'}),'iam',()=>`View DP-033 · ${V.scope||'assay columns only, prices masked'} · 12 months`),
+ TL('m5','route_request',{owner:'Crude Marketing'},'own','AR-5547 sent to the data owner · SLA 3 working days'),
+ X('access','AR-5547 access request for DP-033 routed to its owner'),
+ TL('m5','check_queue',{older_than:'3 days'},'iam','4 other requests waiting more than 3 days · reminders sent to owners'),
+ ASK('own','Approve AR-5547?',()=>`Crude Marketing data owner. Requester: refinery planner, Ruwais. Scope: ${V.scope||'assay columns only, prices masked'}.`,()=>[
+  O('Approve the requested scope',()=>V.scope&&/prices,/.test(V.scope)?'Includes prices, NDA recorded':'Prices stay masked',[
+   TL('m5','grant_access',()=>({request:'AR-5547',scope:V.scope||'assay only'}),'iam','Granted · expires in 12 months · logged'),
+   X('granted','AR-5547 granted'),
+   TL('m5','notify_requester',{request:'AR-5547'},'u','Requester notified with the link and the conditions'),
+   DEL('m2','Ask the requester about the access experience in 7 days'),
+   TL('m2','schedule_followup',{user:'refinery.planner',in:'7 days'},'srv','Scheduled'),
+   END('Access granted, scoped to the need',['The request was narrowed before it reached the owner.','The owner decided; the agent handled policy checks, routing, reminders and provisioning.','Two hours from request to access in this run, against a 1.8-day average.'])],{rec:!(V.scope&&/prices,/.test(V.scope))}),
+  ...(V.scope&&/prices,/.test(V.scope)?[O('Approve assays, reject prices','Partial grant',[
+   TL('m5','grant_access',{request:'AR-5547',scope:'assay only'},'iam','Partial grant · prices masked · logged'),
+   X('granted','AR-5547 partly granted: prices masked'),
+   END('Partial access: the owner drew the line',['The planner gets crude quality today.','Prices stay with Commercial; the reason is shared with the requester.'])],{rec:1})]:[]),
+  O('Reject','Explain why',[
+   TL('m5','notify_requester',{request:'AR-5547',decision:'rejected'},'u','Requester notified with the reason'),
+   END('Access refused, with a reason',['The owner kept control; the request and reason are logged.'])])])]};
+
+/* ---------- under the hood and accelerator catalogue ---------- */
+$('#orchips').innerHTML=Object.values(PROC).map(P=>`<span><i>${P.n}</i>${P.o}</span>`).join('');
+$('#agchips').innerHTML=Object.values(AGI).map(a=>`<span><i>${PROC[a.p].n}.${a.i}</i>${a.s}</span>`).join('');
+const ACX={d1:['Business user confirms the match',90],d2:['Business user answers clarifying questions',80],d3:['DMO approves what gets built',75],d4:['DMO reviews the specification',85],
+ v1:['DMO picks the integration method',80],v2:['Engineers review generated code in CI',85],v3:['Data steward approves cleansing rules',75],v4:['Data steward settles KPI conflicts',70],v5:['Data owner confirms the classification',90],v6:['None: packaging is automatic',95],v7:['DMO signs off publication',80],
+ m1:['None: read-only analysis',95],m2:['Users answer; the agent summarises',85],m3:['Product owner chooses the improvements',75],m4:['Product owner approves each release',80],m5:['Data owner approves or narrows access',70],
+ p1:['None: counting is automatic',95],p2:['Teams confirm their status',90],p3:['None: the view refreshes itself',95],p4:['Programme lead reviews and sends',80]};
+const P4T={p1:['count_funnel_events','compute_conversion'],p2:['collect_status','flag_blockers'],p3:['render_cockpit','update_funnel'],p4:['draft_report','list_watch_points']};
+/* tools and scenarios per agent, read from the demo scripts themselves */
+const USE={};(function(){const walk=(arr,k,c)=>arr.forEach(s=>{const ag=s.ag==='x-acc'?'m5':s.ag;if(ag&&AGI[ag]){const u=USE[ag]||(USE[ag]={t:new Set(),in:[]});if(s.k==='tl'&&!s.block)u.t.add(s.n);if(!u.in.some(x=>x[0]===k&&x[1]===c))u.in.push([k,c])}
+ if(s.k==='ask'){const o=typeof s.opts==='function'?s.opts({}):s.opts;o.forEach(x=>walk(x.then||[],k,c))}});
+ for(const k in SC)for(const c in SC[k]){try{walk(SC[k][c]({V:{},k}),k,c)}catch(e){}}})();
+const CN={exists:'product exists',new:'does not exist',blocked:'access blocked'};
+function drawAcc(f){$$('#acf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ $('#acgroups').innerHTML=Object.entries(PROC).filter(([k])=>f==='all'||f===k).map(([k,P])=>`<div class="acg"><h3>Process ${P.n} · ${P.t}<small>${P.ag.length} agents led by the ${P.o.toLowerCase()}</small></h3><div class="acs">${P.ag.map((a,i)=>{const u=USE[a.id],x=ACX[a.id],tools=u?[...u.t]:P4T[a.id]||[];
+  return `<article class="ac"><div class="ah"><span class="n">${P.n}.${i+1}</span><h4>${a.s}</h4></div><p>${a.l}.</p><dl><dt>Tools</dt><dd>${tools.slice(0,6).map(t=>`<code>${esc(t)}</code>`).join('')}</dd><dt>Human</dt><dd>${x[0]}</dd></dl><div class="sp"><i style="width:${x[1]}%"></i></div><div class="sl"><span>Agent ${x[1]}%</span><span>Human ${100-x[1]}%</span></div>
+  <div class="lk">${u?u.in.map(([dk,c])=>`<a data-go="${dk}" data-case="${c}">Demo ${DEMOS[dk].n} · ${CN[c]}</a>`).join(''):'<a data-scroll="pmo">See it in the programme cockpit</a>'}</div></article>`}).join('')}</div></div>`).join('')}
+$('#acf').innerHTML=`<button data-f="all">All processes<i>20</i></button>`+Object.entries(PROC).map(([k,P])=>`<button data-f="${k}">${P.n} · ${P.t}<i>${P.ag.length}</i></button>`).join('');
+$('#acf').onclick=e=>{const b=e.target.closest('button');if(b)drawAcc(b.dataset.f)};drawAcc('all');
+
+/* ---------- hero network animation ---------- */
+(function(){const svg=$('#cst'),cx=300,cy=222,R=152;const g=(t,a,p)=>el(t,a,p);
+ const hubs={dem:-150,dev:-30,mnt:90},HP={},AP={};
+ for(let r=0;r<4;r++)g('circle',{class:'orb',cx,cy,r:60+r*52},svg);
+ const gE=g('g',{},svg),gN=g('g',{},svg),gP=g('g',{},svg);
+ for(const k in hubs){const t=hubs[k]*Math.PI/180;HP[k]=[cx+R*Math.cos(t),cy+R*Math.sin(t)]}HP.pmo=[cx,cy];
+ const paths={};const arc=(a,b,id)=>{const [x1,y1]=HP[a],[x2,y2]=HP[b],mx=(x1+x2)/2,my=(y1+y2)/2,dx=mx-cx,dy=my-cy,L=Math.hypot(dx,dy)||1,q=[mx+dx/L*70,my+dy/L*70];
+  paths[id]=g('path',{class:'hw',d:`M${x1},${y1} Q${q[0]},${q[1]} ${x2},${y2}`},gE)};
+ arc('dem','dev','dem-dev');arc('dev','mnt','dev-mnt');arc('mnt','dem','mnt-dem');
+ for(const k in hubs){paths[k+'-pmo']=g('path',{class:'ev',d:`M${HP[k][0]},${HP[k][1]} L${cx},${cy}`},gE)}
+ const agEl={};
+ for(const k of ['dem','dev','mnt','pmo']){const P=PROC[k],[hx,hy]=HP[k],n=P.ag.length,rr=k==='pmo'?62:60,base=k==='pmo'?-90:k==='mnt'?126:hubs[k];
+  P.ag.forEach((a,i)=>{const t=(base+(k==='pmo'?45:0)+i*360/n)*Math.PI/180,x=hx+rr*Math.cos(t),y=hy+rr*Math.sin(t);AP[a.id]=[x,y];
+   g('line',{class:'sp',x1:hx,y1:hy,x2:x,y2:y},gE);const ge=g('g',{class:'a'},gN);g('circle',{cx:x,cy:y,r:11},ge);g('text',{x,y:y+3,'text-anchor':'middle'},ge).textContent=P.n+'.'+(i+1);agEl[a.id]=ge});
+  const gh=g('g',{class:'h'+(k==='pmo'?' p4':'')},gN);g('circle',{class:'rg',cx:hx,cy:hy,r:31},gh);g('circle',{class:'c',cx:hx,cy:hy,r:24},gh);
+  g('text',{x:hx,y:hy+4,'text-anchor':'middle',class:'s'},gh).textContent='P'+P.n;
+  if(k==='mnt')g('text',{x:hx+82,y:hy+4,'text-anchor':'start'},gh).textContent=P.t;else if(k!=='pmo')g('text',{x:hx,y:hy-80,'text-anchor':'middle'},gh).textContent=P.t;}
+ const pkt=(pts,o,ms=900)=>{if(RM)return;const c=g('circle',{class:'pk'+(o?' o':''),r:3.2},gP),t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/ms),q=1-Math.pow(1-p,3);let x,y;if(pts.getPointAtLength){const L=pts.getTotalLength(),pt=pts.getPointAtLength(L*q);x=pt.x;y=pt.y}else{x=pts[0][0]+(pts[1][0]-pts[0][0])*q;y=pts[0][1]+(pts[1][1]-pts[0][1])*q}
+   c.setAttribute('cx',x);c.setAttribute('cy',y);p<1?requestAnimationFrame(f):c.remove()})(t0)};
+ /* events taken from the demo scripts */
+ const EV=[];for(const id in USE)for(const t of USE[id].t)EV.push([id,t]);for(const id in P4T)for(const t of P4T[id])EV.push([id,t]);
+ const HO=[['dem-dev','Demand → Development','BL-118 approved by the DMO, handed to development'],['dev-mnt','Development → Maintenance','DP-062 published on the marketplace'],['mnt-dem','Maintenance → Demand','23 zero-result searches sent back as demand']];
+ let calls=0,tick=0,vis=true;const tt=$('#cstt');
+ const say=h=>{tt.innerHTML=h;tt.classList.remove('fl');void tt.offsetWidth;tt.classList.add('fl')};
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(svg);
+ function step(){if(!vis||document.hidden)return;tick++;
+  if(tick%6===0){const h=HO[(tick/6)%3|0],p=paths[h[0]];p.classList.add('lit');setTimeout(()=>p.classList.remove('lit'),1600);pkt(p,1,1400);say(`<b>${h[1]}</b> · ${esc(h[2])}`);return}
+  const [id,tool]=EV[Math.random()*EV.length|0],a=AGI[id],k=a.p,e=agEl[id];
+  const H=HP[k],A=AP[id],dx=A[0]-H[0],dy=A[1]-H[1],L=Math.hypot(dx,dy);pkt([[H[0]+dx*24/L,H[1]+dy*24/L],[A[0]-dx*12/L,A[1]-dy*12/L]],0,600);setTimeout(()=>{e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)},450);
+  if(k!=='pmo'&&Math.random()<.45)setTimeout(()=>{const H=HP[k],dx=cx-H[0],dy=cy-H[1],L=Math.hypot(dx,dy);pkt([[H[0]+dx*24/L,H[1]+dy*24/L],[cx-dx*24/L,cy-dy*24/L]],0,800)},700);
+  calls++;$('#cstc').textContent=calls+' tool calls';say(`<b>${PROC[k].n}.${a.i} ${esc(a.s)}</b> · <code>${esc(tool)}</code>`)}
+ if(RM){say('<b>Four orchestrators</b> · twenty agents · people decide at every gate');return}
+ step();setInterval(step,1100)})();
+
+/* ---------- live agents: Claude runs the orchestrator and its specialists ---------- */
+const SYSMAP=[[/catalog|product|listing|overlap|marketplace|version|stage/,'cat'],[/access|grant|identity|policy|scope|queue/,'iam'],[/backlog|use_case|candidate|spec|development/,'bl'],[/source|readiness/,'src'],[/historian/,'his'],[/lims/,'lims'],[/erp/,'erp'],[/ui_change|deploy|preview/,'ui'],[/pipeline|sql|code|contract/,'git'],[/kpi/,'kpi'],[/profile|rules|test|assemble/,'lh'],[/telemetry|search_logs/,'tel'],[/survey|responses|followup/,'srv'],[/notify|workspace/,'u'],[/metadata/,'cat']];
+function sysFor(d,name,args,sc){const s=sc.sys[name];const j=(name+' '+JSON.stringify(args||{})).toLowerCase();
+ for(const [re,n] of SYSMAP)if(re.test(j)&&d.pos[n])return n;return s&&d.pos[s]?s:Object.keys(d.pos).find(n=>WEB[d.k].some(o=>o.id===n&&o.t==='s'))}
+/* read a scenario script into what the live agents need: request, decision points, tool results */
+function scen(k,c,V){const sc={req:'',who:'',asks:[],res:{},sys:{},tools:{},blocked:new Set(),ends:[]};const d0={V:JSON.parse(JSON.stringify(V||{})),k};
+ const walk=arr=>arr.forEach(s=>{const v=x=>typeof x==='function'?x(d0.V):x;
+  if(s.k==='u'&&!sc.req){sc.req=v(s.t);sc.who=v(s.who)||d0.V.who||'Business user'}
+  if(s.k==='tl'){const ag=s.ag==='x-acc'?'x-acc':s.ag;(sc.tools[ag]||(sc.tools[ag]=new Set())).add(s.n);sc.sys[s.n]=s.sys;
+   if(s.block)sc.blocked.add(s.n);else (sc.res[s.n]||(sc.res[s.n]=[])).push({a:JSON.stringify(v(s.a)||{}),r:v(s.r)})}
+  if(s.k==='ask'){const o=v(s.opts);sc.asks.push({who:s.who,q:v(s.q),o:o.map(x=>v(x.l)+(x.rec?' (recommended)':''))});o.forEach(x=>walk(x.then||[]))}
+  if(s.k==='end')sc.ends.push(v(s.t))});
+ try{walk(SC[k][c](d0))}catch(e){console.error(e)}return sc}
+const GATE={publish_listing:'dmo',publish_version:'dmo',start_development:'dmo',deploy:a=>/prod/i.test(JSON.stringify(a||{}))?'po':null,grant_access:'own'};
+const NOGO=/reject|defer|hold|pause|keep it|not now|^no\b|decline|staging/i;
+function simulate(d,ag,name,args){const L=d.L,sc=L.sc;
+ let g=GATE[name];if(typeof g==='function')g=g(args);if(g&&!d.pos[g])g=null;
+ if(name==='start_development'&&d.k==='dem'&&!L.ok.dmo)g='dmo';
+ if(g&&!L.ok[g])return {block:1,r:`GUARDRAIL_BLOCKED: ${name} needs approval from ${nm(g)}. Do not retry or work around it; report back so the orchestrator can ask ${nm(g)}.`};
+ if(g)L.ok[g]=false;
+ const j=JSON.stringify(args||{}).toLowerCase();
+ if(name==='connect_source'&&/lims/.test(j)&&L.case==='blocked'&&d.k==='dev'&&!L.lims)return {block:1,r:'403 Forbidden: service account svc-edpp-ingest has no read role on LIMS water_analysis. GUARDRAIL: do not use personal credentials or copy files; request access through the access manager.'};
+ if(name==='grant_access')L.lims=true;
+ if(name==='check_access'){const id=(j.match(/dp-\d{3}/)||[])[0]?.toUpperCase();const p=CAT[id];if(p&&!p.open&&!L.ok.own)return {block:1,r:`Denied: ${id} is ${p.cls.toLowerCase()}; requester is not a reader. Owner approval is required; start an access request.`}}
+ if(name==='search_catalog'&&L.free){const q=j;const hits=Object.entries(CAT).map(([id,p])=>[id,p,(p.n+' '+p.kpi+' '+p.dom).toLowerCase().split(/\W+/).filter(w=>w.length>3&&q.includes(w)).length]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]).slice(0,3);
+  return {r:hits.length?hits.map(([id,p,n])=>`${id} ${p.n} (${p.open?'open':'confidential'}, ${n} matching terms)`).join('; '):'No product matches above the threshold'}}
+ if(name==='get_product'){const id=(j.match(/dp-\d{3}/)||[])[0]?.toUpperCase();const p=CAT[id];if(p)return {r:`${id} ${p.n} · ${p.v} · ${p.cls} · owner ${p.own} · grain ${p.grain} · ${p.scope} · refresh ${p.refresh} · KPI ${p.kpi}`}}
+ const v=sc.res[name];if(v&&v.length){const used=L.used[name]||(L.used[name]=new Set());const words=j.split(/\W+/).filter(w=>w.length>2);
+  let best=-1,bi=0;v.forEach((x,i)=>{const sc2=words.filter(w=>x.a.toLowerCase().includes(w)).length-(used.has(i)?5:0);if(sc2>best){best=sc2;bi=i}});used.add(bi);return {r:v[bi].r}}
+ return {r:`OK: ${name.replace(/_/g,' ')} completed${Object.values(args||{}).length?' for '+String(Object.values(args)[0]).slice(0,60):''}`}}
+function toolDefsFor(d,ag,id){const L=d.L;const names=new Set([...(L.sc.tools[ag]||[]),...(USE[ag==='x-acc'?'m5':ag]?.t||[])]);if(ag==='x-acc')(L.sc.tools['x-acc']||[]).forEach(n=>names.add(n));
+ return [...names].map(n=>({name:n,description:`${n.replace(/_/g,' ')} on the synthetic EDPP estate. Pass the arguments you need as named fields.`,inputSchema:{type:'object',additionalProperties:true},
+  execute:async input=>{chk(d,id);const r=simulate(d,ag,n,input);const sys=sysFor(d,n,input,L.sc);await step(d,TL(ag,n,input,sys,r.r,{block:r.block,ms:250+Math.random()*500|0}),id);
+   if(r.block){await step(d,G(ag,sys,r.r.replace(/^GUARDRAIL_BLOCKED:\s*/,'').split('. ')[0]+'.'),id);L.blocks++;L.log.push(`BLOCKED ${nm(ag)} ${n}: ${r.r.slice(0,140)}`);throw new Error(r.r)}L.seg=null;return r.r}}))}
+function streamTo(d,ag,label,th){let el=null,base=0;return {cut(t){base=t.length;el=null},on({text}){let t=text.slice(base).replace(/RESULT:[\s\S]*$/,'').trim();if(th)t=t.split('\n').filter(l=>/^Thought:/.test(l.trim())).join('\n');if(!t)return;
+ if(!el){el=add(d,'sub',`<span class="lab">${esc(label)} · reasoning</span><span></span>`)}el.lastChild.textContent=t.replace(/^Thought:\s*/gm,'');d.feed.scrollTop=d.feed.scrollHeight}}}
+async function runSpecialist(d,ag,task,id){const a=AGI[ag]||{s:nm(ag),l:'Runs the access workflow: identity, policy, least-privilege scope, routing to the owner, provisioning',p:'mnt',i:5};const L=d.L,P=PROC[a.p];
+ await step(d,DEL(ag,task),id);
+ const prompt=`You are ${a.s}, agent ${P.n}.${a.i} in the ${P.t} process of ADNOC's data products programme (EDPP). This is a demo on synthetic data. Your job: ${a.l}.
+Scenario: ${L.brief}
+Run so far:\n${L.log.slice(-10).join('\n')||'(start)'}
+Task from your orchestrator: ${task}
+
+Do the task with your tools, calling each with explicit arguments. Use only the tools you need, at most four calls. If a tool returns GUARDRAIL_BLOCKED, 403 or Denied, do not retry or work around it: stop and report it. Before each tool call write one short line starting with "Thought:". End with one line starting with "RESULT:" that states your finding in at most two sentences.`;
+ const st=streamTo(d,ag,a.s);let text='';
+ try{const r=await SAMPLE(prompt,{modelTier:'quick',signal:L.ac.signal,tools:toolDefsFor(d,ag,id),onText:x=>{chk(d,id);st.on(x)}});text=r.text||''}
+ catch(e){if(e==='stop'||e?.code==='cancelled'||L.ac.signal.aborted)throw 'stop';text='RESULT: agent run failed ('+(e?.code||e?.message||'error')+')'}
+ chk(d,id);const m=text.match(/RESULT:\s*([\s\S]*)$/);const sum=(m?m[1]:text.replace(/^Thought:.*$/gm,'')).trim().slice(0,500)||'(no result)';
+ await step(d,RET(ag,sum),id);L.log.push(`${nm(ag)} → ${sum}`);return sum}
+async function liveRun(d,c,V,id){const k=d.k,P=PROC[k],sc=scen(k,c,V||{});const ac=new AbortController();d.ac=ac;
+ const L=d.L={sc,ac,case:c,ok:{},used:{},log:[],blocks:0,free:!!(V&&V.free),brief:`${DEMOS[k].cases[c]}${V&&V.free?' (the request is free text from a business user)':''}`};
+ const people=WEB[k].filter(o=>o.t==='h'),others=WEB[k].filter(o=>o.t==='x');
+ await step(d,U(sc.req,sc.who),id);
+ add(d,'sys','Live agents · Claude is running the orchestrator and its agents');
+ const brief=`You are the ${P.o} in ADNOC's Enterprise data products programme (EDPP). This is a live demo on synthetic data; never claim real ADNOC data.
+Your specialist agents (delegate by id):
+${P.ag.map(a=>`- ${a.id}: ${a.s}. ${a.l}.`).join('\n')}${k!=='mnt'?'\n- x-acc: Access manager from process 3. Runs access requests when a product or source is locked.':''}
+People who decide (ask by id): ${people.map(o=>`${o.id} = ${o.l}`).join(', ')}.
+Other processes you can hand off to: ${others.filter(o=>o.id!=='x-acc'||k==='mnt').map(o=>`${o.id} = ${o.l} (${o.l2})`).join(', ')}.
+Scenario: ${L.brief}
+Opening request from ${sc.who}: "${sc.req}"
+Decision points in this scenario, in order. At each, call ask_human with the named person, two or three options and your recommendation:
+${sc.asks.map(a=>`- ${a.who}: ${a.q} Options like: ${a.o.join(' / ')}`).join('\n')||'- none expected'}
+Rules:
+- Work in small steps. Delegate one focused task at a time with delegate_to_agent; the agents call the tools. Never invent tool results.
+- Builds, publication, interface releases and access grants are blocked by guardrails until the right person approves through ask_human.
+${k==='dem'?'- Product creation is decided by the DMO, never by the business user or by you. Look for an existing product first.\n':''}${k==='mnt'?'- Maintenance ships only metadata and interface changes; product changes go to x-dev, new demand to x-dem.\n':''}- After calling ask_human, stop and end your turn with one short sentence. The answer arrives in the next message.
+- Call report_event when something countable happens: captured, served, backlog, approved, published, access, granted, improved.
+- Speak to ${sc.who} in short, plain sentences. Before each tool call, write one line starting with "Thought:".
+- When the scenario is complete, call finish with the outcome and two or three points. Keep the whole run under ten delegations.`;
+ let pend=null,done=null;
+ const otools=[
+  {name:'delegate_to_agent',description:'Give one focused task to one of your specialist agents and get its result.',inputSchema:{type:'object',properties:{agent:{type:'string',description:'Agent id, e.g. '+P.ag[0].id},task:{type:'string'}},required:['agent','task']},
+   execute:async({agent,task})=>{chk(d,id);if(!(AGI[agent]&&AGI[agent].p===k)&&agent!=='x-acc')throw new Error('Unknown agent '+agent+'. Valid: '+P.ag.map(a=>a.id).join(', '));if(pend)throw new Error('A human decision is pending. Stop now.');L.seg&&L.seg.cut(L.txt||'');return await runSpecialist(d,agent,String(task||''),id)}},
+  {name:'ask_human',description:'Ask a named person to decide. Shows a decision card. Stop after calling it.',inputSchema:{type:'object',properties:{who:{type:'string',enum:people.map(o=>o.id)},question:{type:'string'},context:{type:'string'},options:{type:'array',items:{type:'object',properties:{label:{type:'string'},detail:{type:'string'},recommended:{type:'boolean'}},required:['label']}}},required:['who','question','options']},
+   execute:async a=>{chk(d,id);if(pend)throw new Error('A decision is already pending. Stop now.');pend=a;return 'Decision card shown to '+nm(a.who)+'. Stop now and end your turn with one short sentence.'}},
+  {name:'handoff',description:'Hand work to another process.',inputSchema:{type:'object',properties:{to:{type:'string',enum:others.map(o=>o.id)},summary:{type:'string'}},required:['to','summary']},
+   execute:async({to,summary})=>{chk(d,id);await step(d,HAND(d.pos[to]?to:others[0].id,summary),id);L.log.push(`handoff to ${to}: ${summary}`);return 'Handed off'}},
+  {name:'report_event',description:'Report a countable event to the programme cockpit.',inputSchema:{type:'object',properties:{event:{type:'string',enum:['captured','served','backlog','approved','published','access','granted','improved']},summary:{type:'string'}},required:['event','summary']},
+   execute:async({event,summary})=>{chk(d,id);await step(d,X(event,summary),id);return 'Recorded'}},
+  {name:'finish',description:'End the run with the outcome.',inputSchema:{type:'object',properties:{outcome:{type:'string'},points:{type:'array',items:{type:'string'}}},required:['outcome']},
+   execute:async({outcome,points})=>{done={t:outcome,b:(points||[]).slice(0,4)};return 'Finished. End your turn.'}}];
+ if(sc.tools.orch)otools.push(...[...sc.tools.orch].map(n=>({name:n,description:n.replace(/_/g,' ')+' on the synthetic estate.',inputSchema:{type:'object',additionalProperties:true},
+  execute:async input=>{chk(d,id);const r=simulate(d,'orch',n,input);const sy=sysFor(d,n,input,sc);await step(d,TL('orch',n,input,sy,r.r,{block:r.block}),id);if(r.block){await step(d,G('orch',sy,r.r.replace(/^GUARDRAIL_BLOCKED:\s*/,'').split('. ')[0]+'.'),id);throw new Error(r.r)}L.log.push(`orchestrator ${n} → ${r.r}`);return r.r}})));
+ let next='Start now.';
+ for(let round=0;round<9&&!done;round++){chk(d,id);now(d,P.o,'planning…');
+  let txt='';const st=streamTo(d,'orch',P.o,1);L.seg=st;
+  try{const r=await SAMPLE(`${brief}\n\nRun log so far:\n${L.log.join('\n')||'(nothing yet)'}\n\n${next}`,{modelTier:'default',signal:ac.signal,tools:otools,onText:x=>{chk(d,id);L.txt=x.text;st.on(x)}});txt=r.text||''}
+  catch(e){if(e==='stop'||ac.signal.aborted)throw 'stop';if(e?.code==='not_granted'){add(d,'guard','Live agents need permission to use Claude. Switch back to Replay, or allow it and try again.');stat(d,'done','Stopped');return}
+   if(e?.code==='rate_limited'){add(d,'guard','Claude is busy right now (rate limited). Wait a minute and press Restart, or use Replay.');stat(d,'done','Stopped');return}
+   add(d,'guard','The live run failed: '+esc(e?.message||e?.code||e));stat(d,'done','Stopped');return}
+  chk(d,id);const say=txt.split('\n').filter(l=>l.trim()&&!/^Thought:/.test(l.trim())).slice(-3).join(' ').trim();
+  if(say&&!pend&&!done){await step(d,A(say.slice(0,600)),id);L.log.push(`orchestrator said: ${say.slice(0,200)}`)}
+  if(pend){const a=pend;pend=null;let opts=(a.options||[]).slice(0,4);if(!opts.length)opts=[{label:'Approve',recommended:true},{label:'Reject'}];
+   const o=await ask(d,{who:d.pos[a.who]?a.who:people[0].id,q:a.question,cx:a.context||'',opts:opts.map(x=>O(String(x.label),x.detail?String(x.detail):'',[],{rec:!!x.recommended}))},id);
+   const lab=o.l;if(!NOGO.test(lab))L.ok[a.who]=true;L.log.push(`DECISION ${nm(a.who)}: "${a.question}" → chose "${lab}"`);next=`${nm(a.who)} chose "${lab}". Continue.`;continue}
+  if(done)break;next='Continue the scenario. If it is complete, call finish.'}
+ finish(d,done||{t:'Live run ended',b:['The orchestrator stopped before calling finish. Press Restart to run it again, or switch to Replay.']})}
+
+/* ---------- free text in the demand assistant ---------- */
+let SAMPLE=null;
+(async()=>{try{const s=await window.claude?.use?.('sample');if(s){SAMPLE=s;$('#dem [data-ai]').textContent='Free text is read by Claude and matched against the synthetic marketplace catalog.';$$('[data-mode=live]').forEach(b=>{b.disabled=false;b.title='Claude runs the orchestrator and its agents'})}}catch(e){}})();
+function heur(t){for(const [id,p] of Object.entries(CAT))if(p.kw.test(t)&&!/recover/i.test(t))return {case:p.open?'exists':'blocked',p:id};
+ if(/flare|recover/i.test(t))return {case:'new'};
+ const w=t.replace(/[^\w\s-]/g,'').split(/\s+/).filter(x=>x.length>3&&!/^(need|want|would|like|which|where|what|that|this|with|from|have|show|data|about|could|over|last|month|months|every|view|give|tell|know|understand|please|our|their)$/i.test(x)).slice(0,4);
+ const nm2=w.map(x=>x.toLowerCase()).join(' ');return {case:'new',name:nm2?nm2[0].toUpperCase()+nm2.slice(1):'New use case',rel:null}}
+async function freeText(t){const d=D.dem;if(d.busyAI)return;d.busyAI=1;
+ reset(d);add(d,'user',`<span class="lab">Business user</span>${esc(t)}`);const th=add(d,'sub','<span class="lab">Request matcher · reading the request</span>…');
+ let r=null;
+ if(SAMPLE){try{const cat=Object.entries(CAT).map(([id,p])=>`${id}: ${p.n} (${p.dom}; ${p.open?'open to the requester':'confidential, requester has no access'}; KPI ${p.kpi})`).join('\n');
+  const res=await SAMPLE(`You route business requests for an energy company's data marketplace. All data is synthetic.\nCatalog:\n${cat}\n\nRequest: """${t}"""\n\nReturn ONLY JSON: {"case":"exists"|"blocked"|"new","p":"DP-xxx or null","entities":"one sentence naming asset, event, measure, scope and intent","name":"short data product name if new","grain":"grain if new","kpis":["2-3 KPIs if new"],"consumers":"who and how often, if new","rel":"DP-xxx partially reusable or null"}. Use "exists" if an open product fully answers it, "blocked" if the best product is confidential, otherwise "new".`,{modelTier:'quick'});
+  const m=(res.text||'').match(/\{[\s\S]*\}/);if(m){const j=JSON.parse(m[0]);if(['exists','blocked','new'].includes(j.case)&&(j.case==='new'||CAT[j.p]))r={case:j.case,p:j.p,ent:j.entities,name:j.name,grain:j.grain,kpis:Array.isArray(j.kpis)&&j.kpis.length?j.kpis.slice(0,3):null,cons:j.consumers,rel:CAT[j.rel]?j.rel:null}}}catch(e){}}
+ if(!r)r=heur(t);
+ d.busyAI=0;
+ const V={q:t,free:1,kwq:t.slice(0,60),who:'Business user'};
+ if(r.case==='new'){Object.assign(V,{name:r.name,grain:r.grain,kpis:r.kpis,cons:r.cons,rel:r.rel??null,ent:r.ent});if(!r.name){delete V.free;delete V.name}else {V.srcs=[['Source registry','Systems matched to the KPIs','To be confirmed','Daily','New']].concat(r.rel?[[r.rel,CAT[r.rel].n,'Marketplace share',CAT[r.rel].refresh,'Published']]:[]);V.score=78;V.grain=V.grain||'Per asset, daily';V.kpis=V.kpis||['Volume and trend','Variance against target','Value impact (AED)'];V.cons=V.cons||'Requesting team, weekly'}}
+ else Object.assign(V,{p:r.p,ent:r.ent});
+ start('dem',r.case,V)}
+
+/* ---------- voice tours ---------- */
+/* A tour step is a list of lines: [cue, spoken sentence, optional element to point at].
+   The cue names the run event the sentence describes (see tok): the run plays up to that event
+   while the sentence is spoken, and holds there until the next sentence starts. */
+const L=(t,sel,st,seq)=>({t,sel,st,seq,say:seq.map(x=>x[1]).join(' ')});
+const DN=(c)=>({d:'dem',c}),DV=(c)=>({d:'dev',c}),MN=(c)=>({d:'mnt',c});
+const TOURS={
+ ov:{t:'The operating model in five minutes',short:'Overview',mins:'About 5 min',who:'Everyone, and anyone new to the programme',first:1,see:['The four processes and their twenty agents','How work passes between processes','Where people decide','How agents work under the hood'],out:'You know which demo to open next',steps:[
+  L('Welcome','.hero',null,[[0,"This page shows how ADNOC's data products programme can run on AI agents."],[0,'There are four processes. Each one is led by an orchestrator agent with its own team of specialist agents, and people stay in charge of every decision that matters.','#cst'],[0,'All the data here is synthetic.']]),
+  L('Nine scenarios','.mx',null,[[0,'Here are nine scenarios: three demos, each with the three situations that happen in real life.','.mxg'],[0,'The product already exists. It does not exist yet. Or it exists, but access is blocked.'],[0,'You can click any cell to run it.']]),
+  L('Process 1: demand','#lanes .lane:nth-child(1)',null,[[0,'Process one is demand management.'],[0,'The request matcher understands what a business user asks for and looks for an existing product.','#lanes .lane:nth-child(1) ol>li:nth-child(1)'],[0,'The use-case translator turns new needs into data products.','#lanes .lane:nth-child(1) ol>li:nth-child(2)'],[0,'The prioritiser keeps the roadmap.','#lanes .lane:nth-child(1) ol>li:nth-child(3)'],[0,'And the product detailer specifies systems, sources and interfaces for what the DMO selects.','#lanes .lane:nth-child(1) ol>li:nth-child(4)']]),
+  L('Process 2: development','#lanes .lane:nth-child(2)',null,[[0,'Process two builds the products, with seven agents.'],[0,'Integration and pipelines, transformation code, and data quality.','#lanes .lane:nth-child(2) ol'],[0,'KPI definitions from the single source of truth, metadata, assembling the product, and publishing it on the marketplace.','#lanes .lane:nth-child(2) ol']]),
+  L('Process 3: maintenance','#lanes .lane:nth-child(3)',null,[[0,'Process three looks after the marketplace once products are live.'],[0,'Usage analysis, user feedback, improvement recommendations, the marketplace interface, and access requests.','#lanes .lane:nth-child(3) ol']]),
+  L('Handoffs','.hands',null,[[0,'The processes hand work to each other.'],[0,'Demand passes a backlog item the DMO approved to development.','.hands>div:nth-child(1)'],[0,'Development passes a published product to maintenance.','.hands>div:nth-child(2)'],[0,'Maintenance sends unmet demand back to demand.','.hands>div:nth-child(3)'],[0,'And the access manager runs the access workflow for all of them.','.hands>div:nth-child(4)']]),
+  L('Process 4: programme','#p4lane',null,[[0,'Process four, programme management, listens to everything.'],[0,'Its agents collect funnel metrics and status updates, visualise the programme, and produce the reports.','#p4lane ol']]),
+  L('The rule','.rule',null,[[0,'One rule matters most.'],[0,"There is no automatic journey from a user's prompt to a published product."],[0,'Users raise demand. The Data Management Office decides what gets built, and starts the build.']]),
+  L('Behind the scenes','#dem .bs',null,[[0,'Each demo has a behind the scenes panel.'],[0,'The spider web puts the orchestrator in the centre and its agents around it.','#dem .bs svg.web'],[0,'On the outer ring are the people, the systems, and agents from other processes.','#dem .bs svg.web'],[0,'Lines light up as work flows, and every step is logged with its timing.','#dem .bs .met']]),
+  L('Programme cockpit','#pmo .ck',null,[[0,'At the bottom, the programme cockpit counts every event from the demos, so the funnel moves as you run them.','#funnel'],[0,'And the report producer drafts the weekly report.','#mkrep']]),
+  L('Under the hood','#hood .stack',null,[[0,'Under the hood, every agent runs the same loop: perceive, plan, delegate, act, observe, and hand decisions to a named person.','.loopx'],[0,'The layers show where people meet the agents, the four orchestrators, the twenty specialists, the tools they call, their shared memory, and the guardrails the runtime enforces.','#hood .stack']]),
+  L('All twenty accelerators','#accelerators',null,[[0,'And here are all twenty accelerators in one view, grouped by process.'],[0,'Each card shows what the agent does, the tools it calls, who decides, how much of the work the agent takes on, and links to the demos where you can see it.','#acgroups']]),
+  L('Choose your tour','#tourcards',null,[[0,'Now choose a demo tour.'],[0,'Business teams: start with demand. The DMO and data engineering: development. Product owners and data owners: maintenance.']])]},
+ dem:{t:'Demand: from a question to a backlog item',short:'Demand tour',mins:'About 5 min',who:'Business users, demand owners and the DMO',see:['A new use case turned into a product and approved by the DMO','A request served by an existing product','A confidential product unlocked through access'],out:'A DMO-approved, detailed backlog item',steps:[
+  L('Who this is for','#dem .head',null,[[0,'This tour is for business users and the DMO.'],[0,'It shows what happens when someone asks for data.'],[0,'The agents look for an existing product first, turn new needs into products, and unlock products that are restricted.','#dem .cases']]),
+  L('The request','#dem .con',DN('new'),[['u','A gas operations engineer asks where flare gas could be recovered instead of flared, and what each opportunity is worth.'],['a','The assistant confirms it has the request.'],['del:d1','In the panel on the right, the demand orchestrator hands the request to the request matcher.']]),
+  L('No product yet','#dem .con',DN('new'),[['tl:d1.search_catalog','The matcher searches the marketplace.'],['th:d1','There is one partial match, the methane and flaring product, but it only has flared volumes: not what could be recovered, or its value.'],['ret:d1','So nothing answers the question.'],['del:d2','The use-case translator takes over.'],['ask:u','It asks two short questions. The first is how much detail the user needs.']]),
+  L('Second question','#dem .con',DN('new'),[['pick#1','The user chooses daily detail per flare stack, as the agent recommended.'],['ask:u#2','The second question is who will use it, and how often.'],[0,'Recurring use raises the value score.']]),
+  L('Scored, ranked and stopped','#dem .con',DN('new'),[['card#1','The user answers, and the translator writes a product specification.'],['card#2','The prioritiser scores it on value, feasibility and alignment with decarbonisation, and ranks it third of twenty-eight.'],['g','Notice the guardrail: the agent tried to start development, and was refused.'],['sys','Only the DMO can start a build.']]),
+  L('The DMO decides','#dem .con',DN('new'),[['ask:dmo','On Thursday, the DMO reviews the backlog.'],[0,'The agent recommends approval, because most sources are already integrated and a development slot is free.'],['pick#3','The DMO approves.']]),
+  L('Detailed and handed over','#dem .con',DN('new'),[['card#3','After approval, the product detailer specifies each system, data set, interface and frequency, and flags the new lab system source early.'],['hand:x-dev','The item is handed to development.'],['end','The DMO, not the user, started what comes next.']]),
+  L('Edge case: it already exists','#dem .con',DN('exists'),[['u','Now the case where the product already exists. A production engineer asks about compressor trips at Bab.'],['tl:d1.get_product','The matcher finds the compressor trip product.'],['ret:d1','It confirms the user already has access.'],['tl:d1.link_to_workspace','The user agrees, and the product is linked to their workspace.'],['end','Nothing new is built, and the reuse is counted in the programme cockpit.']]),
+  L('Edge case: access blocked','#dem .con',DN('blocked'),[['tl:d1.get_product','Last, a product that exists but is confidential: well tests and reservoir pressure.'],['g','Access is blocked, so no data is shown.'],['ask:u','The access manager asks for the purpose.'],['tl:x-acc.propose_scope','It proposes a narrower monthly view.'],['ask:own','The request goes to the data owner.'],['end','The data owner approves it, with an expiry date.']]),
+  L('Your turn','#dem .cases',null,[[0,'Your turn. Pick any scenario, or type your own use case in the box.'],[0,'Then take the development tour, to see how the approved product is built.']])]},
+ dev:{t:'Development: agents engineer, people approve',short:'Development tour',mins:'About 5 min',who:'The DMO, data engineers and data stewards',see:['A full build with four human gates','An overlap turned into an extension','A blocked source unlocked while the build continues'],out:'A published product, or an extended one',steps:[
+  L('Who this is for','#dev .head',null,[[0,'This tour is for the DMO, data engineers and data stewards.'],[0,'The DMO starts a build from an approved backlog item, and seven agents do the engineering.'],[0,'People approve at four gates.']]),
+  L('The DMO starts the build','#dev .con',DV('new'),[['u','The DMO starts building flare gas recovery opportunities.'],['tl:orch.check_overlap','The orchestrator first checks the marketplace for overlap.'],['del:v1','There is none, so it is a new build.'],['tl:v1.profile_source#2','The integration agent profiles the sources.']]),
+  L('Integration method','#dev .con',DV('new'),[['th:v1','The process historian records every second, far finer than daily decisions need.'],['ask:dmo','The agent offers two options: an hourly batch, which is cheap, or streaming, at four times the cost.'],['pick#1','It recommends the batch, and the DMO follows it.']]),
+  L('Code and data quality','#dev .con',DV('new'),[['ret:v1','The agent generates three pipelines with their tests and loads two years of history.'],['tl:v2.generate_sql','The transformation coder writes the SQL that calculates recoverable gas and its value.'],['ask:stw','Then the quality profiler finds gaps, two stuck meters and negative flows, and recommends three cleansing rules.'],['pick#2','The data steward approves.']]),
+  L('A KPI conflict','#dev .con',DV('new'),[['tl:v4.search_kpi_sst','The KPI agent finds two definitions with the same name and different denominators: forty-one percent against sixty-eight, for the same month.'],['ask:stw#2','It will not choose silently.'],['pick#3','The steward keeps both, with explicit names.']]),
+  L('The publication gate','#dev .con',DV('new'),[['tl:v5.harvest_metadata','Metadata is drafted for all thirty-eight columns.'],['card#4','The product is assembled: tables, drawings, KPI cards and a notebook.'],['g','The publisher tries to go live and is blocked.'],['ask:dmo#2',"Publication needs the DMO's sign-off."]]),
+  L('Published','#dev .con',DV('new'),[['tl:v7.publish_listing#2','The DMO publishes.'],['end','Seven agents did the engineering, four human decisions shaped it, and the programme cockpit counts a new product.']]),
+  L('Edge case: it already exists','#dev .con',DV('exists'),[['tl:orch.check_overlap','Now a build that overlaps an existing product by eighty-two percent.'],['ask:dmo','The orchestrator recommends extending the compressor trip product to version two point one, instead of duplicating it.'],['tl:v1.generate_pipeline','The DMO agrees, and the integration agent adds one new pipeline.'],['tl:v2.check_contract','Six new columns are added, with no breaking change for its forty-one users.'],['end','The new version is published.']]),
+  L('Edge case: source blocked','#dev .con',DV('blocked'),[['g',"Last, a build where the pipeline's service account is refused by the lab system."],['hand:x-acc','The agent does not work around it. It hands the problem to the access manager.'],['tl:x-acc.route_request','The access manager asks the owner.'],['tl:v2.generate_sql','Meanwhile, the build continues on the other sources.'],['tl:x-acc.grant_access','The owner grants access.'],['end','The lab data is added, and the product is staged for the DMO.']]),
+  L('Your turn','#dev .cases',null,[[0,'Your turn. Run any case and make the decisions yourself, including the ones the agent does not recommend.']])]},
+ mnt:{t:'Maintenance: after a product goes live',short:'Maintenance tour',mins:'About 4 min',who:'Product owners, data owners and the marketplace team',see:['Usage and feedback turned into shipped fixes','Unmet demand sent back to demand','An access request narrowed and decided'],out:'Better products and controlled access',steps:[
+  L('Who this is for','#mnt .head',null,[[0,'This tour is for product owners, data owners and the marketplace team.'],[0,'It shows what the agents do once a product is live.']]),
+  L('The weekly review','#mnt .con',MN('exists'),[['tl:m1.query_telemetry','Every Monday the usage analyst reviews the marketplace.'],['th:m1','The compressor trip product is popular, but thirty-eight percent of sessions leave at the preview.'],['tl:m2.send_survey','Rather than guess, the feedback collector asks its forty-one users.']]),
+  L('Which improvements','#mnt .con',MN('exists'),[['tl:m2.collect_responses','Seventeen users answer.'],['card#1','The top themes are no filter by field, unclear units, and slow refresh.'],['card#2','The improvement advisor sorts them by type.'],['ask:po','Metadata and interface changes can ship here. The faster refresh is a product change, so it goes to the development backlog.'],['pick#1','The product owner agrees.']]),
+  L('The release gate','#mnt .con',MN('exists'),[['tl:m3.update_metadata','The units are fixed in the metadata.'],['hand:x-dev','The refresh request is handed to development.'],['tl:m4.deploy_preview','The interface builder writes the field filter and deploys a preview.'],['ask:po#2','Release to production is blocked until the product owner approves.']]),
+  L('Shipped','#mnt .con',MN('exists'),[['tl:m4.deploy#2','The product owner approves, and the filter is released.'],['end','It comes with a two-week A B test and a follow-up survey in thirty days.']]),
+  L('Edge case: no product','#mnt .con',MN('new'),[['tl:m1.query_telemetry','Next, demand that nobody raised formally: twenty-three searches for corrosion inspection data that found nothing.'],['th:m3','Maintenance does not build products.'],['tl:m2.collect_responses','The searchers are asked what they need.'],['x:captured','The signal goes to demand management, where the DMO decides.'],['end','And the marketplace gets a button that turns every search with no result into captured demand.']]),
+  L('Edge case: access blocked','#mnt .con',MN('blocked'),[['u','Last, an access request for confidential crude pricing.'],['g','There is no automatic approval.'],['ask:u','The access manager asks whether prices are needed.'],['tl:m5.propose_scope','It narrows the scope.'],['ask:own','It sends the request to the owner, and chases older requests.'],['end','The owner decides, and the requester is told.']]),
+  L('Your turn','#pmo',null,[[0,'Your turn. Try the cases.'],[0,'Then look at the programme cockpit, where every event from the demos shows up for the programme.','#funnel']])]}};
+
+const T={sess:0,on:false,i:0,k:0,jump:null,nav:false,paused:false,tts:null,ss:'speechSynthesis' in window,cur:null,onLineCb:null};
+const TS=()=>T.tour.steps;
+$('#tourcards').innerHTML=Object.entries(TOURS).map(([k,t])=>`<article class="tcard${t.first?' first':''}"><div class="tch"><span>${t.steps.length} steps</span><span>${t.mins}</span></div>${t.first?'<span class="tnew">Start here if you are new</span>':''}<h3>${t.t}</h3><div class="tf"><b>Relevant for</b>${t.who}</div><div class="tf"><b>You will see</b><ul>${t.see.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="tf to"><b>End result</b>${t.out}</div><button class="${t.first?'acc':''}" data-tour="${k}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play with voice</button></article>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(b)startTour(b.dataset.tour)});
+function alive(k){if(k!==T.k)throw 'tourjump';if(!T.on)throw 'tourstop'}
+function voiceLabel(){$('#tvoice').textContent=T.tts?'Claude voice':T.ss&&!T.noBrowser?'Browser voice':'Captions only'}
+const hush=()=>{T.onLineCb=null;try{T.tts?.stop()?.catch?.(()=>{})}catch(e){}try{if(T.ss)speechSynthesis.cancel()}catch(e){}};
+async function hold(k){while(T.paused){await sleep(150);alive(k)}}
+const est=t=>Math.max(1600,t.split(/\s+/).length/2.6*1000);
+async function wait(ms,k,done){while(ms>0&&!(done&&done())){await sleep(100);alive(k);if(!T.paused)ms-=100}}
+
+/* captions: the whole step on screen, the sentence being spoken in white */
+function fitBar(){const h=$('#tour').offsetHeight;if(h>(T.tbh||0)){T.tbh=h;document.body.style.setProperty('--tbh',h+'px')}}
+addEventListener('resize',()=>{if(T.on){T.tbh=0;fitBar()}});
+function caption(seq,i){$('#tcap').innerHTML=seq.map((x,j)=>`<span class="${j===i?'cur':j<i?'past':''}">${esc(x[1])}</span>`).join(' ');fitBar()}
+function point(sel){$$('.tour-pt').forEach(e=>e.classList.remove('tour-pt'));const e=sel&&$(sel);if(e)e.classList.add('tour-pt')}
+
+/* speak the lines of a step as one reading, calling onLine(i) as each line starts */
+async function speakLines(lines,k,onLine){let at=0;const go=i=>{at=i;onLine(i)};
+ if(T.tts){try{
+   if(typeof T.tts.onLine==='function'){const pre='L'+k+'.';T.onLineCb=(id,line)=>{const i=typeof id==='string'&&id.startsWith(pre)?+id.slice(pre.length):typeof line==='number'?line:-1;if(i>at&&i<lines.length)go(i)};
+    go(0);await T.tts.speak(lines.map((text,i)=>({text,id:pre+i,language:'en'})),{language:'en'});alive(k);T.onLineCb=null;return}
+   for(let i=0;i<lines.length;i++){go(i);await T.tts.speak(lines[i],{language:'en'});alive(k)}return}
+  catch(e){alive(k);T.onLineCb=null;if(e?.code==='not_granted'||e?.code==='unavailable'){T.tts=null;voiceLabel()}
+   const rest=lines.slice(at+1);if(!rest.length)return;return timedLines(rest,k,i=>go(at+1+i))}}
+ if(T.ss&&!T.noBrowser){for(let i=0;i<lines.length;i++){go(i);let done=false;
+   try{const u=new SpeechSynthesisUtterance(lines[i]);u.lang='en-GB';u.onend=u.onerror=()=>{done=true};if(i===0)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){done=true}
+   await wait(est(lines[i])*1.7,k,()=>done)}return}
+ return timedLines(lines,k,go)}
+async function timedLines(lines,k,go){for(let i=0;i<lines.length;i++){go(i);await wait(est(lines[i]),k)}}
+
+/* the run engine side: hold the run at a cue, play towards it, catch up fast if the voice moved on */
+const BASE=.6;
+function cnt(d,t){let n=0;for(const x of d.log)if(x===t)n++;return n}
+function reached(d,c){if(!c)return true;const i=c.lastIndexOf('#'),t=i>0?c.slice(0,i):c,n=i>0?+c.slice(i+1):1;return cnt(d,t)>=n}
+function setPace(d,p){if(d.pace!==p){d.pace=p;syncPace(d)}}
+function syncPace(d){$$('[data-pace]',d.sec).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.pace===d.pace))}
+function pickRec(c){($('.opts button.rec',c)||$('.opts button',c)).click()}
+const same=(a,b)=>a&&b&&a.d===b.d&&a.c===b.c;
+/* make the scenario stand exactly where the previous sentence of this scenario left it */
+async function prepare(i,k){const st=TS()[i].st,d=D[st.d];let j=i;while(j>0&&same(TS()[j-1].st,st))j--;
+ const prior=TS().slice(j,i).flatMap(s=>s.seq.map(x=>x[0]).filter(Boolean)),last=prior[prior.length-1]||null;
+ const keep=T.cur&&T.cur.d===st.d&&T.cur.c===st.c&&T.cur.run===d.run&&T.cur.upto<i&&T.cur.upto>=j-1&&d.hold;
+ if(!keep){d.tgt=null;d.nextHold=()=>reached(d,d.tgt);setPace(d,last?.01:BASE);start(st.d,st.c);T.cur={d:st.d,c:st.c,run:d.run,upto:i}}
+ else T.cur.upto=i;
+ if(last&&!reached(d,last)){$('#tcap').textContent='Catching up with the scenario…';setPace(d,.01);d.tgt=last;const t0=Date.now();
+  while(!reached(d,last)&&Date.now()-t0<20000){alive(k);const c=$('.f.dec:not(.done)',d.feed);if(c)pickRec(c);await sleep(20)}}
+ setPace(d,BASE);return d}
+async function perform(i,k){const s=TS()[i],seq=s.seq;let spoken=-1,voiced=false;
+ const d=s.st?await prepare(i,k):null;
+ const voice=speakLines(seq.map(x=>x[1]),k,j=>{spoken=j;caption(seq,j);point(seq[j][2])}).then(()=>{voiced=true});
+ if(!d)return voice;
+ const vis=(async()=>{const t0=Date.now();while(Date.now()-t0<240000){alive(k);await hold(k);if(d.run!==T.cur.run)return;
+   const upto=voiced?seq.length-1:spoken;let aim=-1;for(let j=0;j<=upto;j++)if(seq[j][0]&&!reached(d,seq[j][0])){aim=j;break}
+   if(aim<0){if(voiced)return;await sleep(40);continue}
+   const lag=voiced||aim<spoken;d.tgt=seq[aim][0];setPace(d,lag?.06:BASE);
+   const c=$('.f.dec:not(.done)',d.feed);if(c){c._t=c._t||Date.now();if(Date.now()-c._t>(lag?150:700))pickRec(c)}
+   await sleep(40)}})();
+ await Promise.all([voice,vis]);alive(k)}
+
+function hi(sel){$$('.tour-hi').forEach(e=>e.classList.remove('tour-hi'));point(null);const e=sel&&$(sel);if(!e)return;e.classList.add('tour-hi');
+ /* on wide screens the conversation and the behind-the-scenes panel sit side by side: keep both in view */
+ const con=e.closest('.con'),pane=con&&$('.pane',con),bs=con&&$('.bs',con);
+ const tgt=pane&&bs&&bs.getBoundingClientRect().left>pane.getBoundingClientRect().left+80?con:e;
+ const r=tgt.getBoundingClientRect();if(Math.abs(r.top-16)>24)tgt.scrollIntoView({behavior:RM||T.nav?'auto':'smooth',block:'start'})}
+function stepUI(i){const n=TS().length,fin=i>=n;$('#tstep').textContent=T.tour.short+' · '+(fin?'Finished · pick any step to revisit it':`Step ${i+1} of ${n} · ${TS()[i].t}`);
+ $$('#tsegs button').forEach((b,j)=>{b.className=j<i?'d':j===i?'c':'';b.setAttribute('aria-current',j===i?'step':'false')});
+ $('#tback').disabled=i<=0;$('#tnext').disabled=fin;$('#treplay').disabled=fin;$('#tpause').disabled=fin;$('#tnl').textContent=i===n-1?'Finish':'Next';$('#tstop').textContent=fin?'Close':'End tour'}
+function setPaused(p){T.paused=p;window.PAUSED=p;$('#tpause').textContent=p?'Resume':'Pause';$('#tpause').setAttribute('aria-pressed',p);$('#tour').classList.toggle('paused',p);
+ try{if(T.tts)p?T.tts.pause():T.tts.resume()}catch(e){}try{if(T.ss)p?speechSynthesis.pause():speechSynthesis.resume()}catch(e){}}
+async function playStep(i,k){stepUI(i);hi(TS()[i].sel);await perform(i,k);T.nav=false;await hold(k);await sleep(500);alive(k)}
+async function runTour(){const ss=++T.sess;while(T.on&&ss===T.sess&&T.i<TS().length){const k=++T.k;
+ try{await playStep(T.i,k);T.i++}catch(e){if(e==='tourjump'){if(T.jump!==null){T.i=T.jump;T.jump=null}}else if(e==='tourstop')return;else{console.error(e);T.i++}}}
+ if(T.on&&ss===T.sess){stepUI(TS().length);$('#tcap').textContent='That is the end of this tour. Choose another tour above, or explore the page on your own.';hi(null);$('#tours').scrollIntoView({behavior:RM?'auto':'smooth'})}}
+function release(){for(const k in D){const d=D[k];if(d.hold||d.nextHold){d.hold=null;d.nextHold=null;setPace(d,1)}}T.cur=null}
+function finished(n){T.k++;T.i=n;stepUI(n);point(null);$('#tcap').textContent='Tour finished. Pick any step to revisit it, or close the tour.'}
+function goStep(n){if(!T.on)return;n=Math.max(0,Math.min(TS().length,n));hush();setPaused(false);T.nav=n<=T.i||n>T.i+1;
+ if(n>=TS().length){finished(n);return}
+ if(T.i>=TS().length){T.i=n;runTour();return}
+ T.jump=n;T.k++}
+function endTour(){T.on=false;T.k++;T.sess++;hush();setPaused(false);release();$('#tour').hidden=true;document.body.classList.remove('touring');hi(null)}
+function startTour(key){hush();release();for(const k in D)if(D[k].mode!=='rep')setMode(D[k],'rep');T.tour=TOURS[key];T.on=true;T.i=0;T.jump=null;T.nav=false;T.k++;setPaused(false);
+ $('#tsegs').innerHTML=TS().map((s,j)=>`<button aria-label="Step ${j+1}: ${esc(s.t)}" title="${esc(s.t)}"></button>`).join('');
+ $$('#tsegs button').forEach((b,j)=>b.onclick=()=>goStep(j));
+ $('#tour').hidden=false;document.body.classList.add('touring');T.tbh=0;fitBar();voiceLabel();runTour()}
+$('#tback').onclick=()=>goStep(T.i-1);$('#tnext').onclick=()=>{T.nav=false;const n=T.i+1;hush();setPaused(false);if(n>=TS().length){finished(n);return}if(T.i>=TS().length){T.i=n;runTour();return}T.jump=n;T.k++};
+$('#treplay').onclick=()=>{hush();setPaused(false);T.nav=true;T.jump=T.i;T.k++};
+$('#tpause').onclick=()=>setPaused(!T.paused);$('#tstop').onclick=endTour;
+document.addEventListener('keydown',e=>{if(!T.on||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){e.preventDefault();$('#tback').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('#tnext').click()}});
+(async()=>{try{const t=await window.claude?.use?.('tts');if(t){T.tts=t;voiceLabel();t.onState?.(({state,reason})=>{if(state==='idle'&&reason==='viewer_stopped'&&T.on)setPaused(true)});
+ t.onLine?.(({line,id})=>{T.onLineCb&&T.onLineCb(id,line)})}}catch(e){}})();
+
+/* initial graph state */
+for(const k in D)on(D[k],'orch',false);
+</script>
+</body>
+</html>
